@@ -843,6 +843,16 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
 </div>
 <div class="wmenu" id="wmenu" hidden><div class="wbox" id="wmW"></div></div>
 <script src="config.js"></script>
+<style>
+#wmod .tmd{max-height:min(620px,92vh)}
+.wmh{margin:0 0 6px;font-weight:700;font-size:16px}.wmt{margin:0 0 12px;color:var(--mu);font-size:14px}
+.wopt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 12px;margin-top:8px;border-radius:12px;border:1px solid var(--ln);background:var(--pn2);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;text-align:left}
+.wopt:hover{border-color:rgba(253,136,1,.6)}
+.wopt img,.wopt .wfb{width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#FD8801,#F93B18 50%,#DE0266);color:#fff}
+.wopt .wfb svg{width:18px;height:18px}.wopt img{background:none}
+.wopt small{margin-left:auto;color:var(--mu);font-weight:500;font-size:12px}
+</style>
+<div class="tm" id="wmod" hidden role="dialog" aria-modal="true" aria-label="Connect a wallet"><div class="box tmd"><div class="h"><b>Connect wallet</b><button class="ic" id="wmX" aria-label="Close">✕</button></div><div id="wmB" style="overflow:auto"></div></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
@@ -1112,11 +1122,31 @@ const IDC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function wHTML(){return wallet?`<div class="wcard"><span class="av" style="${avatar(wallet)}"></span><span><b class="n">${esc(shortA(wallet))}</b><small>${demoW?'Demo wallet · not a real account':'Connected'}</small></span><button class="cp" data-copy>Copy</button></div><button class="mbtn dc" data-disc style="width:100%">${IDC}Disconnect</button>`
   :`<button class="mbtn pr" data-conn style="width:100%">${ICW}Connect wallet</button>`}
 function wUI(){if(LIVE.on&&wallet&&!demoW)userPoll();else LIVE.user=null;if(!$('pfV').hidden)setTimeout(pfR);$('mmW').innerHTML=wHTML();$('wmW').innerHTML=wHTML();$('hbDot').hidden=!wallet;$('cw').innerHTML=wallet?`<span class="av" style="display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px;${avatar(wallet)}"></span>`+esc(shortA(wallet)):'Connect wallet';ticket()}
+/* wallets: EIP-6963 discovery, injected fallback, mobile deep links */
+const WP=[];let wProv=null;
+addEventListener('eip6963:announceProvider',e=>{const d=e.detail;if(d&&d.info&&!WP.some(x=>x.info.uuid===d.info.uuid))WP.push(d)});
+try{dispatchEvent(new Event('eip6963:requestProvider'))}catch{}
+const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function walletList(){const L=[...WP];if(!L.length&&window.ethereum)L.push({info:{uuid:'injected',name:window.ethereum.isMetaMask?'MetaMask':window.ethereum.isRabby?'Rabby':'Browser wallet',icon:''},provider:window.ethereum});return L}
+function deepLinks(){const url=location.href.split('#')[0],host=url.replace(/^https?:\/\//,''),e=encodeURIComponent(url);
+  return[['MetaMask','https://metamask.app.link/dapp/'+host],['Trust Wallet','https://link.trustwallet.com/open_url?coin_id=60&url='+e],['OKX Wallet','https://www.okx.com/download?deeplink='+encodeURIComponent('okx://wallet/dapp/url?dappUrl='+e)],['Coinbase Wallet','https://go.cb-w.com/dapp?cb_url='+e],['Phantom','https://phantom.app/ul/browse/'+e+'?ref='+e]]}
+function openWM(){const L=walletList(),m=$('wmod'),b=$('wmB');
+  if(L.length){b.innerHTML='<p class="wmh">Choose a wallet</p>'+L.map((w,i)=>`<button class="wopt" data-wi="${i}">${w.info.icon?`<img src="${esc(w.info.icon)}" alt="">`:'<span class="wfb">'+ICW+'</span>'}<span>${esc(w.info.name)}</span><small>Detected</small></button>`).join('')}
+  else{b.innerHTML=`<p class="wmh">${isMobile?'Open Pythia in your wallet app':'No wallet found in this browser'}</p><p class="wmt">${isMobile?'Mobile browsers cannot reach wallet apps directly. Pick your wallet and Pythia opens inside its built-in browser, where you can connect.':'Install a browser wallet such as MetaMask or Rabby, then reload this page.'}</p>`+(isMobile?deepLinks().map(([n,u])=>`<a class="wopt" href="${esc(u)}" rel="noopener"><span class="wfb">${ICW}</span><span>${esc(n)}</span><small>Open app</small></a>`).join(''):'<a class="wopt" href="https://metamask.io/download/" target="_blank" rel="noopener"><span class="wfb">'+ICW+'</span><span>Get MetaMask</span><small>metamask.io</small></a><a class="wopt" href="https://rabby.io/" target="_blank" rel="noopener"><span class="wfb">'+ICW+'</span><span>Get Rabby</span><small>rabby.io</small></a>')}
+  m.hidden=false;closeMenus()}
+$('wmX').onclick=()=>{$('wmod').hidden=true};$('wmod').addEventListener('click',e=>{if(e.target===$('wmod'))$('wmod').hidden=true});
+$('wmB').addEventListener('click',async e=>{const b=e.target.closest('[data-wi]');if(!b)return;const w=walletList()[+b.dataset.wi];await useProvider(w.provider,w.info.name)});
+async function useProvider(pv,name){try{const a=await pv.request({method:'eth_requestAccounts'});if(!a||!a.length)throw 0;wProv=pv;wallet=a[0];demoW=false;$('wmod').hidden=true;toast('Wallet connected',(name?name+' · ':'')+shortA(wallet),'b');
+    if(pv.on&&!pv._py){pv._py=1;pv.on('accountsChanged',acc=>{if(pv!==wProv)return;wallet=acc&&acc[0]||null;wUI()});pv.on('disconnect',()=>{if(pv!==wProv)return;wallet=null;wUI()})}
+    wUI()}catch(err){toast('Connection cancelled','You can try again any time.')}}
 async function connectW(){
-  if(window.ethereum){try{const a=await window.ethereum.request({method:'eth_requestAccounts'});wallet=a[0];demoW=false;toast('Wallet connected',shortA(wallet),'b')}catch{toast('Connection cancelled','You can try again any time.');return}}
-  else{wallet='0x'+[...crypto.getRandomValues(new Uint8Array(20))].map(b=>b.toString(16).padStart(2,'0')).join('');demoW=true;toast('Demo wallet connected','No wallet extension found, so a demo address is used.','b')}
-  wUI()}
-async function disconnectW(){if(window.ethereum&&!demoW){try{await window.ethereum.request({method:'wallet_revokePermissions',params:[{eth_accounts:{}}]})}catch{}}const a=wallet;wallet=null;demoW=false;wUI();closeMenus();toast('Wallet disconnected',a?shortA(a):'')}
+  try{dispatchEvent(new Event('eip6963:requestProvider'))}catch{}
+  await new Promise(r=>setTimeout(r,120));
+  const L=walletList();
+  if(L.length===1){await useProvider(L[0].provider,L[0].info.name);return}
+  if(L.length>1||LIVE.on||location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host)){openWM();return}
+  wallet='0x'+[...crypto.getRandomValues(new Uint8Array(20))].map(b=>b.toString(16).padStart(2,'0')).join('');demoW=true;toast('Demo wallet connected','Preview mode: a demo address is used.','b');wUI()}
+async function disconnectW(){const pv=wProv;if(pv&&!demoW){try{await pv.request({method:'wallet_revokePermissions',params:[{eth_accounts:{}}]})}catch{}}const a=wallet;wallet=null;wProv=null;demoW=false;wUI();closeMenus();toast('Wallet disconnected',a?shortA(a):'')}
 function closeMenus(){$('mm').hidden=true;$('hb').setAttribute('aria-expanded',false);$('wmenu').hidden=true}
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-conn]')){e.preventDefault();connectW();return}
