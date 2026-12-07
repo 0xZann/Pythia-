@@ -1246,18 +1246,27 @@ async function useProvider(pv,name){try{const a=await pv.request({method:'eth_re
     if(pv.on&&!pv._py){pv._py=1;pv.on('accountsChanged',acc=>{if(pv!==wProv)return;wallet=acc&&acc[0]||null;wUI()});pv.on('disconnect',()=>{if(pv!==wProv)return;wallet=null;wUI()})}
     wUI()}catch(err){toast('Connection cancelled','You can try again any time.')}}
 let AK=null,akLoading=null;
+function wcOpts(adapter,N){return{adapters:[adapter],networks:[N.arbitrum,N.mainnet],projectId:CFG.walletConnectProjectId,
+  metadata:{name:'Pythia',description:'Perp trading for Elysium',url:location.origin,icons:[location.origin+'/logo.png']},
+  features:{analytics:false,email:false,socials:false,swaps:false,onramp:false},themeMode:'dark',themeVariables:{'--w3m-accent':'#F93B18','--w3m-border-radius-master':'2px'}}}
+async function wcLoad(){
+  const V=CFG.appkitVersion||'1.7.3',errs=[];
+  try{const M=await import('https://cdn.jsdelivr.net/npm/@reown/appkit-cdn@'+V+'/dist/appkit.js');
+    const N=M.networks||M;if(!M.createAppKit||!M.WagmiAdapter||!N.mainnet)throw new Error('bundle exports missing');
+    const nets=[N.arbitrum,N.mainnet];return M.createAppKit({...wcOpts(new M.WagmiAdapter({projectId:CFG.walletConnectProjectId,networks:nets}),N)})}
+  catch(e){errs.push('cdn: '+(e&&e.message||e))}
+  try{const[A,E,N]=await Promise.all([import('https://esm.sh/@reown/appkit@'+V+'?bundle'),import('https://esm.sh/@reown/appkit-adapter-ethers@'+V+'?bundle'),import('https://esm.sh/@reown/appkit@'+V+'/networks?bundle')]);
+    return A.createAppKit(wcOpts(new E.EthersAdapter(),N))}
+  catch(e){errs.push('esm: '+(e&&e.message||e))}
+  throw new Error(errs.join(' | '))}
 function wcInit(){if(AK)return Promise.resolve(AK);if(!CFG.walletConnectProjectId)return Promise.reject(new Error('no project id'));if(akLoading)return akLoading;
-  const V=CFG.appkitVersion||'1.7.3';
-  akLoading=Promise.all([import('https://esm.sh/@reown/appkit@'+V),import('https://esm.sh/@reown/appkit-adapter-ethers@'+V),import('https://esm.sh/@reown/appkit@'+V+'/networks')]).then(([A,E,N])=>{
-    AK=A.createAppKit({adapters:[new E.EthersAdapter()],networks:[N.arbitrum,N.mainnet],projectId:CFG.walletConnectProjectId,
-      metadata:{name:'Pythia',description:'Perp trading for Elysium',url:location.origin,icons:[location.origin+'/logo.png']},
-      features:{analytics:false,email:false,socials:false,swaps:false,onramp:false},themeMode:'dark',themeVariables:{'--w3m-accent':'#F93B18','--w3m-border-radius-master':'2px'}});
+  akLoading=wcLoad().then(k=>{AK=k;
     AK.subscribeAccount(st=>{const a=st&&st.isConnected&&st.address?st.address:null;if(a===wallet)return;const was=wallet;wallet=a;demoW=false;wUI();if(a&&!was)toast('Wallet connected',shortA(a),'b')});
     return AK}).catch(e=>{akLoading=null;throw e});
   return akLoading}
 async function connectW(){
   closeMenus();
-  if(CFG.walletConnectProjectId){try{const k=await wcInit();k.open();return}catch(e){console.warn('[Pythia] WalletConnect failed to load',e);toast('WalletConnect unavailable','Check your connection and try again.','s');return}}
+  if(CFG.walletConnectProjectId){try{const k=await wcInit();k.open();return}catch(e){console.warn('[Pythia] WalletConnect failed to load',e);toast('WalletConnect unavailable',String(e&&e.message||e).slice(0,160),'s');return}}
   if(LIVE.on){toast('WalletConnect is not set up','Add walletConnectProjectId in config.js.','s');return}
   try{dispatchEvent(new Event('eip6963:requestProvider'))}catch{}
   await new Promise(r=>setTimeout(r,120));
