@@ -1506,9 +1506,9 @@ async function userPoll(){if(!(LIVE.on&&wallet&&!demoW))return;const user=wallet
   try{const[ch,sp,fills,pf,oo,fe]=await Promise.all([hl({type:'clearinghouseState',user}),hl({type:'spotClearinghouseState',user}).catch(()=>({balances:[]})),hl({type:'userFills',user}).catch(()=>[]),hl({type:'portfolio',user}).catch(()=>[]),hl({type:'frontendOpenOrders',user}).catch(()=>[]),hl({type:'userFees',user}).catch(()=>null)]);
     if(user!==wallet)return;
     const ms=ch.marginSummary||{},pos=(ch.assetPositions||[]).map(a=>a.position).map(q=>({s:q.coin,szi:+q.szi,entry:+q.entryPx,lev:(q.leverage&&q.leverage.value)||1,mode:q.leverage&&q.leverage.type==='isolated'?'Isolated':'Cross',liqPx:+q.liquidationPx||0,u:+q.unrealizedPnl||0,margin:+q.marginUsed||0,val:+q.positionValue||0,tp:0,sl:0}));
-    let el=null;if(CFG.elysiumRpc){try{const r=await fetch(CFG.elysiumRpc,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getBalance',params:[user,'latest']})}).then(r=>r.json());el=parseInt(r.result,16)/1e18}catch{}}
-    WB.HYPE=el||0;if(!$('swapV').hidden)swR();
-    LIVE.user={av:+ch.withdrawable||0,eq:+ms.accountValue||0,mu:+ms.totalMarginUsed||0,u:pos.reduce((a,q)=>a+q.u,0),pos,spot:(sp.balances||[]).filter(b=>+b.total>0),fills:fills.slice(0,30),pf,el};
+    const rb=async u=>{try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getBalance',params:[user,'latest']})}).then(r=>r.json());return r.result?parseInt(r.result,16)/1e18:null}catch{return null}};const[el,evm]=await Promise.all([rb(CFG.elysiumRpc||'https://rpc.elysium.kinetiq.xyz'),rb(CFG.hyperEvmRpc||'https://rpc.hyperliquid.xyz/evm')]);
+    WB.HYPE=el||0;if(!$('swapV').hidden)swR();const coreH=+((sp.balances||[]).find(b=>b.coin==='HYPE')||{total:0}).total;if(!el&&(evm>0||coreH>0)&&!userPoll.hinted){userPoll.hinted=1;toast('Your HYPE is not on Elysium yet',(evm>0?f(evm,4)+' HYPE on HyperEVM':'')+(evm>0&&coreH>0?', ':'')+(coreH>0?f(coreH,4)+' HYPE on HyperCore':'')+'. Bridge it to Elysium to swap here.','b')}
+    LIVE.user={evm,av:+ch.withdrawable||0,eq:+ms.accountValue||0,mu:+ms.totalMarginUsed||0,u:pos.reduce((a,q)=>a+q.u,0),pos,spot:(sp.balances||[]).filter(b=>+b.total>0),fills:fills.slice(0,30),pf,el};
     P={};pos.forEach(q=>{if(mkOf(q.s))P[q.s]=q});
     O=(oo||[]).filter(o=>mkOf(o.coin)).map(o=>({id:o.oid,oid:o.oid,t:o.timestamp,s:o.coin,side:o.side==='B'?'buy':'sell',px:+(o.isTrigger?o.triggerPx:o.limitPx),sz:+o.sz,lev:(P[o.coin]&&P[o.coin].lev)||mkOf(o.coin).lev,ro:!!o.reduceOnly,kind:o.orderType||'Limit'}));
     if(fe&&fe.userCrossRate)$('fFee').textContent=f(+fe.userCrossRate*100,4)+'% / '+f(+fe.userAddRate*100,4)+'%';bal=LIVE.user.eq-Object.values(P).reduce((a,q)=>a+upnl(q),0);
@@ -1523,7 +1523,7 @@ function pfEmpty(){const msg=wallet?'Loading your account from Hyperliquid…':'
   ['pfH','pfP','pfA'].forEach(id=>$(id).innerHTML='<div class="emp" style="padding:24px 0">'+esc(msg)+cta+'</div>');$('pfSvg').innerHTML=''}
 function pfLive(){const U=LIVE.user;
   const items=U.spot.map(b=>({s:b.coin,b:+b.total,p:spotPx(b.coin)})).map(i=>({...i,v:i.b*i.p,c:(LIVE.allPerps.find(x=>x.s===i.s)||{ch:0}).ch}));
-  if(U.el!=null)items.push({s:'HYPE',lab:'HYPE on Elysium',b:U.el,p:spotPx('HYPE'),v:U.el*spotPx('HYPE'),c:(LIVE.allPerps.find(x=>x.s==='HYPE')||{ch:0}).ch});
+  if(U.evm>0)items.push({s:'HYPE',lab:'HYPE on HyperEVM',b:U.evm,p:spotPx('HYPE'),v:U.evm*spotPx('HYPE'),c:(LIVE.allPerps.find(x=>x.s==='HYPE')||{ch:0}).ch});if(U.el>0)items.push({s:'HYPE',lab:'HYPE on Elysium',b:U.el,p:spotPx('HYPE'),v:U.el*spotPx('HYPE'),c:(LIVE.allPerps.find(x=>x.s==='HYPE')||{ch:0}).ch});
   const wal=items.reduce((a,i)=>a+i.v,0),tot=wal+U.eq,ch=items.reduce((a,i)=>a+i.v*i.c/(1+i.c),0);
   $('pfWho').textContent='Wallet '+shortA(wallet)+' · live from Hyperliquid';
   $('pfTot').textContent=usd(tot);const pc=tot-ch?ch/(tot-ch)*100:0;$('pfCh').textContent=(ch>=0?'+':'-')+'$'+f(Math.abs(ch))+' ('+sgn(pc)+'%) spot today';$('pfCh').className='n '+(ch>=0?'up':'dn');
