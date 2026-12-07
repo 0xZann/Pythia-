@@ -1233,7 +1233,7 @@ const ICW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const IDC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>';
 function wHTML(){return wallet?`<div class="wcard"><span class="av" style="${avatar(wallet)}"></span><span><b class="n">${esc(shortA(wallet))}</b><small>${demoW?'Demo wallet · not a real account':'Connected'}</small></span><button class="cp" data-copy>Copy</button></div><button class="mbtn dc" data-disc style="width:100%">${IDC}Disconnect</button>`
   :`<button class="mbtn pr" data-conn style="width:100%">${ICW}Connect wallet</button>`}
-function wUI(){if(LIVE.on&&wallet&&!demoW)userPoll();else LIVE.user=null;if(!$('pfV').hidden)setTimeout(pfR);$('mmW').innerHTML=wHTML();$('wmW').innerHTML=wHTML();$('hbDot').hidden=!wallet;$('cw').innerHTML=wallet?`<span class="av" style="display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px;${avatar(wallet)}"></span>`+esc(shortA(wallet)):'Connect wallet';ticket()}
+function wUI(){if(LIVE.on&&wallet&&!demoW){userPoll();swFast()}else LIVE.user=null;if(!$('pfV').hidden)setTimeout(pfR);$('mmW').innerHTML=wHTML();$('wmW').innerHTML=wHTML();$('hbDot').hidden=!wallet;$('cw').innerHTML=wallet?`<span class="av" style="display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px;${avatar(wallet)}"></span>`+esc(shortA(wallet)):'Connect wallet';ticket()}
 /* wallets: EIP-6963 discovery, injected fallback, mobile deep links */
 const WP=[];let wProv=null;
 addEventListener('eip6963:announceProvider',e=>{const d=e.detail;if(d&&d.info&&!WP.some(x=>x.info.uuid===d.info.uuid))WP.push(d)});
@@ -1453,15 +1453,24 @@ const pad32=h=>String(h).toLowerCase().replace(/^0x/,'').padStart(64,'0');
 const toUnits=(x,d)=>{const s=Number(x).toFixed(Math.min(d,18));const[i,fr='']=s.split('.');return BigInt(i||0)*10n**BigInt(d)+BigInt((fr+'0'.repeat(d)).slice(0,d)||'0')};
 const fromUnits=(v,d)=>Number(BigInt(v))/10**d;
 const isNat=t=>!t.addr||t.addr===NATIVE;
-async function swLoad(){if(SWX.loaded)return;if(SWX.loading)return SWX.loading;SWX.loading=(async()=>{
-  let L=[];try{const net=await gtNet();const[a,b]=await Promise.all([gtj('/networks/'+net+'/pools?page=1&include=base_token,dex'),gtj('/networks/'+net+'/pools?page=2&include=base_token,dex').catch(()=>({data:[]}))]);L=gtMap(a).concat(gtMap(b))}catch(e){console.warn('[Pythia] swap tokens',e)}
-  const seen=new Set([NATIVE.toLowerCase()]),list=[{s:'HYPE',n:'HYPE (native gas)',c:'#3BD6FF',tag:'Gas',liq:0,v:0,addr:NATIVE,p:0}];
+const SWC='pySwapTok:v1';
+function swApply(L){const seen=new Set([NATIVE.toLowerCase()]),list=[{s:'HYPE',n:'HYPE (native gas)',c:'#3BD6FF',tag:'Gas',liq:0,v:0,addr:NATIVE,p:0}];
   L.forEach(x=>{if(!/^0x[0-9a-fA-F]{40}$/.test(x.addr))return;const k=x.addr.toLowerCase();if(seen.has(k))return;seen.add(k);let s=x.s;if(list.some(t=>t.s===s))s=s+' ·'+x.addr.slice(-4);if(x.img)LIVE.img[s]=x.img;list.push({s,n:x.n,c:'#F93B18',tag:(Date.now()-new Date(x.created||0))<7*864e5?'New':'',liq:x.liq,v:x.vol,addr:x.addr,p:x.p})});
-  TK.length=0;list.forEach(t=>TK.push(t));for(const k in WB)delete WB[k];TK.forEach(t=>WB[t.s]=0);
-  tA=TK[0];tB=TK.find(t=>/^USD/i.test(t.s))||TK[1]||TK[0];SWX.loaded=true;await swDec();await swBal()})();
+  const keepA=tA&&tA.addr,keepB=tB&&tB.addr,old={...WB};TK.length=0;list.forEach(t=>TK.push(t));for(const k in WB)delete WB[k];TK.forEach(t=>WB[t.s]=old[t.s]||0);
+  tA=TK.find(t=>t.addr===keepA)||TK[0];tB=TK.find(t=>t.addr===keepB&&t!==tA)||TK.find(t=>/^USD/i.test(t.s))||TK[1]||TK[0]}
+async function swFetchList(){const net=await gtNet();const a=EM.p1&&EM.net===net?EM.p1:await gtj('/networks/'+net+'/pools?page=1&include=base_token,dex');const b=await gtj('/networks/'+net+'/pools?page=2&include=base_token,dex').catch(()=>({data:[]}));return gtMap(a).concat(gtMap(b))}
+async function swLoad(){if(SWX.loaded)return;if(SWX.loading)return SWX.loading;SWX.loading=(async()=>{
+  try{const c=JSON.parse(localStorage.getItem(SWC)||'null');if(c&&c.L&&c.L.length&&Date.now()-c.at<36e5){Object.assign(SWX.dec,c.dec||{});swApply(c.L);SWX.loaded=true;swBal();if(!$('swapV').hidden)swR();
+    if(Date.now()-c.at>6e5)swFetchList().then(L=>{if(L.length){swApply(L);try{localStorage.setItem(SWC,JSON.stringify({at:Date.now(),L,dec:SWX.dec}))}catch{};swDec().then(swBal)}}).catch(()=>{});return}}catch{}
+  let L=[];try{L=await swFetchList()}catch(e){console.warn('[Pythia] swap tokens',e)}
+  swApply(L);SWX.loaded=true;await swDec();try{localStorage.setItem(SWC,JSON.stringify({at:Date.now(),L,dec:SWX.dec}))}catch{};await swBal()})();
   try{await SWX.loading}finally{SWX.loading=null}}
+
 async function swDec(){const need=TK.filter(t=>!isNat(t)&&SWX.dec[t.addr.toLowerCase()]==null);if(!need.length)return;
   try{const dr=await eBatch(need.map(t=>['eth_call',[{to:t.addr,data:'0x313ce567'},'latest']]));need.forEach((t,i)=>{if(dr[i]&&dr[i]!=='0x')SWX.dec[t.addr.toLowerCase()]=parseInt(dr[i],16)})}catch(e){console.warn('[Pythia] token decimals',e)}}
+async function swFast(){if(!(LIVE.on&&wallet&&!demoW))return;const user=wallet;
+  if(SWX.loaded){swBal();return}
+  try{const r=await eRpc('eth_getBalance',[user,'latest']);if(user!==wallet)return;WB.HYPE=fromUnits(r,18);if(!$('swapV').hidden)swR()}catch{}swLoad()}
 async function swBal(){if(!(LIVE.on&&wallet&&!demoW&&SWX.loaded))return;const user=wallet;
   try{await swDec();
     const br=await eBatch(TK.map(t=>isNat(t)?['eth_getBalance',[user,'latest']]:['eth_call',[{to:t.addr,data:'0x70a08231'+pad32(user)},'latest']]));
@@ -1731,7 +1740,7 @@ const sigDec=px=>px>=1?decFor(px):Math.min(10,Math.ceil(-Math.log10(px||1e-9))+3
 const ageOf=t=>{if(!t)return'--';const h=(Date.now()-Date.parse(t))/36e5;return h<1?Math.max(1,Math.round(h*60))+'m':h<48?Math.round(h)+'h':Math.round(h/24)+'d'};
 const gtj=u=>fetch(GT+u,{headers:{accept:'application/json;version=20230302'}}).then(r=>{if(!r.ok)throw new Error('GT '+r.status);return r.json()});
 async function gtNet(){if(EM.net)return EM.net;const want=CFG.geckoNetwork||'elysium';
-  try{await gtj('/networks/'+want+'/pools?page=1');EM.net=want;return want}catch{}
+  try{EM.p1=await gtj('/networks/'+want+'/pools?page=1&include=base_token,dex');EM.net=want;return want}catch{}
   for(let pg=1;pg<=6;pg++){const r=await gtj('/networks?page='+pg);const hit=(r.data||[]).find(n=>/elysium/i.test(n.attributes.name)||/elysium/i.test(n.id));if(hit){EM.net=hit.id;return hit.id}if(!(r.data||[]).length)break}
   throw new Error('Elysium not found on GeckoTerminal')}
 function gtMap(r){const inc={};(r.included||[]).forEach(t=>inc[t.id]=t.attributes);
