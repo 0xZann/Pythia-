@@ -1,5 +1,6 @@
 // Pythia settings. Edit this file, commit, and the site updates.
 window.PYTHIA_CONFIG = {
+  walletConnectProjectId: 'b2c7f1fef248da9fd487d1bef7ef419b',
   // Perp markets shown in the market picker (must exist on Hyperliquid)
   markets: ['HYPE', 'BTC', 'ETH', 'SOL'],
 
