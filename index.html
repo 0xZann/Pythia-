@@ -1246,15 +1246,17 @@ async function useProvider(pv,name){try{const a=await pv.request({method:'eth_re
     if(pv.on&&!pv._py){pv._py=1;pv.on('accountsChanged',acc=>{if(pv!==wProv)return;wallet=acc&&acc[0]||null;wUI()});pv.on('disconnect',()=>{if(pv!==wProv)return;wallet=null;wUI()})}
     wUI()}catch(err){toast('Connection cancelled','You can try again any time.')}}
 let AK=null,akLoading=null;
-function wcOpts(adapter,N){return{adapters:[adapter],networks:[N.arbitrum,N.mainnet],projectId:CFG.walletConnectProjectId,
+function wcOpts(adapter,N){return{adapters:[adapter],networks:[N.arbitrum,N.mainnet,ELYNET],projectId:CFG.walletConnectProjectId,
   metadata:{name:'Pythia',description:'Perp trading for Elysium',url:location.origin,icons:[location.origin+'/logo.png']},
   features:{analytics:false,email:false,socials:false,swaps:false,onramp:false},themeMode:'dark',themeVariables:{'--w3m-accent':'#F93B18','--w3m-border-radius-master':'2px'}}}
 async function wcLoad(){
   const V=CFG.appkitVersion||'1.7.3',errs=[];
+  // 1) Reown's prebuilt browser bundle (single file, most reliable)
   try{const M=await import('https://cdn.jsdelivr.net/npm/@reown/appkit-cdn@'+V+'/dist/appkit.js');
     const N=M.networks||M;if(!M.createAppKit||!M.WagmiAdapter||!N.mainnet)throw new Error('bundle exports missing');
-    const nets=[N.arbitrum,N.mainnet];return M.createAppKit({...wcOpts(new M.WagmiAdapter({projectId:CFG.walletConnectProjectId,networks:nets}),N)})}
+    const nets=[N.arbitrum,N.mainnet,ELYNET];return M.createAppKit({...wcOpts(new M.WagmiAdapter({projectId:CFG.walletConnectProjectId,networks:nets}),N)})}
   catch(e){errs.push('cdn: '+(e&&e.message||e))}
+  // 2) esm.sh modules with the ethers adapter
   try{const[A,E,N]=await Promise.all([import('https://esm.sh/@reown/appkit@'+V+'?bundle'),import('https://esm.sh/@reown/appkit-adapter-ethers@'+V+'?bundle'),import('https://esm.sh/@reown/appkit@'+V+'/networks?bundle')]);
     return A.createAppKit(wcOpts(new E.EthersAdapter(),N))}
   catch(e){errs.push('esm: '+(e&&e.message||e))}
@@ -1385,7 +1387,7 @@ function quote(a){
   const fee=.003*(path.length-1),out=inUsd*(1-fee)*(1-imp)/usdP(tB);
   return{path,out,imp:imp*100,feeUsd:inUsd*fee,inUsd}
 }
-function swR(){
+function swR(){if(LIVE.on){swLiveR();return}
   $('tkA').innerHTML=ti(tA)+esc(tA.s)+' <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   $('tkB').innerHTML=ti(tB)+esc(tB.s)+' <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   $('balA').textContent=fa(WB[tA.s]);$('balB').textContent=fa(WB[tB.s]);
@@ -1414,7 +1416,7 @@ function sidebar(){
   $('rs').innerHTML=swaps.length?swaps.slice(0,6).map(x=>`<li><span>${fa(x.a)} ${esc(x.f)} → ${fa(x.b)} ${esc(x.t)}</span><span class="mu n">${hm(x.at)}</span></li>`).join(''):'<li class="mu">Your swaps will show up here.</li>';
 }
 $('amtA').addEventListener('input',swR);
-$('maxA').onclick=()=>{const m=tA.s==='HYPE'?Math.max(0,WB.HYPE-.01):WB[tA.s];$('amtA').value=m?String(+m.toFixed(6)):'';swR()};
+$('maxA').onclick=()=>{const m=tA.s==='HYPE'&&isNat(tA)?Math.max(0,WB.HYPE-.01):WB[tA.s];$('amtA').value=m?String(+m.toFixed(6)):'';swR()};
 $('flip').onclick=()=>{[tA,tB]=[tB,tA];const o=$('amtB').value;$('amtA').value=o?String(parseFloat(o.replace(/,/g,''))):'';swR()};
 $('slpB').onclick=()=>{const h=!$('slp').hidden;$('slp').hidden=h;$('slpB').setAttribute('aria-expanded',!h)};
 $('slpR').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;slip=+b.dataset.s;$('slpC').value='';[...$('slpR').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));swR()});
@@ -1431,8 +1433,88 @@ $('tmQ').addEventListener('input',tlR);
 $('tm').addEventListener('keydown',e=>{if(e.key==='Escape')closeTm()});
 $('tl').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const t=tkOf(b.dataset.s);
   if(pickFor==='A'){if(t===tB)tB=tA;tA=t}else{if(t===tA)tA=tB;tB=t}closeTm();swR()});
-$('swB').onclick=()=>{const a=num('amtA');if(!a)return;const q=quote(a);WB[tA.s]-=a;WB[tB.s]+=q.out;WB.HYPE=Math.max(0,WB.HYPE-.00002);
+$('swB').onclick=()=>{if(LIVE.on){swExec();return}const a=num('amtA');if(!a)return;const q=quote(a);WB[tA.s]-=a;WB[tB.s]+=q.out;WB.HYPE=Math.max(0,WB.HYPE-.00002);
   swaps.unshift({a,f:tA.s,b:q.out,t:tB.s,at:Date.now()});toast('Swapped '+fa(a)+' '+tA.s,'Received '+fa(q.out)+' '+tB.s,'b');$('amtA').value='';swR()};
+
+/* ================= LIVE SWAP on Elysium (0x routing) ================= */
+const ELY={id:99901,hex:'0x1863d',rpc:()=>CFG.elysiumRpc||'https://rpc.elysium.kinetiq.xyz',exp:'https://elyscan.live'};
+const ELYNET={id:99901,caipNetworkId:'eip155:99901',chainNamespace:'eip155',name:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:{default:{http:['https://rpc.elysium.kinetiq.xyz']}},blockExplorers:{default:{name:'Elyscan',url:'https://elyscan.live'}}};
+const NATIVE='0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE';
+const SWX={q:null,key:'',at:0,seq:0,t:0,dec:{},busy:false,loaded:false,loading:null,err:''};
+async function eRpc(method,params){const r=await fetch(ELY.rpc(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}).then(r=>r.json());if(r.error)throw new Error(r.error.message||'RPC error');return r.result}
+async function eBatch(calls){if(!calls.length)return[];const r=await fetch(ELY.rpc(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(calls.map((c,i)=>({jsonrpc:'2.0',id:i,method:c[0],params:c[1]})))}).then(r=>r.json());const out=[];(Array.isArray(r)?r:[r]).forEach(x=>{out[x.id]=x.result});return out}
+const pad32=h=>String(h).toLowerCase().replace(/^0x/,'').padStart(64,'0');
+const toUnits=(x,d)=>{const s=Number(x).toFixed(Math.min(d,18));const[i,fr='']=s.split('.');return BigInt(i||0)*10n**BigInt(d)+BigInt((fr+'0'.repeat(d)).slice(0,d)||'0')};
+const fromUnits=(v,d)=>Number(BigInt(v))/10**d;
+const isNat=t=>!t.addr||t.addr===NATIVE;
+async function swLoad(){if(SWX.loaded)return;if(SWX.loading)return SWX.loading;SWX.loading=(async()=>{
+  let L=[];try{const net=await gtNet();const[a,b]=await Promise.all([gtj('/networks/'+net+'/pools?page=1&include=base_token,dex'),gtj('/networks/'+net+'/pools?page=2&include=base_token,dex').catch(()=>({data:[]}))]);L=gtMap(a).concat(gtMap(b))}catch(e){console.warn('[Pythia] swap tokens',e)}
+  const seen=new Set([NATIVE.toLowerCase()]),list=[{s:'HYPE',n:'HYPE (native gas)',c:'#3BD6FF',tag:'Gas',liq:0,v:0,addr:NATIVE,p:0}];
+  L.forEach(x=>{if(!/^0x[0-9a-fA-F]{40}$/.test(x.addr))return;const k=x.addr.toLowerCase();if(seen.has(k))return;seen.add(k);let s=x.s;if(list.some(t=>t.s===s))s=s+' ·'+x.addr.slice(-4);if(x.img)LIVE.img[s]=x.img;list.push({s,n:x.n,c:'#F93B18',tag:(Date.now()-new Date(x.created||0))<7*864e5?'New':'',liq:x.liq,v:x.vol,addr:x.addr,p:x.p})});
+  TK.length=0;list.forEach(t=>TK.push(t));for(const k in WB)delete WB[k];TK.forEach(t=>WB[t.s]=0);
+  tA=TK[0];tB=TK.find(t=>/^USD/i.test(t.s))||TK[1]||TK[0];SWX.loaded=true;await swDec();await swBal()})();
+  try{await SWX.loading}finally{SWX.loading=null}}
+async function swDec(){const need=TK.filter(t=>!isNat(t)&&SWX.dec[t.addr.toLowerCase()]==null);if(!need.length)return;
+  try{const dr=await eBatch(need.map(t=>['eth_call',[{to:t.addr,data:'0x313ce567'},'latest']]));need.forEach((t,i)=>{if(dr[i]&&dr[i]!=='0x')SWX.dec[t.addr.toLowerCase()]=parseInt(dr[i],16)})}catch(e){console.warn('[Pythia] token decimals',e)}}
+async function swBal(){if(!(LIVE.on&&wallet&&!demoW&&SWX.loaded))return;const user=wallet;
+  try{await swDec();
+    const br=await eBatch(TK.map(t=>isNat(t)?['eth_getBalance',[user,'latest']]:['eth_call',[{to:t.addr,data:'0x70a08231'+pad32(user)},'latest']]));
+    if(user!==wallet)return;TK.forEach((t,i)=>{const v=br[i];WB[t.s]=v&&v!=='0x'?fromUnits(v,tDecS(t)):0});
+    if(!$('swapV').hidden)swR()}catch(e){console.warn('[Pythia] swap balances',e)}}
+const tDecS=t=>isNat(t)?18:(SWX.dec[t.addr.toLowerCase()]??18);
+const tUsd=t=>t.s==='HYPE'?hypeP():(t.p||0);
+async function swApi(mode,a){const p=new URLSearchParams({mode,sellToken:tA.addr,buyToken:tB.addr,sellAmount:toUnits(a,tDecS(tA)).toString(),slippageBps:String(Math.round(slip*100))});if(wallet&&!demoW)p.set('taker',wallet);
+  const r=await fetch('/api/swap?'+p);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||j.message||(j.data&&j.data.details&&j.data.details[0]&&j.data.details[0].reason)||('Quote failed ('+r.status+')'));return j}
+function swLiveR(){
+  if(!SWX.loaded){$('swB').disabled=true;$('swB').textContent='Loading Elysium tokens…';swLoad().then(swR).catch(()=>{});return}
+  $('tkA').innerHTML=ti(tA)+esc(tA.s)+' <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  $('tkB').innerHTML=ti(tB)+esc(tB.s)+' <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  $('balA').textContent=fa(WB[tA.s]);$('balB').textContent=fa(WB[tB.s]);
+  const a=num('amtA'),b=$('swB'),w=$('warn');sidebarLive();
+  if(!a){SWX.key='';$('amtB').value='';$('usdA').textContent='$0.00';$('usdB').textContent='$0.00';$('impB').textContent='';$('det').hidden=true;b.disabled=!(!wallet);b.textContent=wallet?'Enter an amount':'Connect wallet';w.hidden=tB.tag!=='New';if(tB.tag==='New')w.textContent=tB.s+' launched on Elysium recently and has thin liquidity. Check the contract and pool before buying.';return}
+  $('usdA').textContent=usd(a*tUsd(tA));
+  const key=[tA.addr,tB.addr,a,slip,wallet].join('|');
+  if(key!==SWX.key||Date.now()-SWX.at>15000){SWX.key=key;SWX.q=null;SWX.err='';b.disabled=true;b.textContent='Finding best price…';clearTimeout(SWX.t);const sq=++SWX.seq;
+    SWX.t=setTimeout(async()=>{try{const q=await swApi('price',a);if(sq!==SWX.seq)return;SWX.q=q;SWX.at=Date.now()}catch(e){if(sq!==SWX.seq)return;SWX.err=e.message;SWX.at=Date.now()}swPaint(a)},350);return}
+  swPaint(a)}
+function swPaint(a){const b=$('swB'),w=$('warn'),q=SWX.q;
+  if(SWX.busy)return;
+  if(!q){$('det').hidden=true;$('amtB').value='';b.disabled=true;b.textContent=SWX.err?'No quote':'Finding best price…';if(SWX.err){w.hidden=false;w.textContent=SWX.err}return}
+  if(q.liquidityAvailable===false){$('det').hidden=true;$('amtB').value='';b.disabled=true;b.textContent='No route for this pair yet';w.hidden=true;return}
+  const out=fromUnits(q.buyAmount,tDecS(tB)),min=fromUnits(q.minBuyAmount||q.buyAmount,tDecS(tB)),inU=a*tUsd(tA),outU=out*tUsd(tB);
+  $('amtB').value=fa(out);$('usdB').textContent=outU?usd(outU):'—';
+  const imp=inU&&outU?Math.max(0,(inU-outU)/inU*100):0;$('impB').textContent=inU&&outU?'(-'+f(imp)+'%)':'';$('impB').className='n '+(imp>3?'dn':'mu');
+  $('det').hidden=false;$('dRate').textContent='1 '+tA.s+' = '+fa(out/a)+' '+tB.s;$('dImp').textContent=inU&&outU?f(imp)+'%':'—';$('dImp').className='n '+(imp>3?'dn':imp>1?'':'up');
+  $('dMin').textContent=fa(min)+' '+tB.s;const gas=q.totalNetworkFee?fromUnits(q.totalNetworkFee,18):0;$('dFee').textContent=gas?f(gas,6)+' HYPE gas':'—';
+  const src=((q.route&&q.route.fills)||[]).map(x=>x.source).filter((v,i,A)=>v&&A.indexOf(v)===i);$('dRt').innerHTML=`<span class="hop">${ti(tA)}${esc(tA.s)}</span><small>→</small><span class="hop">${ti(tB)}${esc(tB.s)}</span><small>${esc(src.join(', ')||'0x')}</small>`;
+  const msgs=[];if(imp>5)msgs.push('Price impact is about '+f(imp)+'%. You will get noticeably less than the market price.');if(tB.tag==='New')msgs.push(tB.s+' launched on Elysium recently and has thin liquidity. Check the contract and pool before buying.');w.hidden=!msgs.length;w.textContent=msgs.join(' ');
+  if(!wallet||demoW){b.disabled=false;b.textContent='Connect wallet'}
+  else if(a>WB[tA.s]+1e-12){b.disabled=true;b.textContent='Insufficient '+tA.s+' balance'}
+  else{b.disabled=false;b.textContent=imp>5?'Swap anyway':'Swap'}}
+function sidebarLive(){const pt=isNat(tA)?tB:tA;$('plT').textContent=pt.s+' on Elysium';$('plL').textContent=pt.liq?cmp(pt.liq):'—';$('plV').textContent=pt.v?cmp(pt.v):'—';$('plS').innerHTML=pt.tag==='New'?'<span class="lab nw" style="margin:0">Early token</span>':'<span class="mu">Routed by 0x</span>';
+  const perp=[tA,tB].map(t=>/^(kHYPE|WHYPE)/.test(t.s)?'HYPE':t.s).find(s=>MK.some(m=>m.s===s));$('pp').hidden=!perp;if(perp){$('ppT').textContent=perp+' also trades as a perp on HyperCore with up to '+mkOf(perp).mx+'x.';$('ppA').textContent='Trade '+perp+' perp';$('ppA').dataset.s=perp}
+  $('wl').innerHTML=TK.filter(t=>WB[t.s]>0).map(t=>`<div class="kv" style="align-items:center;padding:6px 0"><span style="display:flex;align-items:center;gap:8px;color:var(--ink)">${ti(t)}${esc(t.s)}</span><span class="n">${fa(WB[t.s])} <span class="mu">${tUsd(t)?usd(WB[t.s]*tUsd(t)):''}</span></span></div>`).join('')||'<p class="mu" style="margin:0">No tokens on Elysium yet.</p>';
+  $('rs').innerHTML=swaps.length?swaps.slice(0,6).map(x=>`<li><span>${fa(x.a)} ${esc(x.f)} → ${fa(x.b)} ${esc(x.t)}</span><span class="mu n">${hm(x.at)}</span></li>`).join(''):'<li class="mu">Your swaps will show up here.</li>'}
+async function waitTx(h){for(let i=0;i<120;i++){try{const r=await eRpc('eth_getTransactionReceipt',[h]);if(r)return r}catch{}await new Promise(r=>setTimeout(r,500))}throw new Error('Transaction not confirmed yet. Check it on Elyscan.')}
+async function toElysium(){let pv=userProvider();const cur=await pv.request({method:'eth_chainId'}).catch(()=>null);if(cur&&parseInt(cur,16)===ELY.id)return pv;
+  if(AK&&AK.switchNetwork){try{await AK.switchNetwork(ELYNET);pv=userProvider();const c2=await pv.request({method:'eth_chainId'});if(parseInt(c2,16)===ELY.id)return pv}catch(e){console.warn('[Pythia] appkit switch',e)}}
+  try{await pv.request({method:'wallet_switchEthereumChain',params:[{chainId:ELY.hex}]})}catch(e){if(e&&(e.code===4902||/unrecognized|not added|unknown chain/i.test(e.message||''))){await pv.request({method:'wallet_addEthereumChain',params:[{chainId:ELY.hex,chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:['https://rpc.elysium.kinetiq.xyz'],blockExplorerUrls:['https://elyscan.live']}]})}else throw e}
+  return userProvider()}
+const hxB=v=>'0x'+BigInt(v||0).toString(16);
+async function swExec(){if(SWX.busy)return;if(!wallet||demoW){connectW();return}const a=num('amtA');if(!a)return;
+  if(!(await riskOk()))return;const b=$('swB');SWX.busy=true;b.disabled=true;
+  try{b.textContent='Switching to Elysium…';const pv=await toElysium();
+    b.textContent='Getting final quote…';const q=await swApi('quote',a);if(q.liquidityAvailable===false)throw new Error('No route for this pair right now.');
+    const al=q.issues&&q.issues.allowance;
+    if(al&&!isNat(tA)){b.textContent='Approve '+tA.s+' in your wallet…';const amt=toUnits(a,tDecS(tA));
+      const h=await pv.request({method:'eth_sendTransaction',params:[{from:wallet,to:tA.addr,data:'0x095ea7b3'+pad32(al.spender)+pad32(amt.toString(16))}]});b.textContent='Waiting for approval…';const r=await waitTx(h);if(r.status!=='0x1')throw new Error('Approval failed.')}
+    b.textContent='Confirm swap in your wallet…';const t=q.transaction;
+    const tx={from:wallet,to:t.to,data:t.data,value:hxB(t.value)};if(t.gas)tx.gas=hxB(t.gas);
+    const h=await pv.request({method:'eth_sendTransaction',params:[tx]});b.textContent='Swapping…';const r=await waitTx(h);
+    if(r.status!=='0x1')throw new Error('Swap reverted. Try a higher slippage or a smaller amount.');
+    const out=fromUnits(q.buyAmount,tDecS(tB));swaps.unshift({a,f:tA.s,b:out,t:tB.s,at:Date.now()});toast('Swapped '+fa(a)+' '+tA.s,'Received about '+fa(out)+' '+tB.s,'b');$('amtA').value='';SWX.key=''}
+  catch(e){const m=String(e&&(e.shortMessage||e.message)||e);toast(/reject|denied|cancel/i.test(m)?'Swap cancelled':'Swap failed',/reject|denied|cancel/i.test(m)?'':m.slice(0,160),'s')}
+  finally{SWX.busy=false;await swBal();swR()}}
 
 /* ================= LIVE DATA: Hyperliquid + CoinGecko ================= */
 const CFG=Object.assign({newsApi:'/api/news',hlApi:'https://api.hyperliquid.xyz',hlWs:'wss://api.hyperliquid.xyz/ws',markets:['HYPE','BTC','ETH','SOL'],newsUrl:'news.json',elysiumRpc:'',coingecko:{HYPE:'hyperliquid',USDC:'usd-coin',kHYPE:'kinetic-staked-hype',KNTQ:'kinetiq',BTC:'bitcoin',ETH:'ethereum',SOL:'solana',WHYPE:'hyperliquid'}},window.PYTHIA_CONFIG||{});
@@ -1455,7 +1537,7 @@ async function liveInit(){
     MK.length=0;list.forEach(m=>MK.push(m));
     LIVE.on=true;bal=0;P={};O=[];H=[];trades=[];
     for(const k in WB)WB[k]=0;for(let i=TK.length-1;i>=0;i--)if(TK[i].tag==='New')TK.splice(i,1);if(!TK.includes(tA))tA=TK[1];if(!TK.includes(tB))tB=TK[0];swaps.length=0;
-    document.querySelector('.swh p').textContent='Swap tokens on Elysium. Live routing is being connected; quotes below use current market prices.';
+    document.querySelector('.swh p').textContent='Swap any token on Elysium at the best price across its DEXs, routed by 0x.';
     $('dataTag').textContent='Live · Hyperliquid';$('dataTag').style.color='var(--up)';
     document.querySelectorAll('.note2,.fnote').forEach(n=>n.textContent='Market data from Hyperliquid. Swap routing on Elysium is a preview.');const ftS=document.querySelector('.ft>span:last-child');if(ftS)ftS.textContent='Market data from Hyperliquid. Swap on Elysium is a preview.';$('pfW').previousElementSibling.textContent='Spot balance';document.querySelector('#pfH').previousElementSibling.querySelector('small').textContent='Hyperliquid spot';
     await newsLoad();setInterval(()=>newsLoad().then(()=>{if(!EM.on){mapNews();req()}if(!$('nwV').hidden)nwR()}),300000);
@@ -1507,7 +1589,7 @@ async function userPoll(){if(!(LIVE.on&&wallet&&!demoW))return;const user=wallet
     if(user!==wallet)return;
     const ms=ch.marginSummary||{},pos=(ch.assetPositions||[]).map(a=>a.position).map(q=>({s:q.coin,szi:+q.szi,entry:+q.entryPx,lev:(q.leverage&&q.leverage.value)||1,mode:q.leverage&&q.leverage.type==='isolated'?'Isolated':'Cross',liqPx:+q.liquidationPx||0,u:+q.unrealizedPnl||0,margin:+q.marginUsed||0,val:+q.positionValue||0,tp:0,sl:0}));
     const rb=async u=>{try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getBalance',params:[user,'latest']})}).then(r=>r.json());return r.result?parseInt(r.result,16)/1e18:null}catch{return null}};const[el,evm]=await Promise.all([rb(CFG.elysiumRpc||'https://rpc.elysium.kinetiq.xyz'),rb(CFG.hyperEvmRpc||'https://rpc.hyperliquid.xyz/evm')]);
-    WB.HYPE=el||0;if(!$('swapV').hidden)swR();const coreH=+((sp.balances||[]).find(b=>b.coin==='HYPE')||{total:0}).total;if(!el&&(evm>0||coreH>0)&&!userPoll.hinted){userPoll.hinted=1;toast('Your HYPE is not on Elysium yet',(evm>0?f(evm,4)+' HYPE on HyperEVM':'')+(evm>0&&coreH>0?', ':'')+(coreH>0?f(coreH,4)+' HYPE on HyperCore':'')+'. Bridge it to Elysium to swap here.','b')}
+    if(SWX.loaded)swBal();else WB.HYPE=el||0;if(!$('swapV').hidden)swR();const coreH=+((sp.balances||[]).find(b=>b.coin==='HYPE')||{total:0}).total;if(!el&&(evm>0||coreH>0)&&!userPoll.hinted){userPoll.hinted=1;toast('Your HYPE is not on Elysium yet',(evm>0?f(evm,4)+' HYPE on HyperEVM':'')+(evm>0&&coreH>0?', ':'')+(coreH>0?f(coreH,4)+' HYPE on HyperCore':'')+'. Bridge it to Elysium to swap here.','b')}
     LIVE.user={evm,av:+ch.withdrawable||0,eq:+ms.accountValue||0,mu:+ms.totalMarginUsed||0,u:pos.reduce((a,q)=>a+q.u,0),pos,spot:(sp.balances||[]).filter(b=>+b.total>0),fills:fills.slice(0,30),pf,el};
     P={};pos.forEach(q=>{if(mkOf(q.s))P[q.s]=q});
     O=(oo||[]).filter(o=>mkOf(o.coin)).map(o=>({id:o.oid,oid:o.oid,t:o.timestamp,s:o.coin,side:o.side==='B'?'buy':'sell',px:+(o.isTrigger?o.triggerPx:o.limitPx),sz:+o.sz,lev:(P[o.coin]&&P[o.coin].lev)||mkOf(o.coin).lev,ro:!!o.reduceOnly,kind:o.orderType||'Limit'}));

@@ -44,6 +44,17 @@ python3 -m http.server 3000
 - **Test first:** set `hlNetwork: 'testnet'` in `config.js`, get test USDC from the Hyperliquid testnet faucet, place a few small orders, then switch back to `'mainnet'`.
 - Minimum order value on Hyperliquid is $10. Market orders use a 5% price limit.
 
+## Swap
+
+Swaps on Elysium are routed by the 0x Swap API (chain 99901) through `/api/swap`, so the API key never reaches the browser.
+
+1. Get a free API key at https://dashboard.0x.org
+2. Vercel → your project → Settings → Environment Variables → add `ZEROX_API_KEY`
+3. Optional fee: add `SWAP_FEE_BPS` (e.g. `20` = 0.2%) and `SWAP_FEE_RECIPIENT` (your wallet)
+4. Redeploy
+
+The token list comes from the top Elysium pools on GeckoTerminal. The wallet is switched to Elysium (or the network is added) before each swap.
+
 ## News
 
 `/api/news` is a Vercel function that collects headlines from CoinDesk, Cointelegraph, Decrypt, The Block and Blockworks every 5 minutes and tags them by coin. Headlines show on the News page and as pins on the chart. Add your own in `news.json` for anything the feeds miss.
