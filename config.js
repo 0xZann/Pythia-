@@ -5,8 +5,8 @@ window.PYTHIA_CONFIG = {
   markets: ['HYPE', 'BTC', 'ETH', 'SOL'],
 
   // Social links in the footer
-  x: 'https://x.com/',          // e.g. 'https://x.com/PythiaHQ'
-  telegram: 'https://t.me/',    // e.g. 'https://t.me/pythia_community'
+  x: 'https://x.com/usePythia',          // e.g. 'https://x.com/PythiaHQ'
+  telegram: 'https://t.me/usePythia',    // e.g. 'https://t.me/pythia_community'
 
   // Optional: Elysium JSON-RPC URL, used to read a wallet's native HYPE balance
   elysiumRpc: '',
