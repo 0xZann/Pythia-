@@ -161,6 +161,15 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .hlogo{position:absolute;right:max(0px,2vw);top:clamp(30px,5vw,70px);width:clamp(220px,24vw,340px);height:auto;pointer-events:none}
 .hglow{position:absolute;right:0;top:0;width:clamp(320px,38vw,560px);aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,77,46,.35),transparent);filter:blur(20px);pointer-events:none}
 @keyframes fl{50%{transform:translateY(-14px) rotate(-2deg)}}
+.caw{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:8px 8px 8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);max-width:100%}
+.caw b{font:600 13px "Plus Jakarta Sans",sans-serif;color:#fff;white-space:nowrap}.caw code{font:500 13px "JetBrains Mono",monospace;color:#cfc6c1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.caw button{flex:none;border:0;border-radius:999px;padding:8px 14px;font:600 12px "Plus Jakarta Sans",sans-serif;color:#fff;background:linear-gradient(90deg,#FD8801,#F93B18,#DE0266);cursor:pointer}
+.caw .ok{font:600 11px "Plus Jakarta Sans";color:#22C99A;padding:3px 8px;border-radius:999px;background:rgba(34,201,154,.12);white-space:nowrap}
+.cabar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 auto 18px;padding:12px 14px;border-radius:16px;border:1px solid rgba(253,136,1,.35);background:linear-gradient(90deg,rgba(253,136,1,.08),rgba(222,2,102,.08));max-width:560px}
+.cabar img{width:30px;height:30px;border-radius:50%}.cabar .t{flex:1;min-width:0}.cabar .t b{display:block;font:600 14px "Plus Jakarta Sans";color:#fff}.cabar .t code{display:block;font:500 12px "JetBrains Mono";color:#bdb4ae;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cabar button{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 12px;font:600 12px "Plus Jakarta Sans";cursor:pointer}.cabar button.buy{border:0;background:linear-gradient(90deg,#FD8801,#F93B18,#DE0266)}
+.fca{font:500 12px "JetBrains Mono",monospace;color:#9c938e;word-break:break-all}.fca a{color:#cfc6c1;text-decoration:none;cursor:pointer}
+@media (max-width:600px){.caw code{max-width:150px}}
 .hlogo{perspective:1100px}
 .p3d{position:relative;width:100%;aspect-ratio:420/411;transform-style:preserve-3d;will-change:transform}
 .p3d i{position:absolute;inset:0;-webkit-mask:var(--pm) center/contain no-repeat;mask:var(--pm) center/contain no-repeat;backface-visibility:visible}
@@ -207,6 +216,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
   <h1>Trade Elysium perps with the news <em>on the chart.</em></h1>
   <p class="lead">Pythia pins every headline to the candle it moved, so you can see why price moved before you size in. Orders execute on HyperCore with up to 40x leverage.</p>
   <div class="cta"><a class="la" href="#trade">Trade</a><a class="gh" href="#swap" style="color:inherit;text-decoration:none">Swap</a></div>
+  <div class="caw" aria-label="Official PYTHIA contract address"><b>$PYTHIA</b><span class="ok">Official</span><code class="pyca">0x53e00bdb2ef1e6662ba6433f5657bea58824227a</code><button type="button" class="cacp">Copy CA</button></div>
   <div class="shot rv" style="--i:2" aria-label="Live preview of the chart with news pins">
     <div class="sb2"><b id="hpSym">HYPE-USD</b><span class="n" id="hpPx">—</span><span class="n" id="hpCh">—</span><span class="mu">5m · news pins on</span></div>
     <div class="hf" id="hf"><canvas id="hc"></canvas><div class="co c1" id="co1"></div><div class="co c2" id="co2"></div></div>
@@ -421,6 +431,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
     <div class="sup"><span class="sl">Support</span><a class="so" href="https://x.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a><a class="so tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a></div>
   </footer>
   <nav class="flinks" aria-label="Legal" style="margin:0 0 10px"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#terms">Risk disclosure</a></nav>
+  <p class="fca">Official $PYTHIA CA: <a class="cacp" title="Copy">0x53e00bdb2ef1e6662ba6433f5657bea58824227a</a> · beware of fake tokens with the same name.</p>
   <p class="fnote">Market data on this page is a simulated demo. No orders are sent on-chain.</p>
 </section>
 </div>
@@ -776,6 +787,7 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
 <main id="swapV" hidden>
 <div class="swv">
   <div class="swh"><h1>Swap on <em style="font-style:italic">Elysium</em></h1><p>Trade tokens on Elysium's AMM pools, routed through HYPE when there is no direct pool. Gas is paid in HYPE.</p></div>
+  <div class="cabar" role="note"><img src="pythia-token.png" alt=""><div class="t"><b>Official $PYTHIA token</b><code class="pyca">0x53e00bdb2ef1e6662ba6433f5657bea58824227a</code></div><button type="button" class="cacp">Copy</button><button type="button" class="buy" id="buyPy">Buy $PYTHIA</button></div>
   <section class="box swc" aria-label="Swap">
     <div class="swt"><b>Swap</b><button class="ic" id="slpB" aria-label="Slippage settings" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <div class="slp" id="slp" hidden>
@@ -941,7 +953,7 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
 .toast.b{border-left-color:var(--up)}.toast.s{border-left-color:var(--dn)}
 .toast b{display:block;margin-bottom:2px}
 </style>
-<footer class="ft"><span>Pythia · Perp trading for Elysium. News mapped to price, orders routed to HyperCore.</span><nav class="flinks" aria-label="Legal"><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav><div class="sup"><span class="sl">Support</span><a class="so" href="https://x.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a><a class="so tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a></div><span>Prices, news and balances on this page are simulated. No orders are sent on-chain.</span></footer>
+<footer class="ft"><span>Pythia · Perp trading for Elysium. News mapped to price, orders routed to HyperCore.</span><span class="fca">$PYTHIA CA: <a class="cacp" title="Copy">0x53e00bdb2ef1e6662ba6433f5657bea58824227a</a></span><nav class="flinks" aria-label="Legal"><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav><div class="sup"><span class="sl">Support</span><a class="so" href="https://x.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a><a class="so tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a></div><span>Prices, news and balances on this page are simulated. No orders are sent on-chain.</span></footer>
 </div>
 <div class="wmenu" id="wmenu" hidden><div class="wbox" id="wmW"></div></div>
 <script src="config.js"></script>
@@ -1384,7 +1396,7 @@ const WB={HYPE:120,USDC:2500,kHYPE:40,WHYPE:0,KNTQ:0,ORBIT:0,LUMEN:0};
 let tA=TK[1],tB=TK[0],slip=.5,pickFor=null,swaps=[];
 const tkOf=s=>TK.find(t=>t.s===s);
 const ti=t=>`<span class="tki" data-l="${esc(String(t.s).slice(0,1))}">${imgTag(t.s)}<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#tk-${esc(t.s)}"/></svg></span>`;
-const lb=t=>t.tag==='New'?'<span class="lab nw">New</span>':t.tag==='Gas'?'<span class="lab g">Gas</span>':'';
+const lb=t=>t.tag==='New'?'<span class="lab nw">New</span>':t.tag==='Gas'?'<span class="lab g">Gas</span>':t.tag==='Official'?'<span class="lab g" style="color:#22C99A;background:rgba(34,201,154,.12)">Official</span>':'';
 const fa=(v,t)=>!v?'0':f(v,v>=1000?2:v>=1?4:v>=.01?5:8);
 function quote(a){
   const direct=tA.s==='HYPE'||tB.s==='HYPE'||tA.s==='WHYPE'||tB.s==='WHYPE'||(tA.s==='USDC'&&tB.s==='kHYPE')||(tA.s==='kHYPE'&&tB.s==='USDC');
@@ -1454,10 +1466,10 @@ const toUnits=(x,d)=>{const s=Number(x).toFixed(Math.min(d,18));const[i,fr='']=s
 const fromUnits=(v,d)=>Number(BigInt(v))/10**d;
 const isNat=t=>!t.addr||t.addr===NATIVE;
 const SWC='pySwapTok:v1';
-function swApply(L){const seen=new Set([NATIVE.toLowerCase()]),list=[{s:'HYPE',n:'HYPE (native gas)',c:'#3BD6FF',tag:'Gas',liq:0,v:0,addr:NATIVE,p:0}];
+function swApply(L){const PCA=pyCA().toLowerCase(),pp=L.find(x=>(x.addr||'').toLowerCase()===PCA)||{};LIVE.img.PYTHIA='pythia-token.png';const seen=new Set([NATIVE.toLowerCase(),PCA]),list=[{s:'HYPE',n:'HYPE (native gas)',c:'#3BD6FF',tag:'Gas',liq:0,v:0,addr:NATIVE,p:0},{s:'PYTHIA',n:'Pythia (official)',c:'#F93B18',tag:'Official',liq:pp.liq||0,v:pp.vol||0,addr:pyCA(),p:pp.p||0}];L=L.filter(x=>!/pythia/i.test((x.s||'')+' '+(x.n||''))||(x.addr||'').toLowerCase()===PCA);
   L.forEach(x=>{if(!/^0x[0-9a-fA-F]{40}$/.test(x.addr))return;const k=x.addr.toLowerCase();if(seen.has(k))return;seen.add(k);let s=x.s;if(list.some(t=>t.s===s))s=s+' ·'+x.addr.slice(-4);if(x.img)LIVE.img[s]=x.img;list.push({s,n:x.n,c:'#F93B18',tag:(Date.now()-new Date(x.created||0))<7*864e5?'New':'',liq:x.liq,v:x.vol,addr:x.addr,p:x.p})});
   const keepA=tA&&tA.addr,keepB=tB&&tB.addr,old={...WB};TK.length=0;list.forEach(t=>TK.push(t));for(const k in WB)delete WB[k];TK.forEach(t=>WB[t.s]=old[t.s]||0);
-  tA=TK.find(t=>t.addr===keepA)||TK[0];tB=TK.find(t=>t.addr===keepB&&t!==tA)||TK.find(t=>/^USD/i.test(t.s))||TK[1]||TK[0]}
+  tA=TK.find(t=>t.addr===keepA)||TK[0];tB=TK.find(t=>t.addr===keepB&&t!==tA)||TK.find(t=>t.s==='PYTHIA'&&t!==tA)||TK[1]||TK[0]}
 async function swFetchList(){const net=await gtNet();const a=EM.p1&&EM.net===net?EM.p1:await gtj('/networks/'+net+'/pools?page=1&include=base_token,dex');const b=await gtj('/networks/'+net+'/pools?page=2&include=base_token,dex').catch(()=>({data:[]}));return gtMap(a).concat(gtMap(b))}
 async function swLoad(){if(SWX.loaded)return;if(SWX.loading)return SWX.loading;SWX.loading=(async()=>{
   try{const c=JSON.parse(localStorage.getItem(SWC)||'null');if(c&&c.L&&c.L.length&&Date.now()-c.at<36e5){Object.assign(SWX.dec,c.dec||{});swApply(c.L);SWX.loaded=true;swBal();if(!$('swapV').hidden)swR();
@@ -1468,6 +1480,11 @@ async function swLoad(){if(SWX.loaded)return;if(SWX.loading)return SWX.loading;S
 
 async function swDec(){const need=TK.filter(t=>!isNat(t)&&SWX.dec[t.addr.toLowerCase()]==null);if(!need.length)return;
   try{const dr=await eBatch(need.map(t=>['eth_call',[{to:t.addr,data:'0x313ce567'},'latest']]));need.forEach((t,i)=>{if(dr[i]&&dr[i]!=='0x')SWX.dec[t.addr.toLowerCase()]=parseInt(dr[i],16)})}catch(e){console.warn('[Pythia] token decimals',e)}}
+/* ===== Official $PYTHIA contract ===== */
+function pyCA(){try{if(CFG.pythiaToken)return CFG.pythiaToken}catch{}return '0x53e00bdb2ef1e6662ba6433f5657bea58824227a'}
+setTimeout(()=>document.querySelectorAll('.pyca').forEach(e=>e.textContent=pyCA()),0);
+document.addEventListener('click',async e=>{const b=e.target.closest('.cacp');if(!b)return;e.preventDefault();try{await navigator.clipboard.writeText(pyCA())}catch{const t=document.createElement('textarea');t.value=pyCA();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}toast('Contract address copied','$PYTHIA · '+pyCA().slice(0,6)+'…'+pyCA().slice(-4),'b')});
+(()=>{const b=document.getElementById('buyPy');if(b)b.onclick=async()=>{if(typeof LIVE!=='undefined'&&LIVE.on){await swLoad();const P=TK.find(t=>t.s==='PYTHIA'),H=TK.find(t=>t.s==='HYPE');if(P){tB=P;if(H&&tA===P)tA=H;else if(H)tA=H;swR();const a=document.getElementById('amtA');if(a)a.focus()}}else toast('Swap','Connect on the live site to buy $PYTHIA.','b')}})();
 async function swFast(){if(!(LIVE.on&&wallet&&!demoW))return;const user=wallet;
   if(SWX.loaded){swBal();return}
   try{const r=await eRpc('eth_getBalance',[user,'latest']);if(user!==wallet)return;WB.HYPE=fromUnits(r,18);if(!$('swapV').hidden)swR()}catch{}swLoad()}
