@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pythia | Perp Trading on Elysium</title>
 <link rel="icon" href="logo-sm.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Trade Hyperliquid perps and Elysium tokens with market news pinned to the candles it moved. Non-custodial, orders signed in your wallet.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
@@ -1253,7 +1253,7 @@ async function useProvider(pv,name){try{const a=await pv.request({method:'eth_re
     wUI()}catch(err){toast('Connection cancelled','You can try again any time.')}}
 let AK=null,akLoading=null;
 function wcOpts(adapter,N){return{adapters:[adapter],networks:[N.arbitrum,N.mainnet,ELYNET],projectId:CFG.walletConnectProjectId,
-  metadata:{name:'Pythia',description:'Perp trading for Elysium',url:location.origin,icons:[location.origin+'/logo.png']},
+  metadata:{name:'Pythia',description:'Perp trading for Elysium',url:location.origin,icons:[location.origin+'/icon.png']},
   features:{analytics:false,email:false,socials:false,swaps:false,onramp:false},themeMode:'dark',themeVariables:{'--w3m-accent':'#F93B18','--w3m-border-radius-master':'2px'}}}
 async function wcLoad(){
   const V=CFG.appkitVersion||'1.7.3',errs=[];
