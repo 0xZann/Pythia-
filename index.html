@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pythia | Trade on Robinhood Chain</title>
-<link rel="icon" href="logo-sm.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="128x128" href="logo-sm.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="description" content="Trade Robinhood Chain tokens with market news pinned to the candles it moved. Non-custodial, swaps signed in your wallet.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
@@ -1033,7 +1034,7 @@ function header(){
   $('hVo').textContent=cmp(mk.vol);$('hOi').textContent=cmp(mk.oi);
   $('hFu').textContent=(mk.fu*100>=0?'':'')+f(mk.fu,4)+'%';$('hFu').className=mk.fu>=0?'up':'dn';
   const ms=3600000-Date.now()%3600000;$('hCd').textContent=String(Math.floor(ms/6e4)).padStart(2,'0')+':'+String(Math.floor(ms/1e3)%60).padStart(2,'0');
-  document.title=$('app').hidden?'Pythia | Trade on Robinhood Chain':f(p,mk.d)+' '+mk.s+' · Pythia';
+  document.title='Pythia | Trade on Robinhood Chain';
 }
 function mdd(){
   const el=$('mdd');el.innerHTML='<button disabled style="cursor:default;color:var(--mu);font-size:12px;min-height:30px"><b>Market</b><span>Last price</span><span>24h</span></button>';
@@ -1634,7 +1635,7 @@ function elyHead(){const x=EM.cur;if(!x)return;const p=mk.p||x.p;
   $('epIc').innerHTML=icon(x.s);$('epSym').textContent=x.s;$('epName').textContent=x.n;$('epP').textContent=usd(p,sigDec(p));$('epL').textContent=cmp(x.liq);$('epV').textContent=cmp(x.vol);$('epF').textContent=x.fdv?cmp(x.fdv):'--';$('epD').textContent=(x.dex||'--').replace(/-/g,' ');
   $('epA').textContent=x.addr?shortA(x.addr):'--';$('epA').title=x.addr||'';
   $('epLk').innerHTML=x.addr&&EM.net?`<a href="https://www.geckoterminal.com/${esc(EM.net)}/pools/${esc(x.pool)}" target="_blank" rel="noopener">GeckoTerminal</a><a href="https://dexscreener.com/${esc(CFG.dexscreenerChain)}/${esc(x.pool)}" target="_blank" rel="noopener">DexScreener</a>`:'';
-  if(LIVE.on)$('dataTag').textContent='Live · GeckoTerminal';document.title=usd(p,sigDec(p))+' '+x.s+' · Pythia'}
+  if(LIVE.on)$('dataTag').textContent='Live · GeckoTerminal';document.title='Pythia | Trade on Robinhood Chain'}
 async function elySelect(x){EM.cur=x;const d=sigDec(x.p);mk={s:x.s,p:x.p,d,tick:Math.pow(10,-d),szd:2,mx:1,lev:1,o24:x.p/(1+x.c),vol:x.vol,oi:0,fu:0,or:1,ely:true};
   bars=[];news=[];sel=null;$('pin').hidden=true;EM.trades=[];elyHead();elyListR();elyTrR();await elyGen()}
 async function elyGen(){const x=EM.cur;if(!x)return;
