@@ -7,7 +7,7 @@ window.PYTHIA_CONFIG = {
   telegram: 'https://t.me/usePythia',    // e.g. 'https://t.me/pythia_community'
 
   // Official $PYTHIA contract on Robinhood Chain. Leave empty to show "Coming soon".
-  pythiaToken: '',
+  pythiaToken: '0x60F16835f539140d24b0e081CdBd634eF4144AcA',
 
   // Optional: Robinhood Chain JSON-RPC URL (e.g. an Alchemy endpoint).
   // Empty uses the public RPC https://rpc.mainnet.chain.robinhood.com
