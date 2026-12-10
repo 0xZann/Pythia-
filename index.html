@@ -166,7 +166,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .caw{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:8px 8px 8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);max-width:100%}
 .caw b{font:600 13px "Plus Jakarta Sans",sans-serif;color:#fff;white-space:nowrap}.caw code{font:500 13px "JetBrains Mono",monospace;color:#cfc6c1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .caw button{flex:none;border:0;border-radius:999px;padding:8px 14px;font:600 12px "Plus Jakarta Sans",sans-serif;color:#fff;background:linear-gradient(90deg,#FD8801,#F93B18,#DE0266);cursor:pointer}
-.caw .ok{font:600 11px "Plus Jakarta Sans";color:#22C99A;padding:3px 8px;border-radius:999px;background:rgba(34,201,154,.12);white-space:nowrap}
+.caw .ok{flex:none;font:600 11px "Plus Jakarta Sans";color:#22C99A;padding:3px 8px;border-radius:999px;background:rgba(34,201,154,.12);white-space:nowrap}.caw b{flex:none}.caw code{flex:1 1 auto;min-width:0}
 .cabar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 auto 18px;padding:12px 14px;border-radius:16px;border:1px solid rgba(253,136,1,.35);background:linear-gradient(90deg,rgba(253,136,1,.08),rgba(222,2,102,.08));max-width:560px}
 .cabar img{width:30px;height:30px;border-radius:50%}.cabar .t{flex:1;min-width:0}.cabar .t b{display:block;font:600 14px "Plus Jakarta Sans";color:#fff}.cabar .t code{display:block;font:500 12px "JetBrains Mono";color:#bdb4ae;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cabar button{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 12px;font:600 12px "Plus Jakarta Sans";cursor:pointer}.cabar button.buy{border:0;background:linear-gradient(90deg,#FD8801,#F93B18,#DE0266)}
@@ -218,7 +218,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
   <h1>Trade Robinhood Chain tokens with the news <em>on the chart.</em></h1>
   <p class="lead">Pythia pins every headline to the candle it moved, so you can see why price moved before you buy. Swaps settle on Robinhood Chain and are signed in your own wallet.</p>
   <div class="cta"><a class="la" href="#trade">Trade</a><a class="gh" href="#swap" style="color:inherit;text-decoration:none">Swap</a></div>
-  <div class="caw" aria-label="Official PYTHIA contract address"><b>$PYTHIA</b><span class="ok">Official CA</span><code class="pyca">Coming soon</code><button type="button" class="cacp" hidden>Copy CA</button></div>
+  <div class="caw" aria-label="Official PYTHIA contract address"><b>$PYTHIA</b><span class="ok">Official</span><code class="pyca">Coming soon</code><button type="button" class="cacp" hidden>Copy CA</button></div>
   <div class="shot rv" style="--i:2" aria-label="Live preview of the chart with news pins">
     <div class="sb2"><b id="hpSym">ETH-USD</b><span class="n" id="hpPx">—</span><span class="n" id="hpCh">—</span><span class="mu">5m · news pins on</span></div>
     <div class="hf" id="hf"><canvas id="hc"></canvas><div class="co c1" id="co1"></div><div class="co c2" id="co2"></div></div>
@@ -1336,7 +1336,7 @@ function homeStats(){const L=EM.list||[],vol=L.reduce((a,x)=>a+(x.vol||0),0),liq
   $('sVol').textContent=L.length?cmp(vol):'--';$('sOi').textContent=L.length?cmp(liq):'--';$('sMk').textContent=String(L.length||'--');$('sFu').textContent=e?usd(e):'--'}
 function homeTrend(){const L=(LIVE.on&&LIVE.trend&&LIVE.trend.length?LIVE.trend:[...(EM.list||[])].sort((a,b)=>b.c-a.c)).slice(0,3);
   $('hTrend').innerHTML=L.map((x,i)=>`<a class="tm2 rv shown" href="#news"><span class="rk">${i+1}</span>${icon(x.s)}<span class="nm"><b>${esc(x.s)}</b><small>${esc(x.n)}</small></span><span class="pr"><b>${x.p?usd(x.p,sigDec(x.p)):'--'}</b><span class="n ${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></span></a>`).join('')}
-function heroMk(){const x=LIVE.on&&EM.list&&EM.list[0];if(x){const p=hB.length?hB[hB.length-1].c:x.p;return{s:x.s,p,o24:x.p/(1+x.c),d:sigDec(p),live:true}}return MK[0]}
+function heroMk(){const x=LIVE.on&&heroPick();if(x){const p=hB.length?hB[hB.length-1].c:x.p;return{s:x.s,p,o24:x.p/(1+x.c),d:sigDec(p),live:true}}return MK[0]}
 function homeTick(){if(!homeTick.k||homeTick.k++%5===0){homeTick.k=homeTick.k||1;try{homeStats();homeTrend()}catch(e){}}const m=heroMk();$('hpSym').textContent=m.s+'-USD';if(!hB.length)return;
   if(!m.live){const b=hB[hB.length-1];b.c=m.p;b.h=Math.max(b.h,b.c);b.l=Math.min(b.l,b.c)}const ch=(m.p-m.o24)/m.o24*100;
   $('hpPx').textContent=f(m.p,m.d);$('hpCh').textContent=sgn(ch)+'%';$('hpCh').className='n '+(ch>=0?'up':'dn');
@@ -1582,7 +1582,7 @@ function mapNews(){const step=tf*6e4;news=[];
   LIVE.news.filter(n=>(n.coin||'').toUpperCase()===mk.s.toUpperCase()||nwMatch(n)===mk.s).forEach(n=>{const t=Date.parse(n.time);if(!t)return;
     const i=bars.findIndex(b=>t>=b.t&&t<b.t+step);if(i<0)return;const b=bars[i],a=bars[Math.min(i+Math.max(1,Math.round(30/tf)),bars.length-1)];
     news.push({b,h:String(n.title||''),src:String(n.source||''),url:n.url,t,imp:(a.c-b.o)/b.o*100})})}
-async function heroPoll(){const x=LIVE.on&&EM.list[0];if(!x)return;
+async function heroPoll(){const x=LIVE.on&&heroPick();if(!x)return;
   try{const r=await gtj(`/networks/${EM.net}/pools/${x.pool}/ohlcv/minute?aggregate=5&limit=200&currency=usd&token=base`);
     const L=((r.data&&r.data.attributes&&r.data.attributes.ohlcv_list)||[]).map(c=>({t:c[0]*1000,o:+c[1],h:+c[2],l:+c[3],c:+c[4],v:+c[5]})).sort((a,b)=>a.t-b.t);
     if(L.length){hB=L;hN=[];homeTick();hreq()}}catch(e){console.warn('[Pythia] hero candles',e)}}
@@ -1637,12 +1637,20 @@ async function elyLoad(){
   if(!LIVE.on){if(!EM.list.length)EM.list=elyDemo();return}
   const net=await gtNet();const r=await gtj('/networks/'+net+'/'+(EM.kind==='new'?'new_pools':'pools')+'?page=1&include=base_token,dex');
   EM.list=uniqSym(gtMap(r));
+  const py=await pyPool();if(py){EM.list=[py,...EM.list.filter(x=>(x.addr||'').toLowerCase()!==py.addr.toLowerCase()&&!/^pythia$/i.test(x.s))]}
   EM.list.forEach(x=>{if(x.img)LIVE.img[x.s]=x.img;else if(LIVE.img[x.s]&&x.stock)delete LIVE.img[x.s]});
 }
+// The official $PYTHIA pool, found by contract address (it may not be in the top-pools page yet)
+async function pyPool(){const ca=pyCA();if(!ca||!EM.net)return null;if(pyPool.v&&Date.now()-pyPool.at<6e4)return pyPool.v;
+  try{const r=await gtj('/networks/'+EM.net+'/tokens/'+ca+'/pools?page=1&include=base_token,dex');const L=gtMap(r).filter(x=>(x.addr||'').toLowerCase()===ca.toLowerCase()).sort((a,b)=>(b.liq||0)-(a.liq||0));
+    if(L[0]){L[0].img=L[0].img||'pythia-token.png';L[0].s='PYTHIA';LIVE.img.PYTHIA='pythia-token.png';pyPool.v=L[0];pyPool.at=Date.now()}}catch(e){console.warn('[Pythia] PYTHIA pool',e)}
+  return pyPool.v||null}
+const STABLE=/^(USD[A-Z]*|USDC|USDT|USDG|DAI|W?ETH|WBTC)$/i;
+function heroPick(){const L=EM.list||[];return L.find(x=>/^pythia$/i.test(x.s))||L.find(x=>!STABLE.test(x.s))||L[0]}
 function elyDemo(){const D=[['WETH','Wrapped Ether',3615.4,-.0087,18e6,4.1e6,0,120],['ORBIT','Orbit (sample)',.147,.385,310e3,540e3,1.4e6,3],['LUMEN','Lumen (sample)',.0195,-.121,95e3,210e3,.42e6,6],['NOVA','Nova (sample)',.00214,.92,48e3,190e3,.21e6,1],['ASTRA','Astra (sample)',.0611,-.034,220e3,88e3,2.1e6,14],['MINT','Mint (sample)',.88,.011,410e3,64e3,8.8e6,40]];
   return D.map(([s,n,p,c,liq,vol,fdv,ageD])=>({pool:'demo-'+s,addr:'',s,n,img:'',p,c,liq,vol,fdv,mc:fdv,created:new Date(Date.now()-ageD*864e5).toISOString(),dex:ageD<10?'uniswap-v4-robinhood':'aerodrome-robinhood',pair:s+' / '+(s==='WETH'?'USDC':'WETH')}))}
 function elyListR(){const q=EM.q.toLowerCase(),L=EM.list.filter(x=>!q||x.s.toLowerCase().includes(q)||String(x.n).toLowerCase().includes(q)||x.addr.toLowerCase()===q);
-  $('elL').innerHTML=L.length?L.map((x,i)=>`<button class="elr" data-ei="${EM.list.indexOf(x)}" aria-current="${EM.cur&&EM.cur.pool===x.pool}">${icon(x.s)}<span class="nm"><b>${esc(x.s)}</b><small>${esc(x.n)} · ${cmp(x.liq)} liq</small></span><span class="pr n">${usd(x.p,sigDec(x.p))}<span class="${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></span></button>`).join(''):'<p class="emp" style="padding:24px 10px">'+(EM.list.length?'No token matches that search.':'Loading Robinhood Chain tokens…')+'</p>'}
+  $('elL').innerHTML=L.length?L.map((x,i)=>`<button class="elr" data-ei="${EM.list.indexOf(x)}" aria-current="${EM.cur&&EM.cur.pool===x.pool}">${icon(x.s)}<span class="nm"><b>${esc(x.s)}</b><small>${esc(x.n)} · ${cmp(x.liq)} liq</small></span><span class="pr n">${usd(x.p,sigDec(x.p))}<span class="${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></span></button>`).join(''):'<p class="emp" style="padding:24px 10px">'+(EM.list.length?'Searching Robinhood Chain… if nothing shows up, paste the contract address.':'Loading Robinhood Chain tokens…')+'</p>'}
 function elyHead(){const x=EM.cur;if(!x)return;const p=mk.p||x.p;
   $('eSym').innerHTML=icon(x.s)+'<span>'+esc(x.s)+'<small>'+esc(x.pair||x.n)+'</small></span>';
   $('ePx').textContent=usd(p,sigDec(p));$('ePx').className='n px '+(x.c>=0?'up':'dn');$('eCh').textContent=sgn(x.c*100)+'%';$('eCh').className='n '+(x.c>=0?'up':'dn');
@@ -1676,7 +1684,12 @@ async function setMode(m){if((m==='ely')===EM.on)return;
   try{localStorage.setItem('pyMode',m)}catch{}}
 $('msw').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
 $('elT').onclick=async e=>{const b=e.target.closest('button');if(!b)return;EM.kind=b.dataset.k;[...$('elT').children].forEach(x=>x.setAttribute('aria-pressed',x===b));EM.list=[];elyListR();try{await elyLoad()}catch{EM.list=elyDemo()}elyListR()};
-$('elQ').oninput=()=>{EM.q=$('elQ').value.trim();elyListR()};
+$('elQ').oninput=()=>{EM.q=$('elQ').value.trim();elyListR();clearTimeout(EM.st);EM.st=setTimeout(elySearch,450)};
+async function elySearch(){const q=EM.q;if(!LIVE.on||q.length<2||!EM.net)return;
+  try{const isAddr=/^0x[0-9a-fA-F]{40}$/.test(q);
+    const r=await gtj(isAddr?'/networks/'+EM.net+'/tokens/'+q+'/pools?page=1&include=base_token,dex':'/search/pools?query='+encodeURIComponent(q)+'&network='+EM.net+'&include=base_token,dex');
+    if(EM.q!==q)return;const have=new Set(EM.list.map(x=>x.pool));const add=uniqSym(gtMap(r)).filter(x=>!have.has(x.pool));
+    if(add.length){EM.list=EM.list.concat(add);add.forEach(x=>{if(x.img)LIVE.img[x.s]=x.img});elyListR()}}catch(e){console.warn('[Pythia] search',e)}}
 $('elL').onclick=e=>{const b=e.target.closest('[data-ei]');if(b)elySelect(EM.list[+b.dataset.ei])};
 $('epB').onclick=()=>{$('epB').setAttribute('aria-pressed',true);$('epS').setAttribute('aria-pressed',false);$('epGo').textContent='Buy on Swap';$('epGo').className='go b'};
 $('epS').onclick=()=>{$('epS').setAttribute('aria-pressed',true);$('epB').setAttribute('aria-pressed',false);$('epGo').textContent='Sell on Swap';$('epGo').className='go s'};
