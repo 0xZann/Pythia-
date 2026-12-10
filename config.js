@@ -17,6 +17,10 @@ window.PYTHIA_CONFIG = {
   geckoNetwork: 'robinhood',
   dexscreenerChain: 'robinhood',
 
+  // Logo for tokenized stocks, by ticker. {SYMBOL} is replaced with e.g. NVDA.
+  // Empty uses https://financialmodelingprep.com/image-stock/{SYMBOL}.png
+  stockLogoUrl: '',
+
   // Headlines pinned on the chart and listed on the News page
   newsUrl: 'news.json'
 };

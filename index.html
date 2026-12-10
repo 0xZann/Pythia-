@@ -1458,7 +1458,7 @@ const pad32=h=>String(h).toLowerCase().replace(/^0x/,'').padStart(64,'0');
 const toUnits=(x,d)=>{const s=Number(x).toFixed(Math.min(d,18));const[i,fr='']=s.split('.');return BigInt(i||0)*10n**BigInt(d)+BigInt((fr+'0'.repeat(d)).slice(0,d)||'0')};
 const fromUnits=(v,d)=>Number(BigInt(v))/10**d;
 const isNat=t=>!t.addr||t.addr===NATIVE;
-const SWC='pySwapTok:v2';
+const SWC='pySwapTok:v3';
 function swApply(L){const PCA=pyCA().toLowerCase(),pp=PCA&&L.find(x=>(x.addr||'').toLowerCase()===PCA)||{};LIVE.img.PYTHIA='pythia-token.png';const seen=new Set([NATIVE.toLowerCase(),PCA]),list=[{s:'ETH',n:'Ether (native gas)',c:'#627EEA',tag:'Gas',liq:0,v:0,addr:NATIVE,p:0},...(PCA?[{s:'PYTHIA',n:'Pythia (official)',c:'#F93B18',tag:'Official',liq:pp.liq||0,v:pp.vol||0,addr:pyCA(),p:pp.p||0}]:[])];L=L.filter(x=>!/pythia/i.test((x.s||'')+' '+(x.n||''))||(x.addr||'').toLowerCase()===PCA);
   L.forEach(x=>{if(!/^0x[0-9a-fA-F]{40}$/.test(x.addr))return;const k=x.addr.toLowerCase();if(seen.has(k))return;seen.add(k);let s=x.s;if(list.some(t=>t.s===s))s=s+' ·'+x.addr.slice(-4);if(x.img)LIVE.img[s]=x.img;list.push({s,n:x.n,c:'#F93B18',tag:(Date.now()-new Date(x.created||0))<7*864e5?'New':'',liq:x.liq,v:x.vol,addr:x.addr,p:x.p})});
   const keepA=tA&&tA.addr,keepB=tB&&tB.addr,old={...WB};TK.length=0;list.forEach(t=>TK.push(t));for(const k in WB)delete WB[k];TK.forEach(t=>WB[t.s]=old[t.s]||0);
@@ -1609,6 +1609,8 @@ async function gtNet(){if(EM.net)return EM.net;const want=CFG.geckoNetwork||'rob
   throw new Error('Robinhood Chain not found on GeckoTerminal')}
 const unEnt=t=>String(t).replace(/&(amp|lt|gt|quot|#39|apos);/g,(m,k)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'",apos:"'"}[k]));
 const STOCK=/robinhood|common stock|\betf\b|\btrust\b|\bcorp\b|\binc\b|\bclass [a-c]\b|\bplc\b|\bltd\b|\bholdings\b/i;
+// Company logo for a tokenized stock, by ticker. Unknown tickers fall back to the letter icon.
+const stockLogo=sym=>{const t=String(sym).toUpperCase().replace(/[^A-Z0-9.]/g,'');return t?String(CFG.stockLogoUrl||'https://financialmodelingprep.com/image-stock/{SYMBOL}.png').replace('{SYMBOL}',encodeURIComponent(t)):''};
 const uniqSym=L=>{const best={};L.forEach(x=>{const k=String(x.s).toUpperCase();if(!best[k]||(x.liq||0)>(best[k].liq||0))best[k]=x});return L.filter(x=>best[String(x.s).toUpperCase()]===x)};
 function gtMap(r){const inc={};(r.included||[]).forEach(t=>inc[t.id]=t.attributes);
   const L=(r.data||[]).map(p=>{const a=p.attributes,bid=p.relationships&&p.relationships.base_token&&p.relationships.base_token.data&&p.relationships.base_token.data.id,bt=inc[bid]||{},dex=p.relationships&&p.relationships.dex&&p.relationships.dex.data&&p.relationships.dex.data.id;
@@ -1617,7 +1619,7 @@ function gtMap(r){const inc={};(r.included||[]).forEach(t=>inc[t.id]=t.attribute
       liq:+a.reserve_in_usd||0,vol:+(a.volume_usd&&a.volume_usd.h24)||0,fdv:+a.fdv_usd||+a.market_cap_usd||0,mc:+a.market_cap_usd||0,created:a.pool_created_at,dex:dex||'',pair:a.name}}).filter(x=>x.p>0);
   // Tokens issued with a shared issuer logo (e.g. tokenized stocks) get Pythia's own letter icon instead
   const by={};L.forEach(x=>{if(x.img)(by[x.img]=by[x.img]||new Set()).add(x.s)});
-  L.forEach(x=>{x.stock=STOCK.test(x.n||'');if(x.stock||(x.img&&by[x.img].size>1))x.img=''});return L}
+  L.forEach(x=>{x.stock=STOCK.test(x.n||'');if(x.stock)x.img=stockLogo(x.s);else if(x.img&&by[x.img].size>1)x.img=''});return L}
 async function elyLoad(){
   if(!LIVE.on){if(!EM.list.length)EM.list=elyDemo();return}
   const net=await gtNet();const r=await gtj('/networks/'+net+'/'+(EM.kind==='new'?'new_pools':'pools')+'?page=1&include=base_token,dex');
