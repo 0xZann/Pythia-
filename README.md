@@ -1,17 +1,15 @@
 # Pythia
 
-Perp trading for Elysium. A static website (no build step) with a home page, a perp terminal, swap, portfolio and news.
+Trading on Robinhood Chain. A static website (no build step) with a home page, a spot trading terminal, swap, portfolio and news.
 
 ## What is live
 
 | Page | Data |
 |---|---|
-| Trade | **Live** from Hyperliquid: prices, candles, order book, trades, funding, open interest (REST + WebSocket) |
-| Portfolio | **Live** for a connected wallet: account value, positions, spot balances, fills, value history |
-| News | **Live** trending coins from CoinGecko, biggest movers from Hyperliquid, headlines from `news.json` |
-| Trade · Elysium mode | **Live** from GeckoTerminal: all Elysium tokens (top and new pools), candles, liquidity, volume, recent trades |
-| Swap | **Preview** — quotes use live CoinGecko prices; swapping is disabled until an Elysium DEX router is connected |
-| Placing orders | **Live** on HyperCore: market, limit, reduce only, TP/SL, leverage, cancel, close. Signed in the browser with a one-time approved trading key (cannot withdraw) |
+| Trade | **Live** from GeckoTerminal: Robinhood Chain tokens (top and new pools), candles, liquidity, volume, recent trades, with news pinned to the chart. Buying and selling goes through Swap |
+| Swap | **Live** on Robinhood Chain (chain 4663), routed through `/api/swap`. Gas is paid in ETH |
+| Portfolio | **Live** for a connected wallet: token balances on Robinhood Chain and recent swaps |
+| News | **Live** trending pools on Robinhood Chain from GeckoTerminal, biggest movers, headlines from `news.json` and `/api/news` |
 
 If the live APIs cannot be reached, the site falls back to demo data automatically.
 
@@ -38,22 +36,16 @@ python3 -m http.server 3000
 3. In the Reown dashboard, add your domain (e.g. `pythia-trade.vercel.app`) to the allowed domains.
 4. Commit and push. The Connect wallet button now opens the WalletConnect modal (QR code, mobile wallets and browser extensions).
 
-## Trading
-
-- First order: the wallet signs once to approve a Pythia trading key. The key lives only in that browser, can place and cancel orders, and **cannot withdraw**. Users can revoke it on Hyperliquid (Settings → API).
-- **Test first:** set `hlNetwork: 'testnet'` in `config.js`, get test USDC from the Hyperliquid testnet faucet, place a few small orders, then switch back to `'mainnet'`.
-- Minimum order value on Hyperliquid is $10. Market orders use a 5% price limit.
-
 ## Swap
 
-Swaps on Elysium are routed by the 0x Swap API (chain 99901) through `/api/swap`, so the API key never reaches the browser.
+Swaps on Robinhood Chain are routed by the 0x Swap API (chain 4663) through `/api/swap`, so the API key never reaches the browser. Check that your swap provider supports Robinhood Chain; set `SWAP_CHAIN_ID` only if you need a different chain id.
 
 1. Get a free API key at https://dashboard.0x.org
 2. Vercel → your project → Settings → Environment Variables → add `ZEROX_API_KEY`
 3. Optional fee: add `SWAP_FEE_BPS` (e.g. `20` = 0.2%) and `SWAP_FEE_RECIPIENT` (your wallet)
 4. Redeploy
 
-The token list comes from the top Elysium pools on GeckoTerminal. The wallet is switched to Elysium (or the network is added) before each swap.
+The token list comes from the top Robinhood Chain pools on GeckoTerminal. The wallet is switched to Robinhood Chain (or the network is added) before each swap.
 
 ## News
 
@@ -65,7 +57,7 @@ Pages live at `/home`, `/trade`, `/swap`, `/portfolio` and `/news`. On Vercel th
 
 ## Settings
 
-Edit `config.js`: markets, X and Telegram links, optional Elysium RPC, and the Hyperliquid endpoints.
+Edit `config.js`: X and Telegram links, the official `$PYTHIA` contract (empty shows "Coming soon"), and an optional Robinhood Chain RPC.
 
 ## Adding headlines to the chart
 
