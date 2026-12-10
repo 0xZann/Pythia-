@@ -1563,10 +1563,17 @@ async function liveInit(){
 }
 async function newsLoad(){let man=[],auto=[];
   try{const nj=await fetch(CFG.newsUrl,{cache:'no-store'}).then(r=>r.ok?r.json():[]);man=Array.isArray(nj)?nj:[]}catch{}
-  if(CFG.newsApi){try{const a=await fetch(CFG.newsApi).then(r=>r.ok?r.json():[]);(Array.isArray(a)?a:[]).forEach(n=>(n.coins&&n.coins.length?n.coins:['']).forEach(c=>auto.push({time:n.time,coin:c,title:n.title,source:n.source,url:n.url})))}catch{}}
+  if(CFG.newsApi){try{const a=await fetch(CFG.newsApi).then(r=>r.ok?r.json():[]);(Array.isArray(a)?a:[]).forEach(n=>(n.coins&&n.coins.length?n.coins:['']).forEach(c=>auto.push({time:n.time,coin:c,title:n.title,source:n.source,url:n.url,rh:!!n.rh})))}catch{}}
   const seen=new Set();LIVE.news=[...man,...auto].filter(n=>{const k=(n.coin||'')+'|'+n.title;if(seen.has(k))return false;seen.add(k);return true})}
+const RHN=/robinhood|tokeni[sz]|stock tokens?|tokenized (stocks?|equit)|real[- ]world assets?|\bRWAs?\b|arbitrum/i;
+function nwMatch(n){const t=String(n.title||'');
+  for(const x of (EM.list||[])){const sy=String(x.s).replace(/[^A-Za-z0-9]/g,'');
+    if(sy.length>=3&&!/^(USD|THE|AND|FOR|NEW|ETH|BTC|WETH|USDC|USDG|USDT)$/.test(sy)&&new RegExp('\\b\\$?'+sy+'\\b').test(t))return x.s;
+    if(x.stock){const nm=String(x.n||'').split(/[,•(]/)[0].replace(/\b(Inc|Corp|Corporation|Technologies|Class [A-C]|Common Stock|Holdings|PBC|Trust|ETF|SPDR)\b\.?/gi,'').trim().split(/\s+/)[0]||'';
+      if(nm.length>=4&&new RegExp('\\b'+nm.replace(/[^A-Za-z0-9]/g,'')+'\\b','i').test(t))return x.s}}
+  return n.rh||RHN.test(t)?'RH':''}
 function mapNews(){const step=tf*6e4;news=[];
-  LIVE.news.filter(n=>(n.coin||'').toUpperCase()===mk.s.toUpperCase()).forEach(n=>{const t=Date.parse(n.time);if(!t)return;
+  LIVE.news.filter(n=>(n.coin||'').toUpperCase()===mk.s.toUpperCase()||nwMatch(n)===mk.s).forEach(n=>{const t=Date.parse(n.time);if(!t)return;
     const i=bars.findIndex(b=>t>=b.t&&t<b.t+step);if(i<0)return;const b=bars[i],a=bars[Math.min(i+Math.max(1,Math.round(30/tf)),bars.length-1)];
     news.push({b,h:String(n.title||''),src:String(n.source||''),url:n.url,t,imp:(a.c-b.o)/b.o*100})})}
 async function heroPoll(){const x=LIVE.on&&EM.list[0];if(!x)return;
@@ -1717,10 +1724,10 @@ function nwR(){
     <div class="act"><a href="#swap" data-tw="${i}">Swap</a><a class="pr" href="#trade" data-tc="${i}">Chart</a></div></article>`).join('')||'<p class="emp">Loading Robinhood Chain tokens…</p>';
   document.querySelector('#nwV .chip2').lastChild.textContent=live?'Live · GeckoTerminal':'Updated live · demo data';
   let feed;
-  if(LIVE.on){const seenT=new Set();feed=[...LIVE.news].map(n=>({t:Date.parse(n.time)||0,h:String(n.title||''),src:String(n.source||''),s:String(n.coin||''),url:n.url})).filter(x=>!seenT.has(x.h)&&seenT.add(x.h)).sort((a,b)=>b.t-a.t).slice(0,20)}
+  if(LIVE.on){const seenT=new Set();feed=[...LIVE.news].map(n=>{const m=nwMatch(n);return{t:Date.parse(n.time)||0,h:String(n.title||''),src:String(n.source||''),s:m==='RH'?'':m,url:n.url,ok:!!m}}).filter(x=>x.ok&&!seenT.has(x.h)&&seenT.add(x.h)).sort((a,b)=>b.t-a.t).slice(0,20)}
   else feed=[...news.map(e=>({t:e.t,h:e.h,src:e.src,s:mk.s,imp:e.imp,e})),{t:Date.now()-36e5*2,h:'Sample: ORBIT pool crosses $300K liquidity after launch',src:'Demo alert',s:'ORBIT',imp:null},{t:Date.now()-36e5*5,h:'Sample: swap volume on Robinhood Chain hits a weekly high',src:'Demo data',s:'WETH',imp:null},{t:Date.now()-36e5*7,h:'Sample: LUMEN deployer moves 12% of supply to a new wallet',src:'Demo alert',s:'LUMEN',imp:null}].sort((a,b)=>b.t-a.t).slice(0,10);
   nwR.feed=feed;
-  $('nfeed').innerHTML=feed.length?feed.map((x,i)=>`<li tabindex="0" data-fi="${i}">${icon(x.s)}<span><b>${esc(x.h)}</b><small>${x.t?hm(x.t):''} · ${esc(x.src)}${x.s?' · '+esc(x.s):''}</small></span><span class="im n ${x.imp==null?'mu':x.imp>=0?'up':'dn'}">${x.imp==null?'':sgn(x.imp)+'%'}</span></li>`).join(''):'<li class="mu" style="cursor:default">Add headlines to news.json to show them here and on the chart.</li>';
+  $('nfeed').innerHTML=feed.length?feed.map((x,i)=>`<li tabindex="0" data-fi="${i}">${icon(x.s)}<span><b>${esc(x.h)}</b><small>${x.t?hm(x.t):''} · ${esc(x.src)}${x.s?' · '+esc(x.s):''}</small></span><span class="im n ${x.imp==null?'mu':x.imp>=0?'up':'dn'}">${x.imp==null?'':sgn(x.imp)+'%'}</span></li>`).join(''):'<li class="mu" style="cursor:default">No Robinhood Chain news right now. Headlines about Robinhood, tokenized stocks and listed tokens show up here.</li>';
   const mv=[...(EM.list||[])].sort((a,b)=>Math.abs(b.c)-Math.abs(a.c)).slice(0,6);
   $('movers').innerHTML='<div class="al">'+mv.map(x=>`<div>${icon(x.s)}<b>${esc(x.s)}</b><span class="mu n" style="font-size:12px">${cmp(x.vol)}</span><span class="v n ${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></div>`).join('')+'</div>';
 }
