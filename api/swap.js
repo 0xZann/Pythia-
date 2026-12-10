@@ -1,9 +1,10 @@
 // Vercel serverless function: GET /api/swap
-// Proxies 0x Swap API (allowance-holder) for Elysium (chain 99901) so the API key stays on the server.
+// Proxies 0x Swap API (allowance-holder) for Robinhood Chain (chain 4663) so the API key stays on the server.
 // Env vars (Vercel → Settings → Environment Variables):
 //   ZEROX_API_KEY       required, free at https://dashboard.0x.org
 //   SWAP_FEE_BPS        optional, e.g. 20 = 0.2% fee to you
 //   SWAP_FEE_RECIPIENT  optional, your wallet address for that fee
+//   SWAP_CHAIN_ID       optional, defaults to 4663 (Robinhood Chain mainnet)
 const ADDR = /^0x[0-9a-fA-F]{40}$/;
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -15,7 +16,8 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'Invalid swap request.' });
   if (q.taker && !ADDR.test(q.taker)) return res.status(400).json({ error: 'Invalid wallet address.' });
   if (mode === 'quote' && !q.taker) return res.status(400).json({ error: 'Connect a wallet to swap.' });
-  const p = new URLSearchParams({ chainId: '99901', sellToken: q.sellToken, buyToken: q.buyToken, sellAmount: q.sellAmount });
+  const chainId = /^\d+$/.test(process.env.SWAP_CHAIN_ID || '') ? process.env.SWAP_CHAIN_ID : '4663';
+  const p = new URLSearchParams({ chainId, sellToken: q.sellToken, buyToken: q.buyToken, sellAmount: q.sellAmount });
   if (q.taker) p.set('taker', q.taker);
   const slip = Math.min(5000, Math.max(1, parseInt(q.slippageBps || '50', 10) || 50));
   p.set('slippageBps', String(slip));

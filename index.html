@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pythia | Perp Trading on Elysium</title>
+<title>Pythia | Trade on Robinhood Chain</title>
 <link rel="icon" href="logo-sm.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Trade Hyperliquid perps and Elysium tokens with market news pinned to the candles it moved. Non-custodial, orders signed in your wallet.">
+<meta name="description" content="Trade Robinhood Chain tokens with market news pinned to the candles it moved. Non-custodial, swaps signed in your wallet.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pythia">
-<meta property="og:title" content="Pythia | Perp Trading on Elysium">
-<meta property="og:description" content="Trade Hyperliquid perps and Elysium tokens with the news on the chart.">
+<meta property="og:title" content="Pythia | Trade on Robinhood Chain">
+<meta property="og:description" content="Trade Robinhood Chain tokens with the news on the chart.">
 <meta property="og:url" content="https://pythiatrade.fun/">
 <meta property="og:image" content="https://pythiatrade.fun/og.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pythia | Perp Trading on Elysium">
-<meta name="twitter:description" content="Trade Hyperliquid perps and Elysium tokens with the news on the chart.">
+<meta name="twitter:title" content="Pythia | Trade on Robinhood Chain">
+<meta name="twitter:description" content="Trade Robinhood Chain tokens with the news on the chart.">
 <meta name="twitter:image" content="https://pythiatrade.fun/og.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -91,6 +91,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 <symbol id="tk-ELY" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1A1030"/><path d="M11 9h10M11 16h8M11 23h10M11 9v14" stroke="#FFB38A" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="tk-BTC" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path d="M12.5 9.5h5.2c2 0 3.3 1 3.3 2.7 0 1.3-.8 2.1-1.9 2.4 1.5.3 2.5 1.2 2.5 2.8 0 2-1.5 3.1-3.8 3.1h-5.3zM12.5 15.2h5.6M14.2 7.8v2M17.2 7.8v2M14.2 20.5v2M17.2 20.5v2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="tk-ETH" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#627EEA"/><path d="M16 5.5v8.2l6.6 3z" fill="#fff" fill-opacity=".6"/><path d="M16 5.5 9.4 16.7l6.6-3z" fill="#fff"/><path d="M16 21.6v5l6.6-9.1z" fill="#fff" fill-opacity=".6"/><path d="M16 26.6v-5l-6.6-4.1z" fill="#fff"/><path d="M16 20.3l6.6-3.6-6.6-3z" fill="#fff" fill-opacity=".2"/><path d="M9.4 16.7l6.6 3.6v-6.6z" fill="#fff" fill-opacity=".6"/></symbol>
+<symbol id="tk-WETH" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#627EEA"/><path d="M16 5.5v8.2l6.6 3z" fill="#fff" fill-opacity=".6"/><path d="M16 5.5 9.4 16.7l6.6-3z" fill="#fff"/><path d="M16 21.6v5l6.6-9.1z" fill="#fff" fill-opacity=".6"/><path d="M16 26.6v-5l-6.6-4.1z" fill="#fff"/><path d="M16 20.3l6.6-3.6-6.6-3z" fill="#fff" fill-opacity=".2"/><path d="M9.4 16.7l6.6 3.6v-6.6z" fill="#fff" fill-opacity=".6"/></symbol>
 <symbol id="tk-SOL" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#0B0B12"/><defs><linearGradient id="gS" x1="0" x2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><path d="M10.5 10h12.5l-2.5 2.6H8zM8 14.7h12.5l2.5 2.6H10.5zM10.5 19.4h12.5l-2.5 2.6H8z" fill="url(#gS)"/></symbol>
 <symbol id="tk-LUMEN" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="url(#gL)"/><circle cx="16" cy="16" r="4.4" fill="#fff"/><g stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M16 6.5v3M16 22.5v3M6.5 16h3M22.5 16h3M9.3 9.3l2.1 2.1M20.6 20.6l2.1 2.1M9.3 22.7l2.1-2.1M20.6 11.4l2.1-2.1"/></g></symbol>
 </defs></svg>
@@ -171,7 +172,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .fca{font:500 12px "JetBrains Mono",monospace;color:#9c938e;word-break:break-all}.fca a{color:#cfc6c1;text-decoration:none;cursor:pointer}
 @media (max-width:600px){.caw code{max-width:150px}}
 .hlogo{perspective:1100px}
-.p3d{position:relative;width:100%;aspect-ratio:420/411;transform-style:preserve-3d;will-change:transform}
+.p3d{position:relative;width:100%;aspect-ratio:1/1;transform-style:preserve-3d;will-change:transform}
 .p3d i{position:absolute;inset:0;-webkit-mask:var(--pm) center/contain no-repeat;mask:var(--pm) center/contain no-repeat;backface-visibility:visible}
 .p3d .pf{background:linear-gradient(165deg,#fff 0%,#ececec 30%,#b4b4b4 50%,#fbfbfb 64%,#c8c8c8 82%,#f4f4f4 100%)}
 .p3d .ps{background:linear-gradient(225deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 60%);background-size:300% 100%;background-position:150% 0}
@@ -211,14 +212,14 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 <div class="top2">
 
 <section class="hw hero">
-  <div class="hglow" aria-hidden="true"></div><div class="hlogo" role="img" aria-label="Pythia logo"><div class="p3d" id="p3d" style="--pm:url(data:image/png;base64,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)"><div class="hglow3"></div></div></div>
-  <span class="pill"><i></i>Live on HyperCore · perps up to 40x</span>
-  <h1>Trade Elysium perps with the news <em>on the chart.</em></h1>
-  <p class="lead">Pythia pins every headline to the candle it moved, so you can see why price moved before you size in. Orders execute on HyperCore with up to 40x leverage.</p>
+  <div class="hglow" aria-hidden="true"></div><div class="hlogo" role="img" aria-label="Pythia logo"><div class="p3d" id="p3d" style="--pm:url(logo-3d-mask.png)"><div class="hglow3"></div></div></div>
+  <span class="pill"><i></i>Live on Robinhood Chain · gas in ETH</span>
+  <h1>Trade Robinhood Chain tokens with the news <em>on the chart.</em></h1>
+  <p class="lead">Pythia pins every headline to the candle it moved, so you can see why price moved before you buy. Swaps settle on Robinhood Chain and are signed in your own wallet.</p>
   <div class="cta"><a class="la" href="#trade">Trade</a><a class="gh" href="#swap" style="color:inherit;text-decoration:none">Swap</a></div>
-  <div class="caw" aria-label="Official PYTHIA contract address"><b>$PYTHIA</b><span class="ok">Official</span><code class="pyca">0x53e00bdb2ef1e6662ba6433f5657bea58824227a</code><button type="button" class="cacp">Copy CA</button></div>
+  <div class="caw" aria-label="Official PYTHIA contract address"><b>$PYTHIA</b><span class="ok">Official CA</span><code class="pyca">Coming soon</code><button type="button" class="cacp" hidden>Copy CA</button></div>
   <div class="shot rv" style="--i:2" aria-label="Live preview of the chart with news pins">
-    <div class="sb2"><b id="hpSym">HYPE-USD</b><span class="n" id="hpPx">—</span><span class="n" id="hpCh">—</span><span class="mu">5m · news pins on</span></div>
+    <div class="sb2"><b id="hpSym">ETH-USD</b><span class="n" id="hpPx">—</span><span class="n" id="hpCh">—</span><span class="mu">5m · news pins on</span></div>
     <div class="hf" id="hf"><canvas id="hc"></canvas><div class="co c1" id="co1"></div><div class="co c2" id="co2"></div></div>
   </div>
 </section>
@@ -331,10 +332,10 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style>
 <section class="hw hs" id="hStats" style="padding-top:clamp(20px,3vw,40px)">
   <div class="stats">
-    <div class="rv"><span class="sl2">24h volume</span><b id="sVol">—</b><small>across listed markets</small></div>
-    <div class="rv" style="--i:1"><span class="sl2">Open interest</span><b id="sOi">—</b><small>across listed markets</small></div>
-    <div class="rv" style="--i:2"><span class="sl2">Perp markets</span><b id="sMk">—</b><small>available on HyperCore</small></div>
-    <div class="rv" style="--i:3"><span class="sl2">HYPE funding</span><b id="sFu">—</b><small>per hour, paid by longs when positive</small></div>
+    <div class="rv"><span class="sl2">24h volume</span><b id="sVol">—</b><small>across top pools</small></div>
+    <div class="rv" style="--i:1"><span class="sl2">Liquidity</span><b id="sOi">—</b><small>in top pools</small></div>
+    <div class="rv" style="--i:2"><span class="sl2">Tokens</span><b id="sMk">—</b><small>listed on Robinhood Chain</small></div>
+    <div class="rv" style="--i:3"><span class="sl2">ETH price</span><b id="sFu">—</b><small>gas token on Robinhood Chain</small></div>
   </div>
 </section>
 
@@ -342,9 +343,9 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
   <h2 class="rv">One app for the whole trade</h2>
   <p class="sub rv" style="--i:1">Read the news, size the position, swap what you need and track it all without switching tabs.</p>
   <div class="apps">
-    <a class="app rv" href="#trade"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b>Trade</b><span>Perps on HyperCore with headlines pinned to the candles they moved.</span><em>Open Trade</em></a>
-    <a class="app rv" style="--i:1" href="#swap"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg></span><b>Swap</b><span>Swap tokens on Elysium, routed through HYPE when there is no direct pool.</span><em>Open Swap</em></a>
-    <a class="app rv" style="--i:2" href="#portfolio"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><b>Portfolio</b><span>Account value, open positions, balances and every fill in one view.</span><em>Open Portfolio</em></a>
+    <a class="app rv" href="#trade"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b>Trade</b><span>Robinhood Chain tokens with headlines pinned to the candles they moved.</span><em>Open Trade</em></a>
+    <a class="app rv" style="--i:1" href="#swap"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg></span><b>Swap</b><span>Swap tokens on Robinhood Chain, routed through ETH when there is no direct pool.</span><em>Open Swap</em></a>
+    <a class="app rv" style="--i:2" href="#portfolio"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><b>Portfolio</b><span>Wallet value, token balances and every swap in one view.</span><em>Open Portfolio</em></a>
     <a class="app rv" style="--i:3" href="#news"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span><b>News</b><span>What is trending today and the biggest movers of the last 24 hours.</span><em>Open News</em></a>
   </div>
 </section>
@@ -358,8 +359,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 
 <section class="band" id="hMk"><div class="hw hs">
   <h2 class="rv">Markets</h2>
-  <p class="sub rv" style="--i:1">Perpetual contracts settled in USDC. Prices update every second.</p>
-  <div class="scroll rv"><table class="mt"><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>24h volume</th><th>Max leverage</th><th></th></tr></thead><tbody id="hmt"></tbody></table></div>
+  <p class="sub rv" style="--i:1">The busiest pools on Robinhood Chain, priced in USD.</p>
+  <div class="scroll rv"><table class="mt"><thead><tr><th>Token</th><th>Price</th><th>24h change</th><th>24h volume</th><th>Liquidity</th><th></th></tr></thead><tbody id="hmt"></tbody></table></div>
 </div></section>
 
 <section class="hw hs" id="hFt">
@@ -389,49 +390,49 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 <text x="8" y="73" fill="#8C8C94" font-size="10">SPREAD 0.0004</text>
 <text x="8" y="92" fill="#22C99A">4.8235</text><text x="8" y="111" fill="#22C99A">4.8231</text>
 </g></svg>
-      <h3>Execution on HyperCore</h3>
-      <p>Orders route to HyperCore's on-chain order book. Market, limit, reduce only and attached TP/SL, with Hyperliquid fees from 0.045% taker and 0.015% maker, lower at higher volume tiers.</p>
+      <h3>Best price across pools</h3>
+      <p>Swaps are quoted across the DEX pools on Robinhood Chain and settled on-chain from your wallet. You set the slippage, and gas is paid in ETH.</p>
     </article>
     <article class="rv" style="--i:3">
-      <svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="20" width="300" height="80" rx="10" fill="var(--pn)" stroke="var(--ln)"/><text x="16" y="50" font-size="13" fill="var(--mu)" font-family="Plus Jakarta Sans,sans-serif">Liquidation price</text><text x="284" y="50" font-size="13" text-anchor="end" fill="var(--ink)" font-family="JetBrains Mono,monospace">4.7004</text><line x1="16" y1="64" x2="284" y2="64" stroke="var(--ln)"/><text x="16" y="86" font-size="13" fill="var(--mu)" font-family="Plus Jakarta Sans,sans-serif">Margin required</text><text x="284" y="86" font-size="13" text-anchor="end" fill="var(--ink)" font-family="JetBrains Mono,monospace">$25.00</text></svg>
+      <svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="20" width="300" height="80" rx="10" fill="var(--pn)" stroke="var(--ln)"/><text x="16" y="50" font-size="13" fill="var(--mu)" font-family="Plus Jakarta Sans,sans-serif">Pool liquidity</text><text x="284" y="50" font-size="13" text-anchor="end" fill="var(--ink)" font-family="JetBrains Mono,monospace">$1.24M</text><line x1="16" y1="64" x2="284" y2="64" stroke="var(--ln)"/><text x="16" y="86" font-size="13" fill="var(--mu)" font-family="Plus Jakarta Sans,sans-serif">Pool age</text><text x="284" y="86" font-size="13" text-anchor="end" fill="var(--ink)" font-family="JetBrains Mono,monospace">14d</text></svg>
       <h3>Risk you can read</h3>
-      <p>Liquidation price, margin and fees are calculated as you type. Entry, liquidation and stop lines are drawn straight onto the chart.</p>
+      <p>Liquidity, volume, FDV, pool age and the contract address sit next to the chart, and price impact is shown before you swap.</p>
     </article>
   </div>
 </section>
 
 <section class="band" id="hHow"><div class="hw hs">
-  <h2 class="rv">Start trading in three steps</h2>
+  <h2 class="rv">Start in three steps</h2>
   <p class="sub rv" style="--i:1">No sign-up form. Your wallet is your account.</p>
   <ol class="steps">
     <li class="rv" style="--i:1"><h3>Connect a wallet</h3><p>Use any EVM wallet. Pythia never holds your keys.</p></li>
-    <li class="rv" style="--i:2"><h3>Deposit USDC</h3><p>Fund your HyperCore account. Your balance is your margin across every market.</p></li>
-    <li class="rv" style="--i:3"><h3>Open a position</h3><p>Pick a market, set leverage and size, then go long or short from the order ticket.</p></li>
+    <li class="rv" style="--i:2"><h3>Bring ETH to Robinhood Chain</h3><p>Bridge ETH to Robinhood Chain. It pays for gas and is the base for most swaps.</p></li>
+    <li class="rv" style="--i:3"><h3>Pick a token</h3><p>Read the chart and the news on it, then buy or sell through Swap.</p></li>
   </ol>
 </div></section>
 
 <section class="hw hs" id="hFaq">
   <h2 class="rv">Questions</h2>
   <div class="faq">
-    <details class="rv" style="--i:1"><summary>What is Pythia?</summary><p>A perpetual futures trading platform built for Elysium. It combines a trading chart, order book and order ticket with a news feed that is mapped onto the price chart.</p></details>
-    <details class="rv" style="--i:2"><summary>Where are my orders executed?</summary><p>On Hyperliquid's HyperCore. Pythia is the interface: orders are signed in your browser and matched and settled on-chain. Pythia never holds your funds.</p></details>
-    <details class="rv" style="--i:3"><summary>How much leverage can I use?</summary><p>Each market has its own maximum, shown next to the market name in the terminal (up to 40x on BTC). You can change leverage per market before opening a position.</p></details>
-    <details class="rv" style="--i:4"><summary>What are the fees?</summary><p>Pythia charges no extra fee. You pay Hyperliquid's trading fees: 0.045% taker and 0.015% maker at the base tier, lower as your 14-day volume grows. Funding is paid every hour between longs and shorts.</p></details>
+    <details class="rv" style="--i:1"><summary>What is Pythia?</summary><p>A trading interface for tokens on Robinhood Chain. It combines a price chart, token stats and swaps with a news feed that is mapped onto the chart.</p></details>
+    <details class="rv" style="--i:2"><summary>Where are my swaps executed?</summary><p>On Robinhood Chain, an Ethereum layer 2. Pythia is the interface: swaps are signed in your wallet and settled on-chain. Pythia never holds your funds.</p></details>
+    <details class="rv" style="--i:3"><summary>Which tokens can I trade?</summary><p>Tokens with a liquidity pool on Robinhood Chain. Top pools and newly created pools are listed in the terminal. New tokens can be risky, so check the contract and liquidity first.</p></details>
+    <details class="rv" style="--i:4"><summary>What are the fees?</summary><p>Pythia charges no extra fee. You pay the pool fee of the DEX your swap goes through and gas in ETH on Robinhood Chain.</p></details>
     <details class="rv" style="--i:5"><summary>Where does the news come from?</summary><p>Project announcements, on-chain alerts and macro releases. Each item is timestamped and attached to the candle that was open when it was published.</p></details>
   </div>
 </section>
 
 <section class="hw hs" id="hPow" style="padding-block:clamp(16px,2.5vw,32px)">
-  <div class="pow rv"><span class="mu">Built with</span><span class="chip3">Hyperliquid</span><span class="chip3">HyperCore</span><span class="chip3">Elysium</span><span class="chip3">CoinGecko data</span></div>
+  <div class="pow rv"><span class="mu">Built with</span><span class="chip3">Robinhood Chain</span><span class="chip3">GeckoTerminal data</span><span class="chip3">CoinGecko data</span></div>
 </section>
 
 <section class="hw rv" style="padding-bottom:8px">
   <footer class="hft2">
-    <div class="fb"><img src="logo-sm.png" alt="" width="40" height="40"><div><b>Pythia</b><span>Perp trading for Elysium</span></div></div>
+    <div class="fb"><img src="logo-sm.png" alt="" width="40" height="40"><div><b>Pythia</b><span>Trading on Robinhood Chain</span></div></div>
     <div class="sup"><span class="sl">Support</span><a class="so" href="https://x.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a><a class="so tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a></div>
   </footer>
   <nav class="flinks" aria-label="Legal" style="margin:0 0 10px"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#terms">Risk disclosure</a></nav>
-  <p class="fca">Official $PYTHIA CA: <a class="cacp" title="Copy">0x53e00bdb2ef1e6662ba6433f5657bea58824227a</a> · beware of fake tokens with the same name.</p>
+  <p class="fca">Official $PYTHIA CA: <a class="cacp" title="Copy">Coming soon</a> · beware of fake tokens with the same name.</p>
   <p class="fnote">Market data on this page is a simulated demo. No orders are sent on-chain.</p>
 </section>
 </div>
@@ -470,7 +471,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 <header class="nav">
   <a class="logo" href="#home" style="color:inherit;text-decoration:none"><img src="logo-sm.png" alt="" width="30" height="30">Pythia</a>
   <nav class="pills" aria-label="Main" id="appNav"><span class="ind" aria-hidden="true"></span><a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#trade" data-v="trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Trade</a><a href="#swap" data-v="swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg>Swap</a><a href="#portfolio" data-v="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Portfolio</a><a href="#news" data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>News</a></nav>
-  <div class="nr"><span class="net"><i></i>HyperCore</span><button class="cw" id="cw">Connect wallet</button></div>
+  <div class="nr"><span class="net"><i></i>Robinhood Chain</span><button class="cw" id="cw">Connect wallet</button></div>
 </header>
 
 <style>
@@ -495,9 +496,9 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style>
 <main class="g" id="term">
 <section class="box bar" aria-label="Market">
-  <div class="msw" id="msw" role="tablist" aria-label="Market type"><button data-m="perp" aria-pressed="true">Perps</button><button data-m="ely" aria-pressed="false">Elysium</button></div>
+  <div class="msw" id="msw" role="tablist" aria-label="Market type" hidden style="display:none"><button data-m="ely" aria-pressed="true">Robinhood Chain</button></div>
   <div class="elyst" id="elyStats"><span class="esym" id="eSym"></span><div class="st"><span>Price</span><b class="n px" id="ePx">—</b></div><div class="st"><span>24h change</span><b class="n" id="eCh">—</b></div><div class="st"><span>Liquidity</span><b class="n" id="eLq">—</b></div><div class="st"><span>24h volume</span><b class="n" id="eVo">—</b></div><div class="st"><span>FDV</span><b class="n" id="eFd">—</b></div><div class="st"><span>Pool age</span><b class="n" id="eAg">—</b></div></div>
-  <button class="sym" id="symB" aria-haspopup="listbox" aria-expanded="false"><span id="symT">HYPE-USD</span><span class="lv" id="symL">10x</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button class="sym" id="symB" aria-haspopup="listbox" aria-expanded="false"><span id="symT">ETH-USD</span><span class="lv" id="symL">10x</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
   <div class="st"><span>Price</span><b class="n px" id="hPx">—</b></div>
   <div class="st"><span>Oracle</span><b class="n" id="hOr">—</b></div>
   <div class="st"><span>24h change</span><b class="n" id="hCh">—</b></div>
@@ -559,7 +560,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 <section class="box book" aria-label="Order book">
   <div class="bt"><button id="vBk" aria-pressed="true">Order book</button><button id="vTr" aria-pressed="false">Trades</button><select id="grp" aria-label="Price grouping"></select></div>
   <div id="bookV" class="bk">
-    <div class="oh"><span>Price</span><span>Size (<span id="bU">HYPE</span>)</span><span>Total</span></div>
+    <div class="oh"><span>Price</span><span>Size (<span id="bU">ETH</span>)</span><span>Total</span></div>
     <div id="asks"></div>
     <div class="spr"><span>Spread</span><span class="n" id="spr">—</span></div>
     <div id="bids"></div>
@@ -569,8 +570,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
     <div id="trs"></div>
   </div>
   <div id="elyList">
-    <div class="elh"><b>Elysium tokens</b><div class="elt" id="elT"><button data-k="top" aria-pressed="true">Top</button><button data-k="new" aria-pressed="false">New</button></div></div>
-    <div class="els"><input id="elQ" placeholder="Search token" autocomplete="off" aria-label="Search Elysium tokens"></div>
+    <div class="elh"><b>Robinhood Chain tokens</b><div class="elt" id="elT"><button data-k="top" aria-pressed="true">Top</button><button data-k="new" aria-pressed="false">New</button></div></div>
+    <div class="els"><input id="elQ" placeholder="Search token" autocomplete="off" aria-label="Search Robinhood Chain tokens"></div>
     <div class="ell" id="elL"></div>
   </div>
 </section>
@@ -642,7 +643,7 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
   <div id="elyPanel">
     <div class="ept"><span id="epIc"></span><div><b id="epSym">—</b><small id="epName"></small></div></div>
     <div class="sd"><button class="b" id="epB" aria-pressed="true">Buy</button><button class="s" id="epS" aria-pressed="false">Sell</button></div>
-    <p class="ept2">Elysium tokens trade on spot pools. Buying and selling goes through Swap.</p>
+    <p class="ept2">Robinhood Chain tokens trade on spot pools. Buying and selling goes through Swap.</p>
     <a class="go b" id="epGo" href="#swap" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Buy on Swap</a>
     <div class="sum">
       <div class="kv"><span>Price</span><span class="n" id="epP">—</span></div>
@@ -786,8 +787,8 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
 </style>
 <main id="swapV" hidden>
 <div class="swv">
-  <div class="swh"><h1>Swap on <em style="font-style:italic">Elysium</em></h1><p>Trade tokens on Elysium's AMM pools, routed through HYPE when there is no direct pool. Gas is paid in HYPE.</p></div>
-  <div class="cabar" role="note"><img src="pythia-token.png" alt=""><div class="t"><b>Official $PYTHIA token</b><code class="pyca">0x53e00bdb2ef1e6662ba6433f5657bea58824227a</code></div><button type="button" class="cacp">Copy</button><button type="button" class="buy" id="buyPy">Buy $PYTHIA</button></div>
+  <div class="swh"><h1>Swap on <em style="font-style:italic">Robinhood Chain</em></h1><p>Trade tokens on Robinhood Chain's AMM pools, routed through ETH when there is no direct pool. Gas is paid in ETH.</p></div>
+  <div class="cabar" role="note"><img src="pythia-token.png" alt=""><div class="t"><b>Official $PYTHIA token</b><code class="pyca">Coming soon</code></div><button type="button" class="cacp" hidden>Copy</button><button type="button" class="buy" id="buyPy" disabled>Coming soon</button></div>
   <section class="box swc" aria-label="Swap">
     <div class="swt"><b>Swap</b><button class="ic" id="slpB" aria-label="Slippage settings" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <div class="slp" id="slp" hidden>
@@ -810,12 +811,12 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
       <div class="kv"><span>Price impact</span><b class="n" id="dImp"></b></div>
       <div class="kv"><span>Minimum received</span><b class="n" id="dMin"></b></div>
       <div class="kv"><span>Pool fees</span><b class="n" id="dFee"></b></div>
-      <div class="kv"><span>Network fee</span><b class="n">~0.00002 HYPE</b></div>
+      <div class="kv"><span>Network fee</span><b class="n">~0.00001 ETH</b></div>
       <div class="kv" style="align-items:center"><span>Route</span><span class="rt" id="dRt"></span></div>
     </div>
     <div class="warn" id="warn" hidden></div>
     <button class="swb" id="swB" disabled>Enter an amount</button>
-    <div class="pp" id="pp" hidden><span id="ppT"></span><a href="#trade" id="ppA">Trade perp</a></div>
+    <div class="pp" id="pp" hidden><span id="ppT"></span><a href="#trade" id="ppA">Open chart</a></div>
   </section>
   <aside class="sid">
     <section class="box"><h3 id="plT">Pool</h3>
@@ -824,7 +825,7 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
       <div class="kv"><span>Pool fee</span><span class="n">0.30%</span></div>
       <div class="kv"><span>Status</span><span id="plS">—</span></div>
     </section>
-    <section class="box"><h3>Wallet on Elysium</h3><div id="wl"></div></section>
+    <section class="box"><h3>Wallet on Robinhood Chain</h3><div id="wl"></div></section>
     <section class="box"><h3>Recent swaps</h3><ul class="rs" id="rs"></ul></section>
   </aside>
 </div>
@@ -883,25 +884,24 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
 <main id="pfV" hidden><div class="pv">
   <div class="pvh"><div><h1>Portfolio</h1><p id="pfWho">Demo balances. Connect a wallet to load your own.</p></div><div style="text-align:right"><div class="big" id="pfTot">—</div><div class="n" id="pfCh">—</div></div></div>
   <div class="kpis">
-    <div class="box kpi"><span>Perp account equity</span><b id="pfEq">—</b></div>
-    <div class="box kpi"><span>Unrealized PnL</span><b id="pfU">—</b></div>
-    <div class="box kpi"><span>Wallet on Elysium</span><b id="pfW">—</b></div>
-    <div class="box kpi"><span>Available margin</span><b id="pfAv">—</b></div>
+    <div class="box kpi"><span>Wallet value</span><b id="pfEq">—</b></div>
+    <div class="box kpi"><span>24h change</span><b id="pfU">—</b></div>
+    <div class="box kpi"><span>Wallet on Robinhood Chain</span><b id="pfW">—</b></div>
+    <div class="box kpi"><span>Tokens held</span><b id="pfAv">—</b></div>
   </div>
   <div class="pg2">
     <section class="box pane2"><h3>Portfolio value <span class="rng" id="pfR"><button data-d="7">7D</button><button data-d="30" aria-pressed="true">30D</button><button data-d="90">90D</button></span></h3><div class="vfig" id="pfFig"><svg id="pfSvg" aria-label="Portfolio value over time"></svg></div></section>
     <section class="box pane2"><h3>Allocation</h3><div class="alloc" id="pfBar"></div><div class="al" id="pfAl"></div></section>
   </div>
   <div class="pg2">
-    <section class="box pane2"><h3>Holdings <small>Elysium wallet</small></h3><div class="scroll" id="pfH"></div></section>
-    <section class="box pane2"><h3>Perp positions <small>HyperCore</small></h3><div class="scroll" id="pfP"></div></section>
+    <section class="box pane2"><h3>Holdings <small>Robinhood Chain wallet</small></h3><div class="scroll" id="pfH"></div></section>
+    <section class="box pane2"><h3>Recent activity</h3><div class="scroll" id="pfA"></div></section>
   </div>
-  <section class="box pane2"><h3>Recent activity</h3><div class="scroll" id="pfA"></div></section>
   <p class="note2">Values on this page are simulated for the demo.</p>
 </div></main>
 
 <main id="nwV" hidden><div class="pv">
-  <div class="pvh"><div><h1>What's hot on <em>Elysium</em></h1><p>Tokens ranked by social mentions and price action over the last 24 hours.</p></div><span class="chip2"><span style="width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 8px var(--up)"></span>Updated live · demo data</span></div>
+  <div class="pvh"><div><h1>What's hot on <em>Robinhood Chain</em></h1><p>Tokens on Robinhood Chain ranked by price action and volume over the last 24 hours.</p></div><span class="chip2"><span style="width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 8px var(--up)"></span>Updated live · demo data</span></div>
   <div class="trend" id="trend"></div>
   <div class="pg2">
     <section class="box pane2"><h3>Latest news <small>Tap a headline to see it on the chart</small></h3><ul class="nf" id="nfeed"></ul></section>
@@ -919,10 +919,10 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
 </style>
 <main id="tosV" hidden><article class="lg">
 <h1>Terms of Use</h1><p class="upd">Last updated: 7 December 2026</p>
-<p>Pythia is a software interface for viewing market data and sending orders to third-party protocols, including Hyperliquid's HyperCore and decentralized exchanges on Elysium. By using Pythia you agree to these terms.</p>
+<p>Pythia is a software interface for viewing market data and sending orders to third-party protocols, including decentralized exchanges on Robinhood Chain. By using Pythia you agree to these terms.</p>
 <h2>No custody</h2><p>Pythia never holds your funds or private keys. Orders are signed in your browser and sent directly to the protocol. Trades executed on-chain cannot be reversed by Pythia.</p>
-<h2>Trading key</h2><p>To place orders, your wallet approves a trading key that is generated and stored only in your browser. This key can place and cancel orders for your account but cannot withdraw funds. You can revoke it at any time on Hyperliquid. Clearing your browser data removes the key from this device.</p>
-<h2>Risk</h2><ul><li>Perpetual futures use leverage. You can lose your entire margin, and positions can be liquidated quickly.</li><li>Prices, funding, liquidity and protocol rules are set by third parties and can change without notice.</li><li>New tokens on Elysium can have thin liquidity, high volatility or malicious contracts.</li><li>Smart contracts, networks and wallets can fail or be exploited.</li></ul>
+<h2>Approvals</h2><p>To sell a token, your wallet may first approve the swap contract to spend that token. Pythia only asks for the amount you are swapping. You can revoke approvals at any time from your wallet or a block explorer.</p>
+<h2>Risk</h2><ul><li>Token prices can move fast and you can lose the full amount you swap.</li><li>Prices, liquidity and protocol rules are set by third parties and can change without notice.</li><li>New tokens on Robinhood Chain can have thin liquidity, high volatility or malicious contracts.</li><li>Smart contracts, networks and wallets can fail or be exploited.</li></ul>
 <h2>Information only</h2><p>Market data, news and on-chart headlines come from third-party sources and may be delayed, incomplete or wrong. Nothing on Pythia is financial, investment, legal or tax advice.</p>
 <h2>Eligibility</h2><p>You are responsible for making sure your use of Pythia and the underlying protocols is legal where you live. Do not use Pythia if you are in a jurisdiction where these services are restricted or if you are subject to sanctions.</p>
 <h2>No warranty</h2><p>Pythia is provided "as is", without warranties of any kind. To the fullest extent allowed by law, the Pythia team is not liable for losses arising from your use of the interface, the protocols it connects to, or any third-party data.</p>
@@ -932,8 +932,8 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
 <h1>Privacy</h1><p class="upd">Last updated: 7 December 2026</p>
 <p>Pythia does not ask for your name, email or any account details.</p>
 <h2>What stays in your browser</h2><ul><li>Your trading key, if you enable trading.</li><li>Small preferences, such as whether you have seen the intro and accepted the risk notice.</li></ul>
-<h2>What is public</h2><p>Your wallet address and on-chain activity are public on Hyperliquid and Elysium. When you connect, Pythia reads your balances, positions and fills from public APIs using your address.</p>
-<h2>Third parties</h2><p>Pythia loads data from Hyperliquid, GeckoTerminal, CoinGecko, WalletConnect (Reown) and public news feeds, and is hosted on Vercel. These services receive standard request data such as your IP address under their own privacy policies.</p>
+<h2>What is public</h2><p>Your wallet address and on-chain activity are public on Robinhood Chain. When you connect, Pythia reads your token balances from public RPC endpoints using your address.</p>
+<h2>Third parties</h2><p>Pythia loads data from Robinhood Chain RPC, GeckoTerminal, CoinGecko, WalletConnect (Reown) and public news feeds, and is hosted on Vercel. These services receive standard request data such as your IP address under their own privacy policies.</p>
 <h2>Contact</h2><p>Questions about privacy can be sent through the Pythia community links in the footer.</p>
 </article></main>
 
@@ -953,7 +953,7 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
 .toast.b{border-left-color:var(--up)}.toast.s{border-left-color:var(--dn)}
 .toast b{display:block;margin-bottom:2px}
 </style>
-<footer class="ft"><span>Pythia · Perp trading for Elysium. News mapped to price, orders routed to HyperCore.</span><span class="fca">$PYTHIA CA: <a class="cacp" title="Copy">0x53e00bdb2ef1e6662ba6433f5657bea58824227a</a></span><nav class="flinks" aria-label="Legal"><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav><div class="sup"><span class="sl">Support</span><a class="so" href="https://x.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a><a class="so tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a></div><span>Prices, news and balances on this page are simulated. No orders are sent on-chain.</span></footer>
+<footer class="ft"><span>Pythia · Trading on Robinhood Chain. News mapped to price, swaps settled on-chain.</span><span class="fca">$PYTHIA CA: <a class="cacp" title="Copy">Coming soon</a></span><nav class="flinks" aria-label="Legal"><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav><div class="sup"><span class="sl">Support</span><a class="so" href="https://x.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a><a class="so tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a></div><span>Prices, news and balances on this page are simulated. No orders are sent on-chain.</span></footer>
 </div>
 <div class="wmenu" id="wmenu" hidden><div class="wbox" id="wmW"></div></div>
 <script src="config.js"></script>
@@ -969,8 +969,7 @@ tr[aria-current=true] td{background:color-mix(in srgb,var(--ac) 10%,transparent)
 <div class="tm" id="wmod" hidden role="dialog" aria-modal="true" aria-label="Connect a wallet"><div class="box tmd"><div class="h"><b>Connect wallet</b><button class="ic" id="wmX" aria-label="Close">✕</button></div><div id="wmB" style="overflow:auto"></div></div></div>
 <div class="tm" id="riskM" hidden role="dialog" aria-modal="true" aria-label="Before you trade"><div class="box tmd" style="gap:12px;display:flex;flex-direction:column">
   <div class="h"><b>Before your first trade</b><button class="ic" id="rkX" aria-label="Close">✕</button></div>
-  <p class="wmt" style="margin:0">Orders are sent to Hyperliquid's HyperCore with real funds. Leveraged perpetuals can lose more than you expect and positions can be liquidated. Pythia is an interface: it does not hold your funds and cannot reverse trades.</p>
-  <p class="wmt" style="margin:0">On first use your wallet signs once to approve a Pythia trading key stored in this browser. That key can place and cancel orders but cannot withdraw funds. You can revoke it anytime on Hyperliquid.</p>
+  <p class="wmt" style="margin:0">Swaps are sent to Robinhood Chain with real funds and cannot be reversed. New tokens can have thin liquidity, high volatility or malicious contracts. Pythia is an interface: it does not hold your funds.</p>
   <label class="ck"><input type="checkbox" id="rkC">I understand the risks and accept the <a href="#terms" style="color:var(--ac2)">Terms</a>.</label>
   <button class="mbtn pr" id="rkGo" disabled>Continue</button>
 </div></div>
@@ -988,17 +987,14 @@ const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'
 const hms=t=>hm(t)+':'+String(new Date(t).getSeconds()).padStart(2,'0');
 
 const MK=[
- {s:'HYPE',p:31.412,d:3,tick:.001,szd:2,mx:10,ch:.0318,vol:214e6,oi:388e6,fu:.0021,or:1.0002},
- {s:'BTC',p:97240,d:0,tick:1,szd:5,mx:40,ch:.0121,vol:1.82e9,oi:2.41e9,fu:.0011,or:.9999},
- {s:'ETH',p:3615.4,d:1,tick:.1,szd:4,mx:25,ch:-.0087,vol:812e6,oi:1.07e9,fu:.0009,or:1.0001},
- {s:'SOL',p:186.42,d:2,tick:.01,szd:2,mx:20,ch:.0242,vol:412e6,oi:690e6,fu:.0012,or:1.0001}];
+ {s:'ETH',p:3615.4,d:2,tick:.01,szd:4,mx:1,ch:-.0087,vol:812e6,oi:0,fu:0,or:1}];
 MK.forEach(m=>{m.o24=m.p/(1+m.ch);m.lev=Math.min(m.mx,10)});
 const NEWS=[
- ['Sample: large wallet opens a leveraged long','Demo alert',1],
+ ['Sample: large wallet buys a new token','Demo alert',1],
  ['Sample: inflation data comes in above forecast','Demo macro',-1],
- ['Sample: open interest reaches a weekly high','Demo data',1],
- ['Sample: funding turns sharply positive as longs crowd in','Demo data',-1],
- ['Sample: spot volume spikes on HyperCore','Demo data',1],
+ ['Sample: pool liquidity reaches a weekly high','Demo data',1],
+ ['Sample: deployer moves part of the supply to a new wallet','Demo alert',-1],
+ ['Sample: swap volume spikes on Robinhood Chain','Demo data',1],
  ['Sample: large holder moves tokens to an exchange','Demo alert',-1],
  ['Sample: protocol upgrade goes live on mainnet','Demo news',1],
  ['Sample: central bank minutes signal slower cuts','Demo macro',-1]];
@@ -1011,7 +1007,7 @@ const LIVE={on:false,ws:null,coinSubs:[],img:{},news:[],book:false,user:null,all
 const imgTag=s=>LIVE.img[s]?`<img src="${esc(LIVE.img[s])}" alt="" loading="lazy" onerror="this.remove()">`:'';
 const EM={on:false,net:null,list:[],kind:'top',cur:null,perpMk:null,trades:[],last:0,q:''};
 let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-function gen(){if(EM.on){elyGen();return}if(LIVE.on){liveGen();return}genDemo()}
+function gen(){if(EM.on){elyGen();return}genDemo()}
 function genDemo(){
   seed=(MK.indexOf(mk)>=0?MK.indexOf(mk)*131:[...mk.s].reduce((x,c)=>x+c.charCodeAt(0)*7,0))+tf*7+11;
   const n=220,step=tf*6e4,v=mk.p*.0032*Math.min(Math.sqrt(tf/5),6);let c=mk.p;
@@ -1037,7 +1033,7 @@ function header(){
   $('hVo').textContent=cmp(mk.vol);$('hOi').textContent=cmp(mk.oi);
   $('hFu').textContent=(mk.fu*100>=0?'':'')+f(mk.fu,4)+'%';$('hFu').className=mk.fu>=0?'up':'dn';
   const ms=3600000-Date.now()%3600000;$('hCd').textContent=String(Math.floor(ms/6e4)).padStart(2,'0')+':'+String(Math.floor(ms/1e3)%60).padStart(2,'0');
-  document.title=$('app').hidden?'Pythia | Perp Trading on Elysium':f(p,mk.d)+' '+mk.s+' · Pythia';
+  document.title=$('app').hidden?'Pythia | Trade on Robinhood Chain':f(p,mk.d)+' '+mk.s+' · Pythia';
 }
 function mdd(){
   const el=$('mdd');el.innerHTML='<button disabled style="cursor:default;color:var(--mu);font-size:12px;min-height:30px"><b>Market</b><span>Last price</span><span>24h</span></button>';
@@ -1223,7 +1219,6 @@ function toast(t,s,c=''){const d=document.createElement('div');d.className='toas
 /* ---------- live loop ---------- */
 function tick(){
   if(EM.on){elyTick();return}
-  if(LIVE.on){liveTick();return}
   ticks++;
   MK.forEach(m=>{const g=(Math.random()+Math.random()+Math.random()-1.5)*.0011;m.p=Math.max(m.tick,m.p*(1+g));m.vol*=1+(Math.random()-.45)*.0004});
   const b=last();b.c=mk.p;b.h=Math.max(b.h,b.c);b.l=Math.min(b.l,b.c);
@@ -1245,7 +1240,7 @@ const ICW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const IDC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>';
 function wHTML(){return wallet?`<div class="wcard"><span class="av" style="${avatar(wallet)}"></span><span><b class="n">${esc(shortA(wallet))}</b><small>${demoW?'Demo wallet · not a real account':'Connected'}</small></span><button class="cp" data-copy>Copy</button></div><button class="mbtn dc" data-disc style="width:100%">${IDC}Disconnect</button>`
   :`<button class="mbtn pr" data-conn style="width:100%">${ICW}Connect wallet</button>`}
-function wUI(){if(LIVE.on&&wallet&&!demoW){userPoll();swFast()}else LIVE.user=null;if(!$('pfV').hidden)setTimeout(pfR);$('mmW').innerHTML=wHTML();$('wmW').innerHTML=wHTML();$('hbDot').hidden=!wallet;$('cw').innerHTML=wallet?`<span class="av" style="display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px;${avatar(wallet)}"></span>`+esc(shortA(wallet)):'Connect wallet';ticket()}
+function wUI(){if(LIVE.on&&wallet&&!demoW)swFast();if(!$('pfV').hidden)setTimeout(pfR);$('mmW').innerHTML=wHTML();$('wmW').innerHTML=wHTML();$('hbDot').hidden=!wallet;$('cw').innerHTML=wallet?`<span class="av" style="display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px;${avatar(wallet)}"></span>`+esc(shortA(wallet)):'Connect wallet';ticket()}
 /* wallets: EIP-6963 discovery, injected fallback, mobile deep links */
 const WP=[];let wProv=null;
 addEventListener('eip6963:announceProvider',e=>{const d=e.detail;if(d&&d.info&&!WP.some(x=>x.info.uuid===d.info.uuid))WP.push(d)});
@@ -1264,15 +1259,15 @@ async function useProvider(pv,name){try{const a=await pv.request({method:'eth_re
     if(pv.on&&!pv._py){pv._py=1;pv.on('accountsChanged',acc=>{if(pv!==wProv)return;wallet=acc&&acc[0]||null;wUI()});pv.on('disconnect',()=>{if(pv!==wProv)return;wallet=null;wUI()})}
     wUI()}catch(err){toast('Connection cancelled','You can try again any time.')}}
 let AK=null,akLoading=null;
-function wcOpts(adapter,N){return{adapters:[adapter],networks:[N.arbitrum,N.mainnet,ELYNET],projectId:CFG.walletConnectProjectId,
-  metadata:{name:'Pythia',description:'Perp trading for Elysium',url:location.origin,icons:[location.origin+'/icon.png']},
+function wcOpts(adapter,N){return{adapters:[adapter],networks:[ELYNET,N.mainnet,N.arbitrum],projectId:CFG.walletConnectProjectId,
+  metadata:{name:'Pythia',description:'Trading on Robinhood Chain',url:location.origin,icons:[location.origin+'/icon.png']},
   features:{analytics:false,email:false,socials:false,swaps:false,onramp:false},themeMode:'dark',themeVariables:{'--w3m-accent':'#F93B18','--w3m-border-radius-master':'2px'}}}
 async function wcLoad(){
   const V=CFG.appkitVersion||'1.7.3',errs=[];
   // 1) Reown's prebuilt browser bundle (single file, most reliable)
   try{const M=await import('https://cdn.jsdelivr.net/npm/@reown/appkit-cdn@'+V+'/dist/appkit.js');
     const N=M.networks||M;if(!M.createAppKit||!M.WagmiAdapter||!N.mainnet)throw new Error('bundle exports missing');
-    const nets=[N.arbitrum,N.mainnet,ELYNET];return M.createAppKit({...wcOpts(new M.WagmiAdapter({projectId:CFG.walletConnectProjectId,networks:nets}),N)})}
+    const nets=[ELYNET,N.mainnet,N.arbitrum];return M.createAppKit({...wcOpts(new M.WagmiAdapter({projectId:CFG.walletConnectProjectId,networks:nets}),N)})}
   catch(e){errs.push('cdn: '+(e&&e.message||e))}
   // 2) esm.sh modules with the ethers adapter
   try{const[A,E,N]=await Promise.all([import('https://esm.sh/@reown/appkit@'+V+'?bundle'),import('https://esm.sh/@reown/appkit-adapter-ethers@'+V+'?bundle'),import('https://esm.sh/@reown/appkit@'+V+'/networks?bundle')]);
@@ -1314,14 +1309,14 @@ const mo=new MutationObserver(req);mo.observe(document.documentElement,{attribut
 const hc=$('hc'),hx=hc.getContext('2d');let hB=[],hN=[],hraf=0;
 function hreq(){if(!hraf&&!$('home').hidden&&(typeof heroVis==='undefined'||heroVis))hraf=requestAnimationFrame(()=>{hraf=0;hdraw()})}
 function hdraw(){
-  const r=hc.getBoundingClientRect(),W=r.width,Hh=r.height;if(!W)return;const dpr=Math.min(devicePixelRatio||1,2);
+  const r=hc.getBoundingClientRect(),W=r.width,Hh=r.height;if(!W||!hB.length)return;const dpr=Math.min(devicePixelRatio||1,2);
   hc.width=W*dpr;hc.height=Hh*dpr;hx.setTransform(dpr,0,0,dpr,0,0);hx.clearRect(0,0,W,Hh);
   const C={ln:col('--ln'),mu:col('--mu'),up:col('--up'),dn:col('--dn'),ac:col('--ac'),pn:col('--pn')};
   const RA=W<520?50:64,PW=W-RA,sp=W<520?5:8,vis=Math.min(hB.length,Math.floor(PW/sp)),off=hB.length-vis,bs=hB.slice(off),top=20,bot=Hh-34;
   let hi=-Infinity,lo=Infinity;bs.forEach(b=>{hi=Math.max(hi,b.h);lo=Math.min(lo,b.l)});const pd=(hi-lo)*.08;hi+=pd;lo-=pd;if(!(hi>lo)){hi=(hi||1)*1.001;lo=(lo||1)*.999}
-  const y=v=>top+(hi-v)/(hi-lo)*(bot-top),xi=i=>(i-off)*sp+sp/2;
+  const y=v=>top+(hi-v)/(hi-lo)*(bot-top),xi=i=>(i-off)*sp+sp/2,hd=sigDec(bs.length?bs[bs.length-1].c:1);
   hx.font='11px "JetBrains Mono",monospace';const st=niceStep((hi-lo)/5);
-  for(let v=Math.ceil(lo/st)*st;v<hi;v+=st){const yy=Math.round(y(v))+.5;hx.strokeStyle=C.ln;hx.beginPath();hx.moveTo(0,yy);hx.lineTo(PW,yy);hx.stroke();hx.fillStyle=C.mu;hx.fillText(f(v,4),PW+6,yy+4)}
+  for(let v=Math.ceil(lo/st)*st;v<hi;v+=st){const yy=Math.round(y(v))+.5;hx.strokeStyle=C.ln;hx.beginPath();hx.moveTo(0,yy);hx.lineTo(PW,yy);hx.stroke();hx.fillStyle=C.mu;hx.fillText(f(v,hd),PW+6,yy+4)}
   const ag=hx.createLinearGradient(0,top,0,bot);ag.addColorStop(0,'rgba(255,77,46,.14)');ag.addColorStop(1,'rgba(255,77,46,0)');
   hx.beginPath();bs.forEach((b,i)=>{const x=xi(off+i);i?hx.lineTo(x,y(b.c)):hx.moveTo(x,y(b.c))});hx.lineTo(xi(hB.length-1),bot);hx.lineTo(xi(off),bot);hx.closePath();hx.fillStyle=ag;hx.fill();
   hx.beginPath();bs.forEach((b,i)=>{const x=xi(off+i);i?hx.lineTo(x,y(b.c)):hx.moveTo(x,y(b.c))});hx.strokeStyle='rgba(253,136,1,.55)';hx.lineWidth=1.5;hx.shadowColor='#FF4D2E';hx.shadowBlur=12;hx.stroke();hx.shadowBlur=0;hx.lineWidth=1;
@@ -1329,24 +1324,25 @@ function hdraw(){
   bs.forEach((b,i)=>{const x=xi(off+i),c=b.c>=b.o?C.up:C.dn;hx.strokeStyle=hx.fillStyle=c;hx.beginPath();hx.moveTo(Math.round(x)+.5,y(b.h));hx.lineTo(Math.round(x)+.5,y(b.l));hx.stroke();hx.fillRect(x-bw/2,y(Math.max(b.o,b.c)),bw,Math.max(1,Math.abs(y(b.o)-y(b.c))))});
   const vn=hN.filter(e=>hB.indexOf(e.b)>=off);
   vn.forEach(e=>{const x=xi(hB.indexOf(e.b));hx.strokeStyle=C.ac;hx.globalAlpha=.5;hx.beginPath();hx.moveTo(x,y(e.b.l)+3);hx.lineTo(x,bot+10);hx.stroke();hx.globalAlpha=1;hx.fillStyle=C.pn;hx.lineWidth=1.8;hx.beginPath();hx.arc(x,bot+16,6,0,7);hx.fill();hx.stroke();hx.lineWidth=1;e.hx=x;e.hy=y(e.b.h)});
-  const p=hB[hB.length-1].c,py=Math.round(y(p))+.5,pc=p>=hB[hB.length-1].o?C.up:C.dn;hx.strokeStyle=pc;hx.setLineDash([2,3]);hx.beginPath();hx.moveTo(0,py);hx.lineTo(PW,py);hx.stroke();hx.setLineDash([]);hx.fillStyle=pc;hx.fillRect(PW,py-10,RA,20);hx.fillStyle='#fff';hx.fillText(f(p,4),PW+6,py+4);
+  const p=hB[hB.length-1].c,py=Math.round(y(p))+.5,pc=p>=hB[hB.length-1].o?C.up:C.dn;hx.strokeStyle=pc;hx.setLineDash([2,3]);hx.beginPath();hx.moveTo(0,py);hx.lineTo(PW,py);hx.stroke();hx.setLineDash([]);hx.fillStyle=pc;hx.fillRect(PW,py-10,RA,20);hx.fillStyle='#fff';hx.fillText(f(p,hd),PW+6,py+4);
   const pickN=[...vn].sort((a,b)=>Math.abs(b.imp)-Math.abs(a.imp)).slice(0,2).sort((a,b)=>a.hx-b.hx);
   ['co1','co2'].forEach((id,k)=>{const el=$(id),e=pickN[k];if(!e){el.hidden=true;return}el.hidden=false;
     el.innerHTML=`<div class="m">${hm(e.t)} · ${esc(e.src)}</div><p>${esc(e.h)}</p><b class="n ${e.imp>=0?'up':'dn'}">${sgn(e.imp)}% in 30 min</b>`;
     const w=el.offsetWidth;el.style.left=Math.max(8,Math.min(e.hx-w/2,PW-w-8))+'px';el.style.top=Math.max(8,Math.min(e.hy-el.offsetHeight-18,bot-el.offsetHeight-30))+'px'});
 }
 const hro=new ResizeObserver(hreq);hro.observe($('hf'));
-function homeStats(){const vol=MK.reduce((a,m)=>a+(m.vol||0),0),oi=MK.reduce((a,m)=>a+(m.oi||0),0),h=MK.find(m=>m.s==='HYPE');
-  $('sVol').textContent=cmp(vol);$('sOi').textContent=cmp(oi);$('sMk').textContent=String(LIVE.on&&LIVE.allPerps.length?LIVE.allPerps.length:MK.length);$('sFu').textContent=h?(h.fu>=0?'+':'')+f(h.fu,4)+'%':'--'}
-function homeTrend(){let L;
-  if(LIVE.on&&LIVE.trend&&LIVE.trend.length)L=LIVE.trend.slice(0,3).map(c=>({s:c.symbol,n:c.name,p:c.data&&+c.data.price,c:(c.data&&c.data.price_change_percentage_24h&&c.data.price_change_percentage_24h.usd||0)/100}));
-  else L=['ORBIT','HYPE','SOL'].map(s=>({s,n:tkOf(s)?tkOf(s).n:s+' perpetual',p:tPrice(s),c:CH24[s]}));
-  $('hTrend').innerHTML=L.map((x,i)=>`<a class="tm2 rv shown" href="#news"><span class="rk">${i+1}</span>${icon(x.s)}<span class="nm"><b>${esc(x.s)}</b><small>${esc(x.n)}</small></span><span class="pr"><b>${x.p?usd(x.p,x.p<1?5:2):'--'}</b><span class="n ${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></span></a>`).join('')}
-function homeTick(){if(!homeTick.k||homeTick.k++%5===0){homeTick.k=homeTick.k||1;try{homeStats();homeTrend()}catch(e){}}const m=MK[0];$('hpSym').textContent=m.s+'-USD';if(!hB.length)return;const b=hB[hB.length-1];b.c=m.p;b.h=Math.max(b.h,b.c);b.l=Math.min(b.l,b.c);const ch=(m.p-m.o24)/m.o24*100;
+function homeStats(){const L=EM.list||[],vol=L.reduce((a,x)=>a+(x.vol||0),0),liq=L.reduce((a,x)=>a+(x.liq||0),0),e=ethP();
+  $('sVol').textContent=L.length?cmp(vol):'--';$('sOi').textContent=L.length?cmp(liq):'--';$('sMk').textContent=String(L.length||'--');$('sFu').textContent=e?usd(e):'--'}
+function homeTrend(){const L=(LIVE.on&&LIVE.trend&&LIVE.trend.length?LIVE.trend:[...(EM.list||[])].sort((a,b)=>b.c-a.c)).slice(0,3);
+  $('hTrend').innerHTML=L.map((x,i)=>`<a class="tm2 rv shown" href="#news"><span class="rk">${i+1}</span>${icon(x.s)}<span class="nm"><b>${esc(x.s)}</b><small>${esc(x.n)}</small></span><span class="pr"><b>${x.p?usd(x.p,sigDec(x.p)):'--'}</b><span class="n ${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></span></a>`).join('')}
+function heroMk(){const x=LIVE.on&&EM.list&&EM.list[0];if(x){const p=hB.length?hB[hB.length-1].c:x.p;return{s:x.s,p,o24:x.p/(1+x.c),d:sigDec(p),live:true}}return MK[0]}
+function homeTick(){if(!homeTick.k||homeTick.k++%5===0){homeTick.k=homeTick.k||1;try{homeStats();homeTrend()}catch(e){}}const m=heroMk();$('hpSym').textContent=m.s+'-USD';if(!hB.length)return;
+  if(!m.live){const b=hB[hB.length-1];b.c=m.p;b.h=Math.max(b.h,b.c);b.l=Math.min(b.l,b.c)}const ch=(m.p-m.o24)/m.o24*100;
   $('hpPx').textContent=f(m.p,m.d);$('hpCh').textContent=sgn(ch)+'%';$('hpCh').className='n '+(ch>=0?'up':'dn');
   if(!homeTick.t||homeTick.t++%10===0){ticker();homeTick.t=homeTick.t||1}
-  $('hmt').innerHTML=MK.map((m,i)=>{const c=(m.p-m.o24)/m.o24*100,fl=m.p>lastHm[i]?'fl-u':m.p<lastHm[i]?'fl-d':'';lastHm[i]=m.p;return`<tr class="${fl}"><td><b>${esc(m.s)}-USD</b></td><td class="n">${f(m.p,m.d)}</td><td class="n ${c>=0?'up':'dn'}">${sgn(c)}%</td><td class="n">${cmp(m.vol)}</td><td class="n">${m.mx}x</td><td><a class="tr" href="#trade" data-mk="${i}">Trade</a></td></tr>`}).join('');hreq()}
-$('hmt').addEventListener('click',e=>{const a=e.target.closest('[data-mk]');if(a)switchMk(MK[+a.dataset.mk])});
+  const L=(EM.list||[]).slice(0,8);homeTick.last=homeTick.last||{};
+  $('hmt').innerHTML=L.map((x,i)=>{const k=x.pool,pv=homeTick.last[k],fl=pv==null?'':x.p>pv?'fl-u':x.p<pv?'fl-d':'';homeTick.last[k]=x.p;return`<tr class="${fl}"><td><span class="tcell">${icon(x.s)}<b>${esc(x.s)}</b></span></td><td class="n">${usd(x.p,sigDec(x.p))}</td><td class="n ${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</td><td class="n">${cmp(x.vol)}</td><td class="n">${cmp(x.liq)}</td><td><a class="tr" href="#trade" data-ei="${i}">Trade</a></td></tr>`}).join('');hreq()}
+$('hmt').addEventListener('click',e=>{const a=e.target.closest('[data-ei]');if(a&&EM.list[+a.dataset.ei])elySelect(EM.list[+a.dataset.ei])});
 document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>$(b.dataset.to).scrollIntoView({behavior:'smooth',block:'start'}));
 document.querySelectorAll('.hs').forEach(s=>s.style.scrollMarginTop='64px');
 /* ---------- effects ---------- */
@@ -1374,32 +1370,29 @@ function netFrame(t){
   if(!RM)requestAnimationFrame(netFrame);
 }
 requestAnimationFrame(netFrame);
-function ticker(){const items=MK.map(m=>{const c=(m.p-m.o24)/m.o24*100;return`<span><b>${esc(m.s)}-PERP</b>${f(m.p,m.d)} <span class="${c>=0?'up':'dn'}">${sgn(c)}%</span></span>`}).concat(news.slice(-3).map(e=>`<span><b style="color:var(--ac2)">NEWS</b>${esc(e.h)}</span>`)).join('');$('tt').innerHTML=items+items}
+function ticker(){const items=(EM.list||[]).slice(0,10).map(x=>`<span><b>${esc(x.s)}</b>${usd(x.p,sigDec(x.p))} <span class="${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></span>`).concat(news.slice(-3).map(e=>`<span><b style="color:var(--ac2)">NEWS</b>${esc(e.h)}</span>`)).join('');$('tt').innerHTML=items+items}
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');rio.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
 document.querySelectorAll('.ft3 article').forEach(a=>a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect();a.style.setProperty('--x',(e.clientX-r.left)+'px');a.style.setProperty('--y',(e.clientY-r.top)+'px')}));
-let lastHm=MK.map(m=>m.p);
 
 /* ---------- swap ---------- */
 const TK=[
- {s:'HYPE',n:'Hyperliquid',c:'#3BD6FF',tag:'Gas',liq:42e6,v:9.8e6},
- {s:'USDC',n:'USD Coin (bridged)',c:'#2775CA',tag:'',liq:28e6,v:7.1e6},
- {s:'kHYPE',n:'Kinetiq staked HYPE',c:'#7C6BFF',tag:'',liq:18e6,v:2.4e6},
- {s:'WHYPE',n:'Wrapped HYPE',c:'#2BA8C8',tag:'',liq:6e6,v:1.1e6},
- {s:'KNTQ',n:'Kinetiq',c:'#4C8DFF',tag:'',liq:9e6,v:1.9e6},
- {s:'ORBIT',n:'Orbit (launched on Elysium)',c:'#FF8A3D',tag:'New',liq:310e3,v:540e3},
- {s:'LUMEN',n:'Lumen (launched on Elysium)',c:'#E85AA8',tag:'New',liq:95e3,v:210e3}];
-const SP={kHYPE:1.024,WHYPE:1,KNTQ:.0381,ORBIT:.0047,LUMEN:.00062};
-const hypeP=()=>(MK.find(m=>m.s==='HYPE')||{p:31.4}).p;
-const usdP=t=>LIVE.cg&&LIVE.cg[t.s]?LIVE.cg[t.s].p:t.s==='USDC'?1:t.s==='HYPE'||t.s==='WHYPE'?hypeP():t.s==='kHYPE'?hypeP()*SP.kHYPE:SP[t.s]*hypeP();
-const WB={HYPE:120,USDC:2500,kHYPE:40,WHYPE:0,KNTQ:0,ORBIT:0,LUMEN:0};
+ {s:'ETH',n:'Ether (native gas)',c:'#627EEA',tag:'Gas',liq:42e6,v:9.8e6},
+ {s:'USDC',n:'USD Coin',c:'#2775CA',tag:'',liq:28e6,v:7.1e6},
+ {s:'WETH',n:'Wrapped Ether',c:'#627EEA',tag:'',liq:18e6,v:2.4e6},
+ {s:'ORBIT',n:'Orbit (sample token)',c:'#FF8A3D',tag:'New',liq:310e3,v:540e3},
+ {s:'LUMEN',n:'Lumen (sample token)',c:'#E85AA8',tag:'New',liq:95e3,v:210e3}];
+const SP={WETH:1,ORBIT:.147/3615.4,LUMEN:.0195/3615.4};
+const ethP=()=>LIVE.cg&&LIVE.cg.ETH?LIVE.cg.ETH.p:((typeof TK!=='undefined'&&TK.find(t=>t.s==='WETH'&&t.p))||{}).p||(MK.find(m=>m.s==='ETH')||{p:3615.4}).p;
+const usdP=t=>LIVE.on?tUsd(t):LIVE.cg&&LIVE.cg[t.s]?LIVE.cg[t.s].p:t.s==='USDC'?1:t.s==='ETH'||t.s==='WETH'?ethP():(SP[t.s]||0)*ethP();
+const WB={ETH:1.2,USDC:2500,WETH:.4,ORBIT:0,LUMEN:0};
 let tA=TK[1],tB=TK[0],slip=.5,pickFor=null,swaps=[];
 const tkOf=s=>TK.find(t=>t.s===s);
 const ti=t=>`<span class="tki" data-l="${esc(String(t.s).slice(0,1))}">${imgTag(t.s)}<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#tk-${esc(t.s)}"/></svg></span>`;
 const lb=t=>t.tag==='New'?'<span class="lab nw">New</span>':t.tag==='Gas'?'<span class="lab g">Gas</span>':t.tag==='Official'?'<span class="lab g" style="color:#22C99A;background:rgba(34,201,154,.12)">Official</span>':'';
 const fa=(v,t)=>!v?'0':f(v,v>=1000?2:v>=1?4:v>=.01?5:8);
 function quote(a){
-  const direct=tA.s==='HYPE'||tB.s==='HYPE'||tA.s==='WHYPE'||tB.s==='WHYPE'||(tA.s==='USDC'&&tB.s==='kHYPE')||(tA.s==='kHYPE'&&tB.s==='USDC');
+  const direct=tA.s==='ETH'||tB.s==='ETH'||tA.s==='WETH'||tB.s==='WETH';
   const path=direct?[tA,tB]:[tA,TK[0],tB];
   const inUsd=a*usdP(tA);let imp=0;for(let i=0;i<path.length-1;i++){const L=Math.min(path[i].liq,path[i+1].liq);imp+=inUsd/(L+inUsd)}
   const fee=.003*(path.length-1),out=inUsd*(1-fee)*(1-imp)/usdP(tB);
@@ -1410,36 +1403,34 @@ function swR(){if(LIVE.on){swLiveR();return}
   $('tkB').innerHTML=ti(tB)+esc(tB.s)+' <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   $('balA').textContent=fa(WB[tA.s]);$('balB').textContent=fa(WB[tB.s]);
   const a=num('amtA'),b=$('swB'),w=$('warn');
-  if(!a){$('amtB').value='';$('usdA').textContent='$0.00';$('usdB').textContent='$0.00';$('impB').textContent='';$('det').hidden=true;b.disabled=true;b.textContent='Enter an amount';w.hidden=tB.tag!=='New';if(tB.tag==='New')w.textContent=tB.s+' launched on Elysium recently and has thin liquidity. Check the contract and pool before buying.';sidebar();return}
+  if(!a){$('amtB').value='';$('usdA').textContent='$0.00';$('usdB').textContent='$0.00';$('impB').textContent='';$('det').hidden=true;b.disabled=true;b.textContent='Enter an amount';w.hidden=tB.tag!=='New';if(tB.tag==='New')w.textContent=tB.s+' launched on Robinhood Chain recently and has thin liquidity. Check the contract and pool before buying.';sidebar();return}
   const q=quote(a);$('amtB').value=fa(q.out);$('usdA').textContent=usd(q.inUsd);$('usdB').textContent=usd(q.out*usdP(tB));
   $('impB').textContent='(-'+f(q.imp)+'%)';$('impB').className='n '+(q.imp>3?'dn':'mu');
   $('det').hidden=false;$('dRate').textContent='1 '+tA.s+' = '+fa(usdP(tA)/usdP(tB))+' '+tB.s;
   $('dImp').textContent=f(q.imp)+'%';$('dImp').className='n '+(q.imp>3?'dn':q.imp>1?'':'up');
   $('dMin').textContent=fa(q.out*(1-slip/100))+' '+tB.s;$('dFee').textContent=usd(q.feeUsd);
   $('dRt').innerHTML=q.path.map(t=>`<span class="hop">${ti(t)}${esc(t.s)}</span>`).join('<small>→</small>')+`<small>${q.path.length-1} pool${q.path.length>2?'s':''}</small>`;
-  const msgs=[];if(q.imp>5)msgs.push('Price impact is '+f(q.imp)+'%. You will get noticeably less than the market price.');if(tB.tag==='New')msgs.push(tB.s+' launched on Elysium recently and has thin liquidity. Check the contract and pool before buying.');
+  const msgs=[];if(q.imp>5)msgs.push('Price impact is '+f(q.imp)+'%. You will get noticeably less than the market price.');if(tB.tag==='New')msgs.push(tB.s+' launched on Robinhood Chain recently and has thin liquidity. Check the contract and pool before buying.');
   w.hidden=!msgs.length;w.textContent=msgs.join(' ');
-  if(LIVE.on){b.disabled=true;b.textContent=wallet?'Swap routing on Elysium is coming soon':'Connect wallet to swap'}
+  if(LIVE.on){b.disabled=true;b.textContent=wallet?'Swap routing on Robinhood Chain is coming soon':'Connect wallet to swap'}
   else if(a>WB[tA.s]+1e-12){b.disabled=true;b.textContent='Insufficient '+tA.s+' balance'}
   else if(q.imp>15){b.disabled=true;b.textContent='Price impact too high'}
   else{b.disabled=false;b.textContent=q.imp>5?'Swap anyway':'Swap'}
   sidebar();
 }
 function sidebar(){
-  const pt=tA.s==='USDC'?tB:tA;$('plT').textContent=(pt.s==='USDC'?'HYPE':pt.s)+' / '+(pt.s==='HYPE'||pt.s==='USDC'?'USDC':'HYPE')+' pool';
-  const P2=pt.s==='USDC'?TK[0]:pt;$('plL').textContent=cmp(P2.liq);$('plV').textContent=cmp(P2.v);$('plS').innerHTML=P2.tag==='New'?'<span class="lab nw" style="margin:0">Early token</span>':MK.some(m=>m.s===P2.s)?'<span class="lab p" style="margin:0">Has HyperCore perp</span>':'<span class="mu">Spot only</span>';
-  const perp=[tA,tB].map(t=>t.s==='kHYPE'||t.s==='WHYPE'?'HYPE':t.s).find(s=>MK.some(m=>m.s===s));
-  $('pp').hidden=!perp;if(perp){$('ppT').textContent=perp+' also trades as a perp on HyperCore with up to '+mkOf(perp).mx+'x.';$('ppA').textContent='Trade '+perp+' perp';$('ppA').dataset.s=perp}
+  const pt=tA.s==='USDC'?tB:tA;$('plT').textContent=(pt.s==='USDC'?'ETH':pt.s)+' / '+(pt.s==='ETH'||pt.s==='USDC'?'USDC':'ETH')+' pool';
+  const P2=pt.s==='USDC'?TK[0]:pt;$('plL').textContent=cmp(P2.liq);$('plV').textContent=cmp(P2.v);$('plS').innerHTML=P2.tag==='New'?'<span class="lab nw" style="margin:0">Early token</span>':'<span class="mu">Spot pool</span>';
+  $('pp').hidden=true;
   $('wl').innerHTML=TK.filter(t=>WB[t.s]>0).map(t=>`<div class="kv" style="align-items:center;padding:6px 0"><span style="display:flex;align-items:center;gap:8px;color:var(--ink)">${ti(t)}${esc(t.s)}</span><span class="n">${fa(WB[t.s])} <span class="mu">${usd(WB[t.s]*usdP(t))}</span></span></div>`).join('');
   $('rs').innerHTML=swaps.length?swaps.slice(0,6).map(x=>`<li><span>${fa(x.a)} ${esc(x.f)} → ${fa(x.b)} ${esc(x.t)}</span><span class="mu n">${hm(x.at)}</span></li>`).join(''):'<li class="mu">Your swaps will show up here.</li>';
 }
 $('amtA').addEventListener('input',swR);
-$('maxA').onclick=()=>{const m=tA.s==='HYPE'&&isNat(tA)?Math.max(0,WB.HYPE-.01):WB[tA.s];$('amtA').value=m?String(+m.toFixed(6)):'';swR()};
+$('maxA').onclick=()=>{const m=tA.s==='ETH'&&isNat(tA)?Math.max(0,WB.ETH-.0005):WB[tA.s];$('amtA').value=m?String(+m.toFixed(6)):'';swR()};
 $('flip').onclick=()=>{[tA,tB]=[tB,tA];const o=$('amtB').value;$('amtA').value=o?String(parseFloat(o.replace(/,/g,''))):'';swR()};
 $('slpB').onclick=()=>{const h=!$('slp').hidden;$('slp').hidden=h;$('slpB').setAttribute('aria-expanded',!h)};
 $('slpR').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;slip=+b.dataset.s;$('slpC').value='';[...$('slpR').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));swR()});
 $('slpC').addEventListener('input',()=>{const v=parseFloat($('slpC').value);if(v>0&&v<50){slip=v;[...$('slpR').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',false));swR()}});
-$('ppA').onclick=()=>{const m=mkOf($('ppA').dataset.s);if(m)switchMk(m)};
 function openTm(side){pickFor=side;$('tm').hidden=false;$('tmQ').value='';tlR();setTimeout(()=>$('tmQ').focus(),30)}
 function closeTm(){$('tm').hidden=true;(pickFor==='A'?$('tkA'):$('tkB')).focus()}
 function tlR(){const q=$('tmQ').value.trim().toLowerCase(),cur=pickFor==='A'?tA:tB;
@@ -1451,12 +1442,13 @@ $('tmQ').addEventListener('input',tlR);
 $('tm').addEventListener('keydown',e=>{if(e.key==='Escape')closeTm()});
 $('tl').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const t=tkOf(b.dataset.s);
   if(pickFor==='A'){if(t===tB)tB=tA;tA=t}else{if(t===tA)tA=tB;tB=t}closeTm();swR()});
-$('swB').onclick=()=>{if(LIVE.on){swExec();return}const a=num('amtA');if(!a)return;const q=quote(a);WB[tA.s]-=a;WB[tB.s]+=q.out;WB.HYPE=Math.max(0,WB.HYPE-.00002);
+$('swB').onclick=()=>{if(LIVE.on){swExec();return}const a=num('amtA');if(!a)return;const q=quote(a);WB[tA.s]-=a;WB[tB.s]+=q.out;WB.ETH=Math.max(0,WB.ETH-.00001);
   swaps.unshift({a,f:tA.s,b:q.out,t:tB.s,at:Date.now()});toast('Swapped '+fa(a)+' '+tA.s,'Received '+fa(q.out)+' '+tB.s,'b');$('amtA').value='';swR()};
 
-/* ================= LIVE SWAP on Elysium (0x routing) ================= */
-const ELY={id:99901,hex:'0x1863d',rpc:()=>CFG.elysiumRpc||'https://rpc.elysium.kinetiq.xyz',exp:'https://elyscan.live'};
-const ELYNET={id:99901,caipNetworkId:'eip155:99901',chainNamespace:'eip155',name:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:{default:{http:['https://rpc.elysium.kinetiq.xyz']}},blockExplorers:{default:{name:'Elyscan',url:'https://elyscan.live'}}};
+/* ================= LIVE SWAP on Robinhood Chain ================= */
+const RPC_DEFAULT='https://rpc.mainnet.chain.robinhood.com';
+const ELY={id:4663,hex:'0x1237',rpc:()=>CFG.robinhoodRpc||RPC_DEFAULT,exp:'https://robinhoodchain.blockscout.com'};
+const ELYNET={id:4663,caipNetworkId:'eip155:4663',chainNamespace:'eip155',name:'Robinhood Chain',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:{default:{http:[RPC_DEFAULT]}},blockExplorers:{default:{name:'Blockscout',url:'https://robinhoodchain.blockscout.com'}}};
 const NATIVE='0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE';
 const SWX={q:null,key:'',at:0,seq:0,t:0,dec:{},busy:false,loaded:false,loading:null,err:''};
 async function eRpc(method,params){const r=await fetch(ELY.rpc(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}).then(r=>r.json());if(r.error)throw new Error(r.error.message||'RPC error');return r.result}
@@ -1466,7 +1458,7 @@ const toUnits=(x,d)=>{const s=Number(x).toFixed(Math.min(d,18));const[i,fr='']=s
 const fromUnits=(v,d)=>Number(BigInt(v))/10**d;
 const isNat=t=>!t.addr||t.addr===NATIVE;
 const SWC='pySwapTok:v1';
-function swApply(L){const PCA=pyCA().toLowerCase(),pp=L.find(x=>(x.addr||'').toLowerCase()===PCA)||{};LIVE.img.PYTHIA='pythia-token.png';const seen=new Set([NATIVE.toLowerCase(),PCA]),list=[{s:'HYPE',n:'HYPE (native gas)',c:'#3BD6FF',tag:'Gas',liq:0,v:0,addr:NATIVE,p:0},{s:'PYTHIA',n:'Pythia (official)',c:'#F93B18',tag:'Official',liq:pp.liq||0,v:pp.vol||0,addr:pyCA(),p:pp.p||0}];L=L.filter(x=>!/pythia/i.test((x.s||'')+' '+(x.n||''))||(x.addr||'').toLowerCase()===PCA);
+function swApply(L){const PCA=pyCA().toLowerCase(),pp=PCA&&L.find(x=>(x.addr||'').toLowerCase()===PCA)||{};LIVE.img.PYTHIA='pythia-token.png';const seen=new Set([NATIVE.toLowerCase(),PCA]),list=[{s:'ETH',n:'Ether (native gas)',c:'#627EEA',tag:'Gas',liq:0,v:0,addr:NATIVE,p:0},...(PCA?[{s:'PYTHIA',n:'Pythia (official)',c:'#F93B18',tag:'Official',liq:pp.liq||0,v:pp.vol||0,addr:pyCA(),p:pp.p||0}]:[])];L=L.filter(x=>!/pythia/i.test((x.s||'')+' '+(x.n||''))||(x.addr||'').toLowerCase()===PCA);
   L.forEach(x=>{if(!/^0x[0-9a-fA-F]{40}$/.test(x.addr))return;const k=x.addr.toLowerCase();if(seen.has(k))return;seen.add(k);let s=x.s;if(list.some(t=>t.s===s))s=s+' ·'+x.addr.slice(-4);if(x.img)LIVE.img[s]=x.img;list.push({s,n:x.n,c:'#F93B18',tag:(Date.now()-new Date(x.created||0))<7*864e5?'New':'',liq:x.liq,v:x.vol,addr:x.addr,p:x.p})});
   const keepA=tA&&tA.addr,keepB=tB&&tB.addr,old={...WB};TK.length=0;list.forEach(t=>TK.push(t));for(const k in WB)delete WB[k];TK.forEach(t=>WB[t.s]=old[t.s]||0);
   tA=TK.find(t=>t.addr===keepA)||TK[0];tB=TK.find(t=>t.addr===keepB&&t!==tA)||TK.find(t=>t.s==='PYTHIA'&&t!==tA)||TK[1]||TK[0]}
@@ -1481,29 +1473,33 @@ async function swLoad(){if(SWX.loaded)return;if(SWX.loading)return SWX.loading;S
 async function swDec(){const need=TK.filter(t=>!isNat(t)&&SWX.dec[t.addr.toLowerCase()]==null);if(!need.length)return;
   try{const dr=await eBatch(need.map(t=>['eth_call',[{to:t.addr,data:'0x313ce567'},'latest']]));need.forEach((t,i)=>{if(dr[i]&&dr[i]!=='0x')SWX.dec[t.addr.toLowerCase()]=parseInt(dr[i],16)})}catch(e){console.warn('[Pythia] token decimals',e)}}
 /* ===== Official $PYTHIA contract ===== */
-function pyCA(){try{if(CFG.pythiaToken)return CFG.pythiaToken}catch{}return '0x53e00bdb2ef1e6662ba6433f5657bea58824227a'}
-setTimeout(()=>document.querySelectorAll('.pyca').forEach(e=>e.textContent=pyCA()),0);
-document.addEventListener('click',async e=>{const b=e.target.closest('.cacp');if(!b)return;e.preventDefault();try{await navigator.clipboard.writeText(pyCA())}catch{const t=document.createElement('textarea');t.value=pyCA();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}toast('Contract address copied','$PYTHIA · '+pyCA().slice(0,6)+'…'+pyCA().slice(-4),'b')});
-(()=>{const b=document.getElementById('buyPy');if(b)b.onclick=async()=>{if(typeof LIVE!=='undefined'&&LIVE.on){await swLoad();const P=TK.find(t=>t.s==='PYTHIA'),H=TK.find(t=>t.s==='HYPE');if(P){tB=P;if(H&&tA===P)tA=H;else if(H)tA=H;swR();const a=document.getElementById('amtA');if(a)a.focus()}}else toast('Swap','Connect on the live site to buy $PYTHIA.','b')}})();
+function pyCA(){try{if(CFG.pythiaToken&&/^0x[0-9a-fA-F]{40}$/.test(CFG.pythiaToken))return CFG.pythiaToken}catch{}return ''}
+function caSetup(){const ca=pyCA(),T=ca||'Coming soon';
+  document.querySelectorAll('.pyca').forEach(e=>e.textContent=T);document.querySelectorAll('a.cacp').forEach(a=>{a.textContent=T;a.style.cursor=ca?'pointer':'default';a.title=ca?'Copy':''});
+  document.querySelectorAll('button.cacp').forEach(b=>b.hidden=!ca);
+  const by=document.getElementById('buyPy');if(by){by.disabled=!ca;by.textContent=ca?'Buy $PYTHIA':'Coming soon';by.style.opacity=ca?'':'.6';by.style.cursor=ca?'':'default'}}
+setTimeout(caSetup,0);
+document.addEventListener('click',async e=>{const b=e.target.closest('.cacp');if(!b)return;e.preventDefault();if(!pyCA()){toast('$PYTHIA coming soon','The official contract address will be announced here.','b');return}try{await navigator.clipboard.writeText(pyCA())}catch{const t=document.createElement('textarea');t.value=pyCA();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}toast('Contract address copied','$PYTHIA · '+pyCA().slice(0,6)+'…'+pyCA().slice(-4),'b')});
+(()=>{const b=document.getElementById('buyPy');if(b)b.onclick=async()=>{if(!pyCA())return;if(typeof LIVE!=='undefined'&&LIVE.on){await swLoad();const P=TK.find(t=>t.s==='PYTHIA'),H=TK.find(t=>t.s==='ETH');if(P){tB=P;if(H&&tA===P)tA=H;else if(H)tA=H;swR();const a=document.getElementById('amtA');if(a)a.focus()}}else toast('Swap','Connect on the live site to buy $PYTHIA.','b')}})();
 async function swFast(){if(!(LIVE.on&&wallet&&!demoW))return;const user=wallet;
   if(SWX.loaded){swBal();return}
-  try{const r=await eRpc('eth_getBalance',[user,'latest']);if(user!==wallet)return;WB.HYPE=fromUnits(r,18);if(!$('swapV').hidden)swR()}catch{}swLoad()}
+  try{const r=await eRpc('eth_getBalance',[user,'latest']);if(user!==wallet)return;WB.ETH=fromUnits(r,18);if(!$('swapV').hidden)swR()}catch{}swLoad()}
 async function swBal(){if(!(LIVE.on&&wallet&&!demoW&&SWX.loaded))return;const user=wallet;
   try{await swDec();
     const br=await eBatch(TK.map(t=>isNat(t)?['eth_getBalance',[user,'latest']]:['eth_call',[{to:t.addr,data:'0x70a08231'+pad32(user)},'latest']]));
     if(user!==wallet)return;TK.forEach((t,i)=>{const v=br[i];WB[t.s]=v&&v!=='0x'?fromUnits(v,tDecS(t)):0});
     if(!$('swapV').hidden)swR()}catch(e){console.warn('[Pythia] swap balances',e)}}
 const tDecS=t=>isNat(t)?18:(SWX.dec[t.addr.toLowerCase()]??18);
-const tUsd=t=>t.s==='HYPE'?hypeP():(t.p||0);
-async function swApi(mode,a){const p=new URLSearchParams({mode,sellToken:tA.addr,buyToken:tB.addr,sellAmount:toUnits(a,tDecS(tA)).toString(),slippageBps:String(Math.round(slip*100))});if(wallet&&!demoW)p.set('taker',wallet);
+function tUsd(t){return isNat(t)||t.s==='ETH'?ethP():(t.p||0)}
+async function swApi(mode,a){const p=new URLSearchParams({mode,sellToken:tA.addr,buyToken:tB.addr,sellAmount:toUnits(a,tDecS(tA)).toString(),slippageBps:String(Math.round(slip*100))});p.set('chainId',String(ELY.id));if(wallet&&!demoW)p.set('taker',wallet);
   const r=await fetch('/api/swap?'+p);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||j.message||(j.data&&j.data.details&&j.data.details[0]&&j.data.details[0].reason)||('Quote failed ('+r.status+')'));return j}
 function swLiveR(){
-  if(!SWX.loaded){$('swB').disabled=true;$('swB').textContent='Loading Elysium tokens…';swLoad().then(swR).catch(()=>{});return}
+  if(!SWX.loaded){$('swB').disabled=true;$('swB').textContent='Loading Robinhood Chain tokens…';swLoad().then(swR).catch(()=>{});return}
   $('tkA').innerHTML=ti(tA)+esc(tA.s)+' <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   $('tkB').innerHTML=ti(tB)+esc(tB.s)+' <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   $('balA').textContent=fa(WB[tA.s]);$('balB').textContent=fa(WB[tB.s]);
   const a=num('amtA'),b=$('swB'),w=$('warn');sidebarLive();
-  if(!a){SWX.key='';$('amtB').value='';$('usdA').textContent='$0.00';$('usdB').textContent='$0.00';$('impB').textContent='';$('det').hidden=true;b.disabled=!(!wallet);b.textContent=wallet?'Enter an amount':'Connect wallet';w.hidden=tB.tag!=='New';if(tB.tag==='New')w.textContent=tB.s+' launched on Elysium recently and has thin liquidity. Check the contract and pool before buying.';return}
+  if(!a){SWX.key='';$('amtB').value='';$('usdA').textContent='$0.00';$('usdB').textContent='$0.00';$('impB').textContent='';$('det').hidden=true;b.disabled=!(!wallet);b.textContent=wallet?'Enter an amount':'Connect wallet';w.hidden=tB.tag!=='New';if(tB.tag==='New')w.textContent=tB.s+' launched on Robinhood Chain recently and has thin liquidity. Check the contract and pool before buying.';return}
   $('usdA').textContent=usd(a*tUsd(tA));
   const key=[tA.addr,tB.addr,a,slip,wallet].join('|');
   if(key!==SWX.key||Date.now()-SWX.at>15000){SWX.key=key;SWX.q=null;SWX.err='';b.disabled=true;b.textContent='Finding best price…';clearTimeout(SWX.t);const sq=++SWX.seq;
@@ -1517,25 +1513,25 @@ function swPaint(a){const b=$('swB'),w=$('warn'),q=SWX.q;
   $('amtB').value=fa(out);$('usdB').textContent=outU?usd(outU):'—';
   const imp=inU&&outU?Math.max(0,(inU-outU)/inU*100):0;$('impB').textContent=inU&&outU?'(-'+f(imp)+'%)':'';$('impB').className='n '+(imp>3?'dn':'mu');
   $('det').hidden=false;$('dRate').textContent='1 '+tA.s+' = '+fa(out/a)+' '+tB.s;$('dImp').textContent=inU&&outU?f(imp)+'%':'—';$('dImp').className='n '+(imp>3?'dn':imp>1?'':'up');
-  $('dMin').textContent=fa(min)+' '+tB.s;const gas=q.totalNetworkFee?fromUnits(q.totalNetworkFee,18):0;$('dFee').textContent=gas?f(gas,6)+' HYPE gas':'—';
+  $('dMin').textContent=fa(min)+' '+tB.s;const gas=q.totalNetworkFee?fromUnits(q.totalNetworkFee,18):0;$('dFee').textContent=gas?f(gas,6)+' ETH gas':'—';
   const src=((q.route&&q.route.fills)||[]).map(x=>x.source).filter((v,i,A)=>v&&A.indexOf(v)===i);$('dRt').innerHTML=`<span class="hop">${ti(tA)}${esc(tA.s)}</span><small>→</small><span class="hop">${ti(tB)}${esc(tB.s)}</span><small>${esc(src.join(', ')||'0x')}</small>`;
-  const msgs=[];if(imp>5)msgs.push('Price impact is about '+f(imp)+'%. You will get noticeably less than the market price.');if(tB.tag==='New')msgs.push(tB.s+' launched on Elysium recently and has thin liquidity. Check the contract and pool before buying.');w.hidden=!msgs.length;w.textContent=msgs.join(' ');
+  const msgs=[];if(imp>5)msgs.push('Price impact is about '+f(imp)+'%. You will get noticeably less than the market price.');if(tB.tag==='New')msgs.push(tB.s+' launched on Robinhood Chain recently and has thin liquidity. Check the contract and pool before buying.');w.hidden=!msgs.length;w.textContent=msgs.join(' ');
   if(!wallet||demoW){b.disabled=false;b.textContent='Connect wallet'}
   else if(a>WB[tA.s]+1e-12){b.disabled=true;b.textContent='Insufficient '+tA.s+' balance'}
   else{b.disabled=false;b.textContent=imp>5?'Swap anyway':'Swap'}}
-function sidebarLive(){const pt=isNat(tA)?tB:tA;$('plT').textContent=pt.s+' on Elysium';$('plL').textContent=pt.liq?cmp(pt.liq):'—';$('plV').textContent=pt.v?cmp(pt.v):'—';$('plS').innerHTML=pt.tag==='New'?'<span class="lab nw" style="margin:0">Early token</span>':'<span class="mu">Routed by 0x</span>';
-  const perp=[tA,tB].map(t=>/^(kHYPE|WHYPE)/.test(t.s)?'HYPE':t.s).find(s=>MK.some(m=>m.s===s));$('pp').hidden=!perp;if(perp){$('ppT').textContent=perp+' also trades as a perp on HyperCore with up to '+mkOf(perp).mx+'x.';$('ppA').textContent='Trade '+perp+' perp';$('ppA').dataset.s=perp}
-  $('wl').innerHTML=TK.filter(t=>WB[t.s]>0).map(t=>`<div class="kv" style="align-items:center;padding:6px 0"><span style="display:flex;align-items:center;gap:8px;color:var(--ink)">${ti(t)}${esc(t.s)}</span><span class="n">${fa(WB[t.s])} <span class="mu">${tUsd(t)?usd(WB[t.s]*tUsd(t)):''}</span></span></div>`).join('')||'<p class="mu" style="margin:0">No tokens on Elysium yet.</p>';
+function sidebarLive(){const pt=isNat(tA)?tB:tA;$('plT').textContent=pt.s+' on Robinhood Chain';$('plL').textContent=pt.liq?cmp(pt.liq):'—';$('plV').textContent=pt.v?cmp(pt.v):'—';$('plS').innerHTML=pt.tag==='New'?'<span class="lab nw" style="margin:0">Early token</span>':'<span class="mu">Best route</span>';
+  $('pp').hidden=true;
+  $('wl').innerHTML=TK.filter(t=>WB[t.s]>0).map(t=>`<div class="kv" style="align-items:center;padding:6px 0"><span style="display:flex;align-items:center;gap:8px;color:var(--ink)">${ti(t)}${esc(t.s)}</span><span class="n">${fa(WB[t.s])} <span class="mu">${tUsd(t)?usd(WB[t.s]*tUsd(t)):''}</span></span></div>`).join('')||'<p class="mu" style="margin:0">No tokens on Robinhood Chain yet.</p>';
   $('rs').innerHTML=swaps.length?swaps.slice(0,6).map(x=>`<li><span>${fa(x.a)} ${esc(x.f)} → ${fa(x.b)} ${esc(x.t)}</span><span class="mu n">${hm(x.at)}</span></li>`).join(''):'<li class="mu">Your swaps will show up here.</li>'}
-async function waitTx(h){for(let i=0;i<120;i++){try{const r=await eRpc('eth_getTransactionReceipt',[h]);if(r)return r}catch{}await new Promise(r=>setTimeout(r,500))}throw new Error('Transaction not confirmed yet. Check it on Elyscan.')}
-async function toElysium(){let pv=userProvider();const cur=await pv.request({method:'eth_chainId'}).catch(()=>null);if(cur&&parseInt(cur,16)===ELY.id)return pv;
+async function waitTx(h){for(let i=0;i<120;i++){try{const r=await eRpc('eth_getTransactionReceipt',[h]);if(r)return r}catch{}await new Promise(r=>setTimeout(r,500))}throw new Error('Transaction not confirmed yet. Check it on the Robinhood Chain explorer.')}
+async function toRobinhood(){let pv=userProvider();const cur=await pv.request({method:'eth_chainId'}).catch(()=>null);if(cur&&parseInt(cur,16)===ELY.id)return pv;
   if(AK&&AK.switchNetwork){try{await AK.switchNetwork(ELYNET);pv=userProvider();const c2=await pv.request({method:'eth_chainId'});if(parseInt(c2,16)===ELY.id)return pv}catch(e){console.warn('[Pythia] appkit switch',e)}}
-  try{await pv.request({method:'wallet_switchEthereumChain',params:[{chainId:ELY.hex}]})}catch(e){if(e&&(e.code===4902||/unrecognized|not added|unknown chain/i.test(e.message||''))){await pv.request({method:'wallet_addEthereumChain',params:[{chainId:ELY.hex,chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:['https://rpc.elysium.kinetiq.xyz'],blockExplorerUrls:['https://elyscan.live']}]})}else throw e}
+  try{await pv.request({method:'wallet_switchEthereumChain',params:[{chainId:ELY.hex}]})}catch(e){if(e&&(e.code===4902||/unrecognized|not added|unknown chain/i.test(e.message||''))){await pv.request({method:'wallet_addEthereumChain',params:[{chainId:ELY.hex,chainName:'Robinhood Chain',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:[RPC_DEFAULT],blockExplorerUrls:['https://robinhoodchain.blockscout.com']}]})}else throw e}
   return userProvider()}
 const hxB=v=>'0x'+BigInt(v||0).toString(16);
 async function swExec(){if(SWX.busy)return;if(!wallet||demoW){connectW();return}const a=num('amtA');if(!a)return;
   if(!(await riskOk()))return;const b=$('swB');SWX.busy=true;b.disabled=true;
-  try{b.textContent='Switching to Elysium…';const pv=await toElysium();
+  try{b.textContent='Switching to Robinhood Chain…';const pv=await toRobinhood();
     b.textContent='Getting final quote…';const q=await swApi('quote',a);if(q.liquidityAvailable===false)throw new Error('No route for this pair right now.');
     const al=q.issues&&q.issues.allowance;
     if(al&&!isNat(tA)){b.textContent='Approve '+tA.s+' in your wallet…';const amt=toUnits(a,tDecS(tA));
@@ -1548,218 +1544,69 @@ async function swExec(){if(SWX.busy)return;if(!wallet||demoW){connectW();return}
   catch(e){const m=String(e&&(e.shortMessage||e.message)||e);toast(/reject|denied|cancel/i.test(m)?'Swap cancelled':'Swap failed',/reject|denied|cancel/i.test(m)?'':m.slice(0,160),'s')}
   finally{SWX.busy=false;await swBal();swR()}}
 
-/* ================= LIVE DATA: Hyperliquid + CoinGecko ================= */
-const CFG=Object.assign({newsApi:'/api/news',hlApi:'https://api.hyperliquid.xyz',hlWs:'wss://api.hyperliquid.xyz/ws',markets:['HYPE','BTC','ETH','SOL'],newsUrl:'news.json',elysiumRpc:'',coingecko:{HYPE:'hyperliquid',USDC:'usd-coin',kHYPE:'kinetic-staked-hype',KNTQ:'kinetiq',BTC:'bitcoin',ETH:'ethereum',SOL:'solana',WHYPE:'hyperliquid'}},window.PYTHIA_CONFIG||{});
-if(CFG.hlNetwork==='testnet'){CFG.hlApi='https://api.hyperliquid-testnet.xyz';CFG.hlWs='wss://api.hyperliquid-testnet.xyz/ws'}
-const IV={1:'1m',5:'5m',15:'15m',60:'1h',240:'4h',1440:'1d'};
-const hl=body=>fetch(CFG.hlApi+'/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+/* ================= LIVE DATA: Robinhood Chain (GeckoTerminal) + CoinGecko ================= */
+const CFG=Object.assign({newsApi:'/api/news',newsUrl:'news.json',robinhoodRpc:'',geckoNetwork:'robinhood',dexscreenerChain:'robinhood',coingecko:{ETH:'ethereum',WETH:'weth',USDC:'usd-coin'}},window.PYTHIA_CONFIG||{});
 const decFor=px=>{const ip=Math.floor(Math.abs(px)).toString().length;return Math.max(0,Math.min(6,5-ip))};
-const toBar=c=>({t:c.t,o:+c.o,h:+c.h,l:+c.l,c:+c.c,v:+c.v});
 document.querySelectorAll('.so').forEach(a=>{const tg=a.classList.contains('tg'),v=tg?CFG.telegram:CFG.x,ph=!v||/^https:\/\/(x\.com|t\.me)\/?$/.test(v);if(window.PYTHIA_CONFIG&&ph){a.hidden=true}else if(v)a.href=v});document.querySelectorAll('.sup').forEach(sp=>{if(![...sp.querySelectorAll('.so')].some(a=>!a.hidden))sp.hidden=true});
 async function liveInit(){
-  try{
-    const [meta,ctx]=await hl({type:'metaAndAssetCtxs'});
-    LIVE.aidx={};LIVE.szd={};LIVE.mxl={};meta.universe.forEach((u,i)=>{LIVE.aidx[u.name]=i;LIVE.szd[u.name]=u.szDecimals;LIVE.mxl[u.name]=u.maxLeverage});
-    LIVE.allPerps=meta.universe.map((u,i)=>{const c=ctx[i],px=+c.markPx||+c.midPx||0;return{s:u.name,px,ch:+c.prevDayPx?(px/ +c.prevDayPx-1):0,vol:+c.dayNtlVlm||0,dl:u.isDelisted}}).filter(x=>!x.dl&&x.px>0);
-    const list=[];
-    meta.universe.forEach((u,i)=>{if(!CFG.markets.includes(u.name)||u.isDelisted)return;const c=ctx[i],px=+c.markPx||+c.midPx;if(!px)return;const d=decFor(px);
-      list.push({s:u.name,p:px,d,tick:Math.pow(10,-d),szd:u.szDecimals,mx:u.maxLeverage,o24:+c.prevDayPx||px,vol:+c.dayNtlVlm||0,oi:(+c.openInterest||0)*px,fu:(+c.funding||0)*100,or:(+c.oraclePx||px)/px,lev:Math.min(u.maxLeverage,10)})});
-    if(!list.length)throw new Error('no markets');
-    list.sort((a,b)=>CFG.markets.indexOf(a.s)-CFG.markets.indexOf(b.s));
-    MK.length=0;list.forEach(m=>MK.push(m));
-    LIVE.on=true;bal=0;P={};O=[];H=[];trades=[];
-    for(const k in WB)WB[k]=0;for(let i=TK.length-1;i>=0;i--)if(TK[i].tag==='New')TK.splice(i,1);if(!TK.includes(tA))tA=TK[1];if(!TK.includes(tB))tB=TK[0];swaps.length=0;
-    document.querySelector('.swh p').textContent='Swap any token on Elysium at the best price across its DEXs, routed by 0x.';
-    $('dataTag').textContent='Live · Hyperliquid';$('dataTag').style.color='var(--up)';
-    document.querySelectorAll('.note2,.fnote').forEach(n=>n.textContent='Market data from Hyperliquid. Swap routing on Elysium is a preview.');const ftS=document.querySelector('.ft>span:last-child');if(ftS)ftS.textContent='Market data from Hyperliquid. Swap on Elysium is a preview.';$('pfW').previousElementSibling.textContent='Spot balance';document.querySelector('#pfH').previousElementSibling.querySelector('small').textContent='Hyperliquid spot';
-    await newsLoad();setInterval(()=>newsLoad().then(()=>{if(!EM.on){mapNews();req()}if(!$('nwV').hidden)nwR()}),300000);
-    mk=MK[0];buildGrp();lvSync();$('bU').textContent=mk.s;
-    await liveGen();hB=bars;hN=news;
-    wsOpen();header();ticket();renderBook();renderTbl();homeTick();hreq();
-    setInterval(ctxPoll,15000);setInterval(heroPoll,60000);
-    cgInit();wUI();if(CFG.walletConnectProjectId)wcInit().catch(()=>{});
-  }catch(e){console.warn('[Pythia] live data unavailable, using demo data:',e.message)}
+  try{await gtNet();LIVE.on=true;EM.list=[];await elyLoad();if(!EM.list.length)throw new Error('no pools')}
+  catch(e){LIVE.on=false;if(!EM.list.length)EM.list=elyDemo();console.warn('[Pythia] live data unavailable, using demo data:',e.message);return}
+  bal=0;P={};O=[];H=[];trades=[];for(const k in WB)WB[k]=0;swaps.length=0;
+  document.querySelector('.swh p').textContent='Swap any token on Robinhood Chain at the best price across its DEXs. Gas is paid in ETH.';
+  $('dataTag').textContent='Live · GeckoTerminal';$('dataTag').style.color='var(--up)';
+  document.querySelectorAll('.note2,.fnote').forEach(n=>n.textContent='Market data from GeckoTerminal. Swaps settle on Robinhood Chain.');const ftS=document.querySelector('.ft>span:last-child');if(ftS)ftS.textContent='Market data from GeckoTerminal. Swaps settle on Robinhood Chain.';
+  elyListR();await elySelect(EM.list[0]);
+  await newsLoad();mapNews();req();setInterval(()=>newsLoad().then(()=>{mapNews();req();if(!$('nwV').hidden)nwR()}),300000);
+  heroPoll();setInterval(heroPoll,60000);gtTrend();setInterval(gtTrend,120000);
+  cgInit();wUI();homeTick();if(CFG.walletConnectProjectId)wcInit().catch(()=>{});
 }
 async function newsLoad(){let man=[],auto=[];
   try{const nj=await fetch(CFG.newsUrl,{cache:'no-store'}).then(r=>r.ok?r.json():[]);man=Array.isArray(nj)?nj:[]}catch{}
   if(CFG.newsApi){try{const a=await fetch(CFG.newsApi).then(r=>r.ok?r.json():[]);(Array.isArray(a)?a:[]).forEach(n=>(n.coins&&n.coins.length?n.coins:['']).forEach(c=>auto.push({time:n.time,coin:c,title:n.title,source:n.source,url:n.url})))}catch{}}
   const seen=new Set();LIVE.news=[...man,...auto].filter(n=>{const k=(n.coin||'')+'|'+n.title;if(seen.has(k))return false;seen.add(k);return true})}
-async function liveGen(){
-  const coin=mk.s,iv=IV[tf],step=tf*6e4,end=Date.now();
-  if(!bars.length||bars.coin!==coin){bars=[{t:Math.floor(end/step)*step,o:mk.p,h:mk.p,l:mk.p,c:mk.p,v:0}];bars.coin=coin}
-  news=[];sel=null;$('pin').hidden=true;wsCoin(coin);req();
-  try{const r=await hl({type:'candleSnapshot',req:{coin,interval:iv,startTime:end-step*300,endTime:end}});
-    if(coin!==mk.s||iv!==IV[tf]||!r.length)return;bars=r.map(toBar);bars.coin=coin;mapNews();req();renderTbl()}catch(e){console.warn(e)}
-}
 function mapNews(){const step=tf*6e4;news=[];
   LIVE.news.filter(n=>(n.coin||'').toUpperCase()===mk.s.toUpperCase()).forEach(n=>{const t=Date.parse(n.time);if(!t)return;
     const i=bars.findIndex(b=>t>=b.t&&t<b.t+step);if(i<0)return;const b=bars[i],a=bars[Math.min(i+Math.max(1,Math.round(30/tf)),bars.length-1)];
     news.push({b,h:String(n.title||''),src:String(n.source||''),url:n.url,t,imp:(a.c-b.o)/b.o*100})})}
-const wsSend=o=>{if(LIVE.ws&&LIVE.ws.readyState===1)LIVE.ws.send(JSON.stringify(o))};
-function wsOpen(){
-  let ws;try{ws=new WebSocket(CFG.hlWs)}catch{return}LIVE.ws=ws;
-  ws.onopen=()=>{wsSend({method:'subscribe',subscription:{type:'allMids'}});LIVE.coinSubs.forEach(x=>wsSend({method:'subscribe',subscription:x}));LIVE.ping=setInterval(()=>wsSend({method:'ping'}),30000)};
-  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}const d=m.data;
-    if(m.channel==='allMids'){MK.forEach(x=>{const v=d.mids&&d.mids[x.s];if(v)x.p=+v})}
-    else if(m.channel==='l2Book'&&d.coin===mk.s){const[bd,as]=d.levels;book={b:bd.slice(0,11).map(l=>({p:+l.px,s:+l.sz})),a:as.slice(0,11).map(l=>({p:+l.px,s:+l.sz}))};LIVE.book=book.a.length&&book.b.length}
-    else if(m.channel==='trades'){d.forEach(t=>{if(t.coin===mk.s)trades.unshift({p:+t.px,s:+t.sz,side:t.side==='B'?'buy':'sell',t:t.time})});trades.length=Math.min(trades.length,26)}
-    else if(m.channel==='candle'){if(d.s!==mk.s||d.i!==IV[tf])return;const b=toBar(d),L=last();if(L&&L.t===b.t)Object.assign(L,b);else if(!L||b.t>L.t){bars.push(b);if(bars.length>600)bars.shift()}}};
-  ws.onclose=()=>{clearInterval(LIVE.ping);setTimeout(wsOpen,2500)};
-}
-function wsCoin(coin){LIVE.coinSubs.forEach(x=>wsSend({method:'unsubscribe',subscription:x}));LIVE.book=false;trades=[];
-  LIVE.coinSubs=[{type:'l2Book',coin},{type:'trades',coin},{type:'candle',coin,interval:IV[tf]}];LIVE.coinSubs.forEach(x=>wsSend({method:'subscribe',subscription:x}))}
-function liveTick(){
-  const b=last();if(b&&mk.p){b.c=mk.p;b.h=Math.max(b.h,b.c);b.l=Math.min(b.l,b.c)}
-  if(!LIVE.book)mkBook();renderBook();header();ticket();if(tab==='pos'||tab==='ord')renderTbl();else tabsR();req();
-}
-async function ctxPoll(){try{const[meta,ctx]=await hl({type:'metaAndAssetCtxs'});meta.universe.forEach((u,i)=>{const m=mkOf(u.name),c=ctx[i];if(!m)return;m.o24=+c.prevDayPx||m.o24;m.vol=+c.dayNtlVlm||m.vol;m.oi=(+c.openInterest||0)*m.p;m.fu=(+c.funding||0)*100;m.or=(+c.oraclePx||m.p)/m.p});
-  LIVE.allPerps=meta.universe.map((u,i)=>{const c=ctx[i],px=+c.markPx||0;return{s:u.name,px,ch:+c.prevDayPx?(px/ +c.prevDayPx-1):0,vol:+c.dayNtlVlm||0,dl:u.isDelisted}}).filter(x=>!x.dl&&x.px>0)}catch{}}
-async function heroPoll(){if(!LIVE.on)return;try{const m=MK[0],end=Date.now(),r=await hl({type:'candleSnapshot',req:{coin:m.s,interval:'5m',startTime:end-5*6e4*200,endTime:end}});if(r.length){if(mk===m&&tf===5)return;hB=r.map(toBar);hN=[];hreq()}}catch{}}
-/* account data for a connected wallet */
-async function userPoll(){if(!(LIVE.on&&wallet&&!demoW))return;const user=wallet;
-  try{const[ch,sp,fills,pf,oo,fe]=await Promise.all([hl({type:'clearinghouseState',user}),hl({type:'spotClearinghouseState',user}).catch(()=>({balances:[]})),hl({type:'userFills',user}).catch(()=>[]),hl({type:'portfolio',user}).catch(()=>[]),hl({type:'frontendOpenOrders',user}).catch(()=>[]),hl({type:'userFees',user}).catch(()=>null)]);
-    if(user!==wallet)return;
-    const ms=ch.marginSummary||{},pos=(ch.assetPositions||[]).map(a=>a.position).map(q=>({s:q.coin,szi:+q.szi,entry:+q.entryPx,lev:(q.leverage&&q.leverage.value)||1,mode:q.leverage&&q.leverage.type==='isolated'?'Isolated':'Cross',liqPx:+q.liquidationPx||0,u:+q.unrealizedPnl||0,margin:+q.marginUsed||0,val:+q.positionValue||0,tp:0,sl:0}));
-    const rb=async u=>{try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getBalance',params:[user,'latest']})}).then(r=>r.json());return r.result?parseInt(r.result,16)/1e18:null}catch{return null}};const[el,evm]=await Promise.all([rb(CFG.elysiumRpc||'https://rpc.elysium.kinetiq.xyz'),rb(CFG.hyperEvmRpc||'https://rpc.hyperliquid.xyz/evm')]);
-    if(SWX.loaded)swBal();else WB.HYPE=el||0;if(!$('swapV').hidden)swR();const coreH=+((sp.balances||[]).find(b=>b.coin==='HYPE')||{total:0}).total;if(!el&&(evm>0||coreH>0)&&!userPoll.hinted){userPoll.hinted=1;toast('Your HYPE is not on Elysium yet',(evm>0?f(evm,4)+' HYPE on HyperEVM':'')+(evm>0&&coreH>0?', ':'')+(coreH>0?f(coreH,4)+' HYPE on HyperCore':'')+'. Bridge it to Elysium to swap here.','b')}
-    LIVE.user={evm,av:+ch.withdrawable||0,eq:+ms.accountValue||0,mu:+ms.totalMarginUsed||0,u:pos.reduce((a,q)=>a+q.u,0),pos,spot:(sp.balances||[]).filter(b=>+b.total>0),fills:fills.slice(0,30),pf,el};
-    P={};pos.forEach(q=>{if(mkOf(q.s))P[q.s]=q});
-    O=(oo||[]).filter(o=>mkOf(o.coin)).map(o=>({id:o.oid,oid:o.oid,t:o.timestamp,s:o.coin,side:o.side==='B'?'buy':'sell',px:+(o.isTrigger?o.triggerPx:o.limitPx),sz:+o.sz,lev:(P[o.coin]&&P[o.coin].lev)||mkOf(o.coin).lev,ro:!!o.reduceOnly,kind:o.orderType||'Limit'}));
-    if(fe&&fe.userCrossRate)$('fFee').textContent=f(+fe.userCrossRate*100,4)+'% / '+f(+fe.userAddRate*100,4)+'%';bal=LIVE.user.eq-Object.values(P).reduce((a,q)=>a+upnl(q),0);
-    ticket();renderTbl();req();if(!$('pfV').hidden)pfLive();
-  }catch(e){console.warn('[Pythia] account fetch failed',e)}
-  clearTimeout(userPoll.t);userPoll.t=setTimeout(userPoll,12000)}
-function spotPx(c){if(c==='USDC'||c==='USDT0')return 1;const m=mkOf(c);if(m)return m.p;const a=LIVE.allPerps.find(x=>x.s===c);return a?a.px:0}
-function pfEmpty(){const msg=wallet?'Loading your account from Hyperliquid…':'Connect a wallet to see your portfolio.';
-  $('pfWho').textContent=msg;['pfTot','pfEq','pfU','pfW','pfAv'].forEach(id=>{$(id).textContent='$0.00';$(id).className=id==='pfTot'?'big':''});$('pfCh').textContent='';
+async function heroPoll(){const x=LIVE.on&&EM.list[0];if(!x)return;
+  try{const r=await gtj(`/networks/${EM.net}/pools/${x.pool}/ohlcv/minute?aggregate=5&limit=200&currency=usd&token=base`);
+    const L=((r.data&&r.data.attributes&&r.data.attributes.ohlcv_list)||[]).map(c=>({t:c[0]*1000,o:+c[1],h:+c[2],l:+c[3],c:+c[4],v:+c[5]})).sort((a,b)=>a.t-b.t);
+    if(L.length){hB=L;hN=[];homeTick();hreq()}}catch(e){console.warn('[Pythia] hero candles',e)}}
+async function gtTrend(){if(!LIVE.on||!EM.net)return;
+  try{const r=await gtj('/networks/'+EM.net+'/trending_pools?include=base_token,dex');const L=gtMap(r),seen=new Set();
+    LIVE.trend=L.filter(x=>{const k=x.addr||x.s;if(seen.has(k))return false;seen.add(k);return true});LIVE.trend.forEach(x=>{if(x.img)LIVE.img[x.s]=x.img});
+    if(!$('nwV').hidden)nwR()}catch(e){console.warn('[Pythia] trending pools',e)}}
+function pfEmpty(){const msg=wallet?'Loading your balances on Robinhood Chain…':'Connect a wallet to see your portfolio.';
+  $('pfWho').textContent=msg;['pfTot','pfEq','pfU','pfW'].forEach(id=>{$(id).textContent='$0.00';$(id).className=id==='pfTot'?'big':''});$('pfAv').textContent='0';$('pfCh').textContent='';
   $('pfBar').innerHTML='';$('pfAl').innerHTML='<p class="mu" style="margin:0">'+esc(msg)+'</p>';
   const cta=wallet?'':'<button class="mbtn pr" data-conn style="margin:8px auto 0;padding:0 20px">Connect wallet</button>';
-  ['pfH','pfP','pfA'].forEach(id=>$(id).innerHTML='<div class="emp" style="padding:24px 0">'+esc(msg)+cta+'</div>');$('pfSvg').innerHTML=''}
-function pfLive(){const U=LIVE.user;
-  const items=U.spot.map(b=>({s:b.coin,b:+b.total,p:spotPx(b.coin)})).map(i=>({...i,v:i.b*i.p,c:(LIVE.allPerps.find(x=>x.s===i.s)||{ch:0}).ch}));
-  if(U.evm>0)items.push({s:'HYPE',lab:'HYPE on HyperEVM',b:U.evm,p:spotPx('HYPE'),v:U.evm*spotPx('HYPE'),c:(LIVE.allPerps.find(x=>x.s==='HYPE')||{ch:0}).ch});if(U.el>0)items.push({s:'HYPE',lab:'HYPE on Elysium',b:U.el,p:spotPx('HYPE'),v:U.el*spotPx('HYPE'),c:(LIVE.allPerps.find(x=>x.s==='HYPE')||{ch:0}).ch});
-  const wal=items.reduce((a,i)=>a+i.v,0),tot=wal+U.eq,ch=items.reduce((a,i)=>a+i.v*i.c/(1+i.c),0);
-  $('pfWho').textContent='Wallet '+shortA(wallet)+' · live from Hyperliquid';
-  $('pfTot').textContent=usd(tot);const pc=tot-ch?ch/(tot-ch)*100:0;$('pfCh').textContent=(ch>=0?'+':'-')+'$'+f(Math.abs(ch))+' ('+sgn(pc)+'%) spot today';$('pfCh').className='n '+(ch>=0?'up':'dn');
-  $('pfEq').textContent=usd(U.eq);$('pfU').textContent=usd(U.u);$('pfU').className=U.u>=0?'up':'dn';$('pfW').textContent=usd(wal);$('pfAv').textContent=usd(U.av);
-  const parts=[...items.map(i=>({l:i.lab||i.s,v:i.v})),{l:'Perp account',v:Math.max(0,U.eq)}].filter(x=>x.v>.005).sort((a,b)=>b.v-a.v);
-  $('pfBar').innerHTML=tot>0?parts.map((x,i)=>`<i style="width:${(x.v/tot*100).toFixed(2)}%;background:${COLS[i%COLS.length]}"></i>`).join(''):'';
-  $('pfAl').innerHTML=parts.length?parts.map((x,i)=>`<div><span class="sw" style="background:${COLS[i%COLS.length]}"></span>${esc(x.l)}<span class="v n">${usd(x.v)}</span><span class="n mu" style="width:56px;text-align:right">${f(x.v/tot*100,1)}%</span></div>`).join(''):'<p class="mu" style="margin:0">This wallet has no balance on Hyperliquid yet.</p>';
-  $('pfH').innerHTML=items.length?'<table><thead><tr><th>Token</th><th>Balance</th><th>Price</th><th>Value</th><th>24h</th></tr></thead><tbody>'+items.map(i=>`<tr><td><span class="tcell">${icon(i.s)}<b>${esc(i.lab||i.s)}</b></span></td><td class="n">${fa(i.b)}</td><td class="n">${i.p?usd(i.p,i.p<1?5:2):'--'}</td><td class="n">${usd(i.v)}</td><td class="n ${i.c>=0?'up':'dn'}">${sgn(i.c*100)}%</td></tr>`).join('')+'</tbody></table>':'<p class="emp" style="padding:24px 0">No spot balances.</p>';
-  $('pfP').innerHTML=U.pos.length?'<table><thead><tr><th>Market</th><th>Size</th><th>Entry</th><th>Liq.</th><th>PnL</th></tr></thead><tbody>'+U.pos.map(q=>`<tr><td><span class="tcell">${icon(q.s)}<b class="${q.szi>0?'up':'dn'}">${esc(q.s)} ${q.szi>0?'Long':'Short'} ${q.lev}x</b></span></td><td class="n">${f(Math.abs(q.szi),4)}</td><td class="n">${f(q.entry,decFor(q.entry))}</td><td class="n">${q.liqPx?f(q.liqPx,decFor(q.liqPx)):'--'}</td><td class="n ${q.u>=0?'up':'dn'}">${usd(q.u)}</td></tr>`).join('')+'</tbody></table>':'<p class="emp" style="padding:24px 0">No open positions.</p>';
-  $('pfA').innerHTML=U.fills.length?'<table><tbody>'+U.fills.slice(0,12).map(x=>`<tr><td><span class="tcell">${icon(x.coin)}${esc((x.dir||(x.side==='B'?'Buy':'Sell'))+' '+x.sz+' '+x.coin+' at '+x.px)}</span></td><td class="n mu">${hms(x.time)}</td><td class="n ${+x.closedPnl>0?'up':+x.closedPnl<0?'dn':'mu'}">${+x.closedPnl?usd(+x.closedPnl):''}</td></tr>`).join('')+'</tbody></table>':'<p class="emp" style="padding:24px 0">No trades yet on this wallet.</p>';
-  const per={7:'week',30:'month',90:'allTime'}[pfDays],row=(U.pf||[]).find(r=>r[0]===per),hist=row&&row[1].accountValueHistory||[];
-  const sv=$('pfSvg'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
-  if(hist.length<2){sv.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#8C8C94" font-size="13">No history yet for this period</text>`;return}
-  const arr=hist.map(h=>+h[1]),n=arr.length,mn=Math.min(...arr),mx=Math.max(...arr),rg=(mx-mn)||Math.max(1,mx*.01),y=v=>8+(mx+rg*.05-v)/(rg*1.1)*(H-30),x=i=>i/(n-1)*(W-60);
-  const pts=arr.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  sv.innerHTML=`<defs><linearGradient id="pfg2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF4D2E" stop-opacity=".35"/><stop offset="1" stop-color="#FF4D2E" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H-22} ${pts} ${x(n-1)},${H-22}" fill="url(#pfg2)"/><polyline points="${pts}" fill="none" stroke="#FF6A3D" stroke-width="2"/><text x="${W-54}" y="${y(mx)+4}" fill="#8C8C94" font-size="11" font-family="JetBrains Mono,monospace">${usd(mx,0)}</text><text x="${W-54}" y="${y(mn)+4}" fill="#8C8C94" font-size="11" font-family="JetBrains Mono,monospace">${usd(mn,0)}</text>`;
-}
+  ['pfH','pfA'].forEach(id=>$(id).innerHTML='<div class="emp" style="padding:24px 0">'+esc(msg)+cta+'</div>');$('pfSvg').innerHTML=''}
 /* CoinGecko: logos and trending */
 async function cgInit(){
   const ids=[...new Set(Object.values(CFG.coingecko))];
   try{const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+ids.join(',')).then(r=>r.json());
     const byId={};(r||[]).forEach(c=>byId[c.id]=c);LIVE.cg={};for(const[sym,id]of Object.entries(CFG.coingecko))if(byId[id]){LIVE.img[sym]=byId[id].image;if(byId[id].current_price)LIVE.cg[sym]={p:byId[id].current_price,c:(byId[id].price_change_percentage_24h||0)/100};if(LIVE.cg[sym])CH24[sym]=LIVE.cg[sym].c}
     renderAllIcons()}catch(e){console.warn('[Pythia] CoinGecko logos unavailable',e)}
-  try{const t=await fetch('https://api.coingecko.com/api/v3/search/trending').then(r=>r.json());LIVE.trend=(t.coins||[]).slice(0,9).map(c=>c.item);
-    LIVE.trend.forEach(c=>{if(c.small&&!LIVE.img[c.symbol])LIVE.img[c.symbol]=c.small});if(!$('nwV').hidden)nwLive()}catch(e){console.warn('[Pythia] CoinGecko trending unavailable',e)}
 }
 function renderAllIcons(){swR();if(!$('pfV').hidden)pfR();if(!$('nwV').hidden)nwR();renderTbl()}
-function nwLive(){
-  $('trend').innerHTML=LIVE.trend.map((c,i)=>{const d=c.data||{},chg=d.price_change_percentage_24h&&d.price_change_percentage_24h.usd||0,perp=LIVE.allPerps.find(x=>x.s===c.symbol),swp=!!tkOf(c.symbol);
-    return`<article class="box tc"><span class="rank">#${i+1}</span>
-    <div class="top">${icon(c.symbol)}<span class="nm"><b>${esc(c.symbol)} ${i<2?'<span class="flm">Hot</span>':''}</b><small>${esc(c.name)}</small></span></div>
-    <div class="row"><span class="n" style="font-size:18px">${d.price?usd(+d.price,+d.price<1?6:2):'--'}</span><span class="n ${chg>=0?'up':'dn'}">${sgn(chg)}%</span></div>
-    ${d.sparkline?`<img class="spk" src="${esc(d.sparkline)}" alt="" loading="lazy" style="object-fit:fill">`:''}
-    <div class="row"><span class="mu">24h volume</span><span class="n">${esc(d.total_volume||'--')}</span></div>
-    <div class="row"><span class="mu">Market cap rank</span><span class="n">${c.market_cap_rank?'#'+c.market_cap_rank:'--'}</span></div>
-    <div class="act"><a href="#swap" data-swap="${esc(c.symbol)}" ${swp?'':'aria-disabled="true"'}>Swap</a><a class="pr" href="#trade" data-perp="${esc(c.symbol)}" ${perp?'':'aria-disabled="true"'}>Trade perp</a></div></article>`}).join('');
-  document.querySelector('#nwV .pvh h1').innerHTML='What\'s <em>hot</em> right now';document.querySelector('#nwV .pvh p').textContent='Coins trending on CoinGecko in the last 24 hours, with a shortcut to trade them on Hyperliquid when a perp exists.';
-  document.querySelector('#nwV .chip2').lastChild.textContent='Live · CoinGecko & Hyperliquid';
-  const seenT=new Set(),feed=[...LIVE.news].map(n=>({t:Date.parse(n.time)||0,h:String(n.title||''),src:String(n.source||''),s:String(n.coin||''),url:n.url})).filter(x=>!seenT.has(x.h)&&seenT.add(x.h)).sort((a,b)=>b.t-a.t).slice(0,20);nwR.feed=feed;
-  $('nfeed').innerHTML=feed.length?feed.map((x,i)=>`<li tabindex="0" data-fi="${i}">${icon(x.s)}<span><b>${esc(x.h)}</b><small>${x.t?hm(x.t):''} · ${esc(x.src)} · ${esc(x.s)}</small></span><span class="im n mu"></span></li>`).join(''):'<li class="mu" style="cursor:default">Add headlines to news.json to show them here and on the chart.</li>';
-  const mv=[...LIVE.allPerps].filter(x=>x.vol>5e6).sort((a,b)=>Math.abs(b.ch)-Math.abs(a.ch)).slice(0,8);
-  $('movers').innerHTML='<div class="al">'+mv.map(x=>`<div>${icon(x.s)}<b>${esc(x.s)}</b><span class="mu n" style="font-size:12px">${cmp(x.vol)}</span><span class="v n ${x.ch>=0?'up':'dn'}">${sgn(x.ch*100)}%</span></div>`).join('')+'</div>';
-}
-$('trend').addEventListener('click',e=>{const b=e.target.closest('[data-perp]');if(!b||!LIVE.on||mkOf(b.dataset.perp))return;const p=LIVE.allPerps.find(x=>x.s===b.dataset.perp);if(!p)return;const d=decFor(p.px);MK.push({s:p.s,p:p.px,d,tick:Math.pow(10,-d),szd:(LIVE.szd&&LIVE.szd[p.s])??2,mx:(LIVE.mxl&&LIVE.mxl[p.s])||10,o24:p.px/(1+p.ch),vol:p.vol,oi:0,fu:0,or:1,lev:5});switchMk(mkOf(p.s));ctxPoll()},true);
 
-/* ================= ORDER EXECUTION on HyperCore (agent wallet) ================= */
-const HLX={main:!/testnet/i.test(CFG.hlApi),libs:null,busy:false};
-async function hlLibs(){if(HLX.libs)return HLX.libs;const[E,M]=await Promise.all([import('https://esm.sh/ethers@6.13.4'),import('https://esm.sh/@msgpack/msgpack@2.8.0')]);HLX.libs={E,enc:M.encode};return HLX.libs}
-const wire=x=>{let t=Number(x).toFixed(8).replace(/\.?0+$/,'');return t==='-0'?'0':t};
-function hlPx(px,szd){if(px>=1e5)return Math.round(px);let v=Number(px.toPrecision(5));return Number(v.toFixed(Math.max(0,6-szd)))}
+/* ================= Perp execution removed: Pythia is spot only on Robinhood Chain ================= */
 function userProvider(){if(AK&&AK.getWalletProvider){try{const pv=AK.getWalletProvider();if(pv)return pv}catch{}}return wProv||window.ethereum||null}
-const agentKey=()=>'pyAgent:'+(HLX.main?'main':'test')+':'+String(wallet).toLowerCase();
-function loadAgent(){try{return localStorage.getItem(agentKey())}catch{return null}}
-function saveAgent(pk){try{localStorage.setItem(agentKey(),pk)}catch{}}
-async function hlExchange(body){const r=await fetch(CFG.hlApi+'/exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({status:'err',response:'HTTP '+r.status}));return j}
-async function approveAgent(){const{E}=await hlLibs();const pv=userProvider();if(!pv)throw new Error('Wallet provider not available');
-  const agent=E.Wallet.createRandom(),nonce=Date.now();
-  let cid=await pv.request({method:'eth_chainId'});const chainId=parseInt(cid,16)||42161;cid='0x'+chainId.toString(16);
-  const action={type:'approveAgent',signatureChainId:cid,hyperliquidChain:HLX.main?'Mainnet':'Testnet',agentAddress:agent.address,agentName:'Pythia',nonce};
-  const typed={domain:{name:'HyperliquidSignTransaction',version:'1',chainId,verifyingContract:'0x0000000000000000000000000000000000000000'},
-    types:{EIP712Domain:[{name:'name',type:'string'},{name:'version',type:'string'},{name:'chainId',type:'uint256'},{name:'verifyingContract',type:'address'}],'HyperliquidTransaction:ApproveAgent':[{name:'hyperliquidChain',type:'string'},{name:'agentAddress',type:'address'},{name:'agentName',type:'string'},{name:'nonce',type:'uint64'}]},
-    primaryType:'HyperliquidTransaction:ApproveAgent',message:{hyperliquidChain:action.hyperliquidChain,agentAddress:agent.address,agentName:'Pythia',nonce}};
-  const sig=await pv.request({method:'eth_signTypedData_v4',params:[wallet,JSON.stringify(typed)]});const S=E.Signature.from(sig);
-  const res=await hlExchange({action,nonce,signature:{r:S.r,s:S.s,v:S.v}});
-  if(res.status!=='ok')throw new Error(typeof res.response==='string'?res.response:'Approval rejected');
-  saveAgent(agent.privateKey);return agent.privateKey}
-async function signL1(action,nonce){const{E,enc}=await hlLibs();const pk=loadAgent();if(!pk)throw new Error('no agent');const w=new E.Wallet(pk);
-  const a=enc(action),buf=new Uint8Array(a.length+9);buf.set(a,0);const dv=new DataView(buf.buffer);dv.setBigUint64(a.length,BigInt(nonce));buf[a.length+8]=0;
-  const hash=E.keccak256(buf);
-  const sig=await w.signTypedData({name:'Exchange',version:'1',chainId:1337,verifyingContract:'0x0000000000000000000000000000000000000000'},{Agent:[{name:'source',type:'string'},{name:'connectionId',type:'bytes32'}]},{source:HLX.main?'a':'b',connectionId:hash});
-  const S=E.Signature.from(sig);return{r:S.r,s:S.s,v:S.v}}
-async function hlAction(action){const nonce=Date.now();const signature=await signL1(action,nonce);let res=await hlExchange({action,nonce,signature});
-  if(res.status!=='ok'&&/agent|not.*registered|does not exist/i.test(String(res.response))){try{localStorage.removeItem(agentKey())}catch{};throw new Error('AGENT')}
-  return res}
-function statusText(res){if(res.status!=='ok')return{err:String(res.response||'Request failed')};const st=res.response&&res.response.data&&res.response.data.statuses||[];const e=st.find(x=>x&&x.error);if(e)return{err:e.error};
-  const f=st.find(x=>x&&x.filled);if(f)return{ok:'Filled '+f.filled.totalSz+' at '+f.filled.avgPx};const r=st.find(x=>x&&x.resting);if(r)return{ok:'Order placed (#'+r.resting.oid+')'};return{ok:'Done'}}
+function liveOrder(){toast('Spot only','Buy and sell Robinhood Chain tokens through Swap.','s')}
+function liveClose(){}function liveCancel(){}
 function riskOk(){try{if(localStorage.getItem('pyRisk')==='1')return Promise.resolve(true)}catch{}
   return new Promise(res=>{const m=$('riskM');m.hidden=false;$('rkC').checked=false;$('rkGo').disabled=true;$('rkC').onchange=()=>{$('rkGo').disabled=!$('rkC').checked};
     $('rkGo').onclick=()=>{try{localStorage.setItem('pyRisk','1')}catch{};m.hidden=true;res(true)};$('rkX').onclick=()=>{m.hidden=true;res(false)}})}
-async function ensureAgent(){if(loadAgent())return true;toast('One-time setup','Approve Pythia in your wallet to enable trading. This key can trade but cannot withdraw.');await approveAgent();toast('Trading enabled','Pythia can now place orders for this wallet.','b');return true}
-async function withAgent(fn){try{await ensureAgent();return await fn()}catch(e){if(e.message==='AGENT'){await ensureAgent();return await fn()}throw e}}
-async function liveOrder(){
-  const err=$('err');err.textContent='';
-  if(!wallet||demoW){err.textContent='Connect a wallet first.';connectW();return}
-  if(HLX.busy)return;const m=mk,ai=LIVE.aidx&&LIVE.aidx[m.s];if(ai==null){err.textContent='This market is not available for trading.';return}
-  const sz=Number(coinSz().toFixed(m.szd)),buy=side==='buy',ro=$('ro').checked;
-  if(!sz){err.textContent='Enter a size.';return}
-  const ref=otype==='limit'?num('lpx'):(buy?(book.a[0]&&book.a[0].p)||m.p:(book.b[0]&&book.b[0].p)||m.p);
-  if(otype==='limit'&&!ref){err.textContent='Enter a limit price.';return}
-  if(sz*ref<10){err.textContent='Minimum order value is $10.';return}
-  if(!ro&&sz*ref/m.lev>acct().av+1e-6){err.textContent='Not enough margin. Deposit USDC on Hyperliquid, lower the size or raise leverage.';return}
-  const tp=$('tpc').checked?num('tp'):0,sl=$('tpc').checked?num('sl'):0;
-  if(tp&&((buy&&tp<=ref)||(!buy&&tp>=ref))){err.textContent='Take profit must be '+(buy?'above':'below')+' the entry price.';return}
-  if(sl&&((buy&&sl>=ref)||(!buy&&sl<=ref))){err.textContent='Stop loss must be '+(buy?'below':'above')+' the entry price.';return}
-  if(!(await riskOk()))return;
-  const px=otype==='limit'?hlPx(ref,m.szd):hlPx(ref*(buy?1.05:.95),m.szd);
-  const orders=[{a:ai,b:buy,p:wire(px),s:wire(sz),r:ro,t:{limit:{tif:otype==='limit'?'Gtc':'Ioc'}}}];
-  if(tp)orders.push({a:ai,b:!buy,p:wire(hlPx(tp*(buy?.95:1.05),m.szd)),s:wire(sz),r:true,t:{trigger:{isMarket:true,triggerPx:wire(hlPx(tp,m.szd)),tpsl:'tp'}}});
-  if(sl)orders.push({a:ai,b:!buy,p:wire(hlPx(sl*(buy?.95:1.05),m.szd)),s:wire(sz),r:true,t:{trigger:{isMarket:true,triggerPx:wire(hlPx(sl,m.szd)),tpsl:'sl'}}});
-  HLX.busy=true;const g=$('go'),lbl=g.textContent;g.disabled=true;g.textContent='Signing…';
-  try{await withAgent(async()=>{
-      LIVE.lev=LIVE.lev||{};const want=m.lev+(mode==='Cross'?'c':'i');
-      if(!ro&&LIVE.lev[m.s]!==want){const lr=await hlAction({type:'updateLeverage',asset:ai,isCross:mode==='Cross',leverage:m.lev});if(lr.status!=='ok')throw new Error('Leverage: '+String(lr.response));LIVE.lev[m.s]=want}
-      g.textContent='Placing order…';
-      const res=await hlAction({type:'order',orders,grouping:orders.length>1?'normalTpsl':'na'});const st=statusText(res);
-      if(st.err){err.textContent=st.err;toast('Order rejected',st.err,'s')}else{toast((buy?'Buy ':'Sell ')+m.s,st.ok,buy?'b':'s');$('sz').value='';$('pct').value=0;$('pctO').textContent='0%'}})
-  }catch(e){const msg=e&&e.code===4001||/reject|denied/i.test(String(e&&e.message))?'You rejected the request in your wallet.':String(e&&e.message||e);err.textContent=msg;toast('Order not sent',msg,'s')}
-  finally{HLX.busy=false;g.disabled=false;g.textContent=lbl;ticket();userPoll()}}
-async function liveClose(sym){const q=P[sym],ai=LIVE.aidx&&LIVE.aidx[sym];if(!q||ai==null)return;const m=mkOf(sym),buy=q.szi<0,sz=Math.abs(q.szi);
-  if(!(await riskOk()))return;try{await withAgent(async()=>{const px=hlPx(m.p*(buy?1.05:.95),m.szd);const res=await hlAction({type:'order',orders:[{a:ai,b:buy,p:wire(px),s:wire(Number(sz.toFixed(m.szd))),r:true,t:{limit:{tif:'Ioc'}}}],grouping:'na'});const st=statusText(res);toast(st.err?'Close failed':'Closed '+sym,st.err||st.ok,st.err?'s':'b')})}catch(e){toast('Close failed',String(e.message||e),'s')}userPoll()}
-async function liveCancel(oid){const o=O.find(x=>String(x.id)===String(oid));if(!o)return;const ai=LIVE.aidx&&LIVE.aidx[o.s];if(ai==null)return;
-  try{await withAgent(async()=>{const res=await hlAction({type:'cancel',cancels:[{a:ai,o:Number(o.oid)}]});const st=statusText(res);toast(st.err?'Cancel failed':'Order cancelled',st.err||'',st.err?'s':'')})}catch(e){toast('Cancel failed',String(e.message||e),'s')}userPoll()}
 
-/* ================= ELYSIUM SPOT MODE (GeckoTerminal) ================= */
+/* ================= ROBINHOOD CHAIN SPOT MODE (GeckoTerminal) ================= */
 const GT='https://api.geckoterminal.com/api/v2';
 const sigDec=px=>px>=1?decFor(px):Math.min(10,Math.ceil(-Math.log10(px||1e-9))+3);
 const ageOf=t=>{if(!t)return'--';const h=(Date.now()-Date.parse(t))/36e5;return h<1?Math.max(1,Math.round(h*60))+'m':h<48?Math.round(h)+'h':Math.round(h/24)+'d'};
 const gtj=u=>fetch(GT+u,{headers:{accept:'application/json;version=20230302'}}).then(r=>{if(!r.ok)throw new Error('GT '+r.status);return r.json()});
-async function gtNet(){if(EM.net)return EM.net;const want=CFG.geckoNetwork||'elysium';
+async function gtNet(){if(EM.net)return EM.net;const want=CFG.geckoNetwork||'robinhood';
   try{EM.p1=await gtj('/networks/'+want+'/pools?page=1&include=base_token,dex');EM.net=want;return want}catch{}
-  for(let pg=1;pg<=6;pg++){const r=await gtj('/networks?page='+pg);const hit=(r.data||[]).find(n=>/elysium/i.test(n.attributes.name)||/elysium/i.test(n.id));if(hit){EM.net=hit.id;return hit.id}if(!(r.data||[]).length)break}
-  throw new Error('Elysium not found on GeckoTerminal')}
+  for(let pg=1;pg<=6;pg++){const r=await gtj('/networks?page='+pg);const hit=(r.data||[]).find(n=>/robinhood/i.test(n.attributes.name)||/robinhood/i.test(n.id));if(hit){EM.net=hit.id;return hit.id}if(!(r.data||[]).length)break}
+  throw new Error('Robinhood Chain not found on GeckoTerminal')}
 function gtMap(r){const inc={};(r.included||[]).forEach(t=>inc[t.id]=t.attributes);
   return(r.data||[]).map(p=>{const a=p.attributes,bid=p.relationships&&p.relationships.base_token&&p.relationships.base_token.data&&p.relationships.base_token.data.id,bt=inc[bid]||{},dex=p.relationships&&p.relationships.dex&&p.relationships.dex.data&&p.relationships.dex.data.id;
     const sym=String(bt.symbol||String(a.name||'').split('/')[0]||'?').trim();
@@ -1771,17 +1618,17 @@ async function elyLoad(){
   const L=gtMap(r),seen=new Set();EM.list=L.filter(x=>{const k=x.addr||x.s;if(seen.has(k))return false;seen.add(k);return true});
   EM.list.forEach(x=>{if(x.img)LIVE.img[x.s]=x.img});
 }
-function elyDemo(){const D=[['kHYPE','Kinetiq Staked HYPE',32.1,.031,3.1e6,2.4e6,460e6,400],['KNTQ','Kinetiq',.0381*31.4,.042,1.9e6,1.1e6,120e6,300],['WHYPE','Wrapped HYPE',31.4,.032,6e6,4.1e6,0,500],['ORBIT','Orbit',.147,.385,310e3,540e3,1.4e6,3],['LUMEN','Lumen',.0195,-.121,95e3,210e3,.42e6,6],['NOVA','Nova',.00214,.92,48e3,190e3,.21e6,1],['ASTRA','Astra',.0611,-.034,220e3,88e3,2.1e6,14],['MINT','Mint Protocol',.88,.011,410e3,64e3,8.8e6,40]];
-  return D.map(([s,n,p,c,liq,vol,fdv,ageD])=>({pool:'demo-'+s,addr:'',s,n,img:'',p,c,liq,vol,fdv,mc:fdv,created:new Date(Date.now()-ageD*864e5).toISOString(),dex:ageD<10?'uniswap-v4-elysium':'aero-elysium',pair:s+' / WHYPE'}))}
+function elyDemo(){const D=[['WETH','Wrapped Ether',3615.4,-.0087,18e6,4.1e6,0,120],['ORBIT','Orbit (sample)',.147,.385,310e3,540e3,1.4e6,3],['LUMEN','Lumen (sample)',.0195,-.121,95e3,210e3,.42e6,6],['NOVA','Nova (sample)',.00214,.92,48e3,190e3,.21e6,1],['ASTRA','Astra (sample)',.0611,-.034,220e3,88e3,2.1e6,14],['MINT','Mint (sample)',.88,.011,410e3,64e3,8.8e6,40]];
+  return D.map(([s,n,p,c,liq,vol,fdv,ageD])=>({pool:'demo-'+s,addr:'',s,n,img:'',p,c,liq,vol,fdv,mc:fdv,created:new Date(Date.now()-ageD*864e5).toISOString(),dex:ageD<10?'uniswap-v4-robinhood':'aerodrome-robinhood',pair:s+' / '+(s==='WETH'?'USDC':'WETH')}))}
 function elyListR(){const q=EM.q.toLowerCase(),L=EM.list.filter(x=>!q||x.s.toLowerCase().includes(q)||String(x.n).toLowerCase().includes(q)||x.addr.toLowerCase()===q);
-  $('elL').innerHTML=L.length?L.map((x,i)=>`<button class="elr" data-ei="${EM.list.indexOf(x)}" aria-current="${EM.cur&&EM.cur.pool===x.pool}">${icon(x.s)}<span class="nm"><b>${esc(x.s)}</b><small>${esc(x.n)} · ${cmp(x.liq)} liq</small></span><span class="pr n">${usd(x.p,sigDec(x.p))}<span class="${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></span></button>`).join(''):'<p class="emp" style="padding:24px 10px">'+(EM.list.length?'No token matches that search.':'Loading Elysium tokens…')+'</p>'}
+  $('elL').innerHTML=L.length?L.map((x,i)=>`<button class="elr" data-ei="${EM.list.indexOf(x)}" aria-current="${EM.cur&&EM.cur.pool===x.pool}">${icon(x.s)}<span class="nm"><b>${esc(x.s)}</b><small>${esc(x.n)} · ${cmp(x.liq)} liq</small></span><span class="pr n">${usd(x.p,sigDec(x.p))}<span class="${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></span></button>`).join(''):'<p class="emp" style="padding:24px 10px">'+(EM.list.length?'No token matches that search.':'Loading Robinhood Chain tokens…')+'</p>'}
 function elyHead(){const x=EM.cur;if(!x)return;const p=mk.p||x.p;
   $('eSym').innerHTML=icon(x.s)+'<span>'+esc(x.s)+'<small>'+esc(x.pair||x.n)+'</small></span>';
   $('ePx').textContent=usd(p,sigDec(p));$('ePx').className='n px '+(x.c>=0?'up':'dn');$('eCh').textContent=sgn(x.c*100)+'%';$('eCh').className='n '+(x.c>=0?'up':'dn');
   $('eLq').textContent=cmp(x.liq);$('eVo').textContent=cmp(x.vol);$('eFd').textContent=x.fdv?cmp(x.fdv):'--';$('eAg').textContent=ageOf(x.created);
   $('epIc').innerHTML=icon(x.s);$('epSym').textContent=x.s;$('epName').textContent=x.n;$('epP').textContent=usd(p,sigDec(p));$('epL').textContent=cmp(x.liq);$('epV').textContent=cmp(x.vol);$('epF').textContent=x.fdv?cmp(x.fdv):'--';$('epD').textContent=(x.dex||'--').replace(/-/g,' ');
   $('epA').textContent=x.addr?shortA(x.addr):'--';$('epA').title=x.addr||'';
-  $('epLk').innerHTML=x.addr&&EM.net?`<a href="https://www.geckoterminal.com/${esc(EM.net)}/pools/${esc(x.pool)}" target="_blank" rel="noopener">GeckoTerminal</a><a href="https://dexscreener.com/elysium/${esc(x.pool)}" target="_blank" rel="noopener">DexScreener</a>`:'';
+  $('epLk').innerHTML=x.addr&&EM.net?`<a href="https://www.geckoterminal.com/${esc(EM.net)}/pools/${esc(x.pool)}" target="_blank" rel="noopener">GeckoTerminal</a><a href="https://dexscreener.com/${esc(CFG.dexscreenerChain)}/${esc(x.pool)}" target="_blank" rel="noopener">DexScreener</a>`:'';
   if(LIVE.on)$('dataTag').textContent='Live · GeckoTerminal';document.title=usd(p,sigDec(p))+' '+x.s+' · Pythia'}
 async function elySelect(x){EM.cur=x;const d=sigDec(x.p);mk={s:x.s,p:x.p,d,tick:Math.pow(10,-d),szd:2,mx:1,lev:1,o24:x.p/(1+x.c),vol:x.vol,oi:0,fu:0,or:1,ely:true};
   bars=[];news=[];sel=null;$('pin').hidden=true;EM.trades=[];elyHead();elyListR();elyTrR();await elyGen()}
@@ -1791,7 +1638,7 @@ async function elyGen(){const x=EM.cur;if(!x)return;
   if(!bars.length)bars=[{t:Date.now(),o:x.p,h:x.p,l:x.p,c:x.p,v:0}];req();
   try{const r=await gtj(`/networks/${EM.net}/pools/${x.pool}/ohlcv/${tfN}?aggregate=${agg}&limit=300&currency=usd&token=base`);if(EM.cur!==x)return;
     const L=((r.data&&r.data.attributes&&r.data.attributes.ohlcv_list)||[]).map(c=>({t:c[0]*1000,o:+c[1],h:+c[2],l:+c[3],c:+c[4],v:+c[5]})).sort((a,b)=>a.t-b.t);
-    if(L.length){bars=L;mk.p=L[L.length-1].c;mapNews()}req();elyHead()}catch(e){console.warn('[Pythia] Elysium candles',e)}
+    if(L.length){bars=L;mk.p=L[L.length-1].c;mapNews()}req();elyHead()}catch(e){console.warn('[Pythia] Robinhood Chain candles',e)}
   elyTrLoad()}
 async function elyTrLoad(){const x=EM.cur;if(!LIVE.on||!x)return;try{const r=await gtj(`/networks/${EM.net}/pools/${x.pool}/trades`);if(EM.cur!==x)return;
   EM.trades=(r.data||[]).slice(0,40).map(t=>{const a=t.attributes,buy=a.kind==='buy';return{t:Date.parse(a.block_timestamp),side:buy?'buy':'sell',usd:+a.volume_in_usd||0,amt:+(buy?a.to_token_amount:a.from_token_amount)||0,p:+(buy?a.price_to_in_usd:a.price_from_in_usd)||0,who:a.tx_from_address||''}});elyTrR()}catch{}}
@@ -1802,9 +1649,9 @@ function elyTick(){const b=last();if(!LIVE.on&&b){const g=(Math.random()-.5)*.00
 async function setMode(m){if((m==='ely')===EM.on)return;
   [...$('msw').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   if(m==='ely'){EM.on=true;EM.perpMk=mk;$('term').classList.add('ely');elyListR();elyTrR();
-    try{await elyLoad()}catch(e){console.warn('[Pythia] Elysium list',e);EM.list=elyDemo();toast('Elysium data unavailable','Showing sample tokens for now.','s')}
+    try{await elyLoad()}catch(e){console.warn('[Pythia] Robinhood Chain list',e);EM.list=elyDemo();toast('Robinhood Chain data unavailable','Showing sample tokens for now.','s')}
     elyListR();if(EM.list.length)await elySelect(EM.cur&&EM.list.find(x=>x.pool===EM.cur.pool)||EM.list[0])}
-  else{EM.on=false;$('term').classList.remove('ely');if(LIVE.on)$('dataTag').textContent='Live · Hyperliquid';mk=EM.perpMk||MK[0];bars=[];gen();header();ticket();renderBook();renderTbl();req()}
+  else{EM.on=false;$('term').classList.remove('ely');mk=EM.perpMk||MK[0];bars=[];gen();header();ticket();renderBook();renderTbl();req()}
   try{localStorage.setItem('pyMode',m)}catch{}}
 $('msw').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
 $('elT').onclick=async e=>{const b=e.target.closest('button');if(!b)return;EM.kind=b.dataset.k;[...$('elT').children].forEach(x=>x.setAttribute('aria-pressed',x===b));EM.list=[];elyListR();try{await elyLoad()}catch{EM.list=elyDemo()}elyListR()};
@@ -1812,35 +1659,32 @@ $('elQ').oninput=()=>{EM.q=$('elQ').value.trim();elyListR()};
 $('elL').onclick=e=>{const b=e.target.closest('[data-ei]');if(b)elySelect(EM.list[+b.dataset.ei])};
 $('epB').onclick=()=>{$('epB').setAttribute('aria-pressed',true);$('epS').setAttribute('aria-pressed',false);$('epGo').textContent='Buy on Swap';$('epGo').className='go b'};
 $('epS').onclick=()=>{$('epS').setAttribute('aria-pressed',true);$('epB').setAttribute('aria-pressed',false);$('epGo').textContent='Sell on Swap';$('epGo').className='go s'};
-$('epGo').onclick=()=>{const x=EM.cur;if(!x)return;let t=tkOf(x.s);if(!t){t={s:x.s,n:x.n,c:'#F93B18',tag:'',liq:x.liq,v:x.vol,addr:x.addr};TK.push(t);WB[x.s]=WB[x.s]||0;SP[x.s]=x.p/hypeP()}
+$('epGo').onclick=()=>{const x=EM.cur;if(!x)return;let t=tkOf(x.s);if(!t){t={s:x.s,n:x.n,c:'#F93B18',tag:'',liq:x.liq,v:x.vol,addr:x.addr,p:x.p};TK.push(t);WB[x.s]=WB[x.s]||0;SP[x.s]=x.p/ethP()}
   LIVE.cg=LIVE.cg||{};LIVE.cg[x.s]={p:x.p,c:x.c};const sell=$('epS').getAttribute('aria-pressed')==='true';if(sell){tA=t;if(tB===t)tB=TK[1]}else{tB=t;if(tA===t)tA=TK[1]}};
 $('epCp').onclick=()=>{const a=EM.cur&&EM.cur.addr;if(!a)return;navigator.clipboard?.writeText(a).then(()=>{$('epCp').textContent='Copied';setTimeout(()=>$('epCp').textContent='Copy',1400)},()=>{})};
 
 /* ---------- portfolio & news ---------- */
-const CH24={HYPE:.032,USDC:0,kHYPE:.031,WHYPE:.032,KNTQ:.042,ORBIT:.385,LUMEN:-.121,SOL:.0242,BTC:.0121,ETH:-.0087};
-const MENT={ORBIT:1240,SOL:1800,HYPE:2150,LUMEN:760,KNTQ:540,kHYPE:310,BTC:3900,ETH:2600};
+const CH24={ETH:-.0087,WETH:-.0087,USDC:0,ORBIT:.385,LUMEN:-.121};
 const icon=s=>`<span class="tki" data-l="${esc(String(s).slice(0,1))}">${imgTag(s)}<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#tk-${esc(s)}"/></svg></span>`;
 const COLS=['#FF4D2E','#2775CA','#97FCE4','#FF8A3D','#F59E0B','#EC4899','#22C99A'];
 let pfDays=30;
-function pfData(){const a=acct(),items=TK.filter(t=>WB[t.s]>0).map(t=>({s:t.s,v:WB[t.s]*usdP(t),b:WB[t.s],p:usdP(t),c:CH24[t.s]||0}));
-  const wal=items.reduce((x,i)=>x+i.v,0),tot=wal+a.eq,ch=items.reduce((x,i)=>x+i.v*i.c/(1+i.c),0)+a.u*.3;return{a,items,wal,tot,ch}}
+function pfItems(){return TK.filter(t=>WB[t.s]>0).map(t=>{const p=usdP(t);return{s:t.s,b:WB[t.s],p,v:WB[t.s]*p,c:(LIVE.cg&&LIVE.cg[t.s]?LIVE.cg[t.s].c:CH24[t.s])||0}})}
 function spark(arr,col,W=200,H=42){const mn=Math.min(...arr),mx=Math.max(...arr),r=mx-mn||1;const pts=arr.map((v,i)=>`${(i/(arr.length-1)*W).toFixed(1)},${(H-3-(v-mn)/r*(H-6)).toFixed(1)}`).join(' ');
   return`<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`}
 function series(seedS,n,end,vol,drift){let x=1,o=[];let sd=0;for(const c of seedS)sd=(sd*31+c.charCodeAt(0))%9973;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){x*=1+(r()-.5)*vol+drift;o.push(x)}const k=end/o[n-1];return o.map(v=>v*k)}
 function pfR(){
-  if(LIVE.on&&!(wallet&&!demoW&&LIVE.user)){pfEmpty();return}
-  if(LIVE.on&&wallet&&!demoW&&LIVE.user){pfLive();return}
-  const d=pfData();$('pfWho').textContent=wallet?(demoW?'Demo wallet ':'Wallet ')+shortA(wallet)+(demoW?' · demo balances':''):'Demo balances. Connect a wallet to load your own.';
-  $('pfTot').textContent=usd(d.tot);const pc=d.ch/(d.tot-d.ch)*100;$('pfCh').textContent=(d.ch>=0?'+':'-')+'$'+f(Math.abs(d.ch))+' ('+sgn(pc)+'%) today';$('pfCh').className='n '+(d.ch>=0?'up':'dn');
-  $('pfEq').textContent=usd(d.a.eq);$('pfU').textContent=usd(d.a.u);$('pfU').className=d.a.u>=0?'up':'dn';$('pfW').textContent=usd(d.wal);$('pfAv').textContent=usd(d.a.av);
-  const parts=[...d.items.map(i=>({l:i.s,v:i.v})),{l:'Perp margin',v:Math.max(0,d.a.eq)}].filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
-  $('pfBar').innerHTML=parts.map((x,i)=>`<i style="width:${(x.v/d.tot*100).toFixed(2)}%;background:${COLS[i%COLS.length]}"></i>`).join('');
-  $('pfAl').innerHTML=parts.map((x,i)=>`<div><span class="sw" style="background:${COLS[i%COLS.length]}"></span>${esc(x.l)}<span class="v n">${usd(x.v)}</span><span class="n mu" style="width:56px;text-align:right">${f(x.v/d.tot*100,1)}%</span></div>`).join('');
-  $('pfH').innerHTML='<table><thead><tr><th>Token</th><th>Balance</th><th>Price</th><th>Value</th><th>24h</th></tr></thead><tbody>'+d.items.map(i=>`<tr><td><span class="tcell">${icon(i.s)}<b>${esc(i.s)}</b></span></td><td class="n">${fa(i.b)}</td><td class="n">${usd(i.p,i.p<1?5:2)}</td><td class="n">${usd(i.v)}</td><td class="n ${i.c>=0?'up':'dn'}">${sgn(i.c*100)}%</td></tr>`).join('')+'</tbody></table>';
-  const L=Object.values(P);$('pfP').innerHTML=L.length?'<table><thead><tr><th>Market</th><th>Size</th><th>Entry</th><th>PnL</th></tr></thead><tbody>'+L.map(q=>{const m=mkOf(q.s),u=upnl(q);return`<tr><td><span class="tcell">${icon(q.s)}<b class="${q.szi>0?'up':'dn'}">${esc(q.s)} ${q.szi>0?'Long':'Short'} ${q.lev}x</b></span></td><td class="n">${f(Math.abs(q.szi),m.szd)}</td><td class="n">${f(q.entry,m.d)}</td><td class="n ${u>=0?'up':'dn'}">${usd(u)}</td></tr>`}).join('')+'</tbody></table>':'<p class="emp" style="padding:24px 0">No open positions. <a href="#trade" style="color:var(--ac2)">Open one on Trade</a>.</p>';
-  const act=[...H.map(x=>({t:x.t,txt:`${x.side==='buy'?'Bought':'Sold'} ${f(x.sz,mkOf(x.s).szd)} ${x.s} perp at ${f(x.px,mkOf(x.s).d)}`,v:x.pnl,s:x.s})),...swaps.map(x=>({t:x.at,txt:`Swapped ${fa(x.a)} ${x.f} for ${fa(x.b)} ${x.t}`,v:null,s:x.t}))].sort((a,b)=>b.t-a.t).slice(0,10);
-  $('pfA').innerHTML=act.length?'<table><tbody>'+act.map(x=>`<tr><td><span class="tcell">${icon(x.s)}${esc(x.txt)}</span></td><td class="n mu">${hms(x.t)}</td><td class="n ${x.v>0?'up':x.v<0?'dn':'mu'}">${x.v?usd(x.v):''}</td></tr>`).join('')+'</tbody></table>':'<p class="emp" style="padding:24px 0">Trades and swaps you make will show up here.</p>';
-  pfChart(d.tot);
+  const real=LIVE.on&&wallet&&!demoW;if(LIVE.on&&!real){pfEmpty();return}
+  const items=pfItems(),tot=items.reduce((a,i)=>a+i.v,0),ch=items.reduce((a,i)=>a+i.v*i.c/(1+i.c),0),eth=items.filter(i=>i.s==='ETH').reduce((a,i)=>a+i.v,0);
+  $('pfWho').textContent=real?'Wallet '+shortA(wallet)+' · live on Robinhood Chain':wallet?'Demo wallet '+shortA(wallet)+' · demo balances':'Demo balances. Connect a wallet to load your own.';
+  $('pfTot').textContent=usd(tot);const pc=tot-ch?ch/(tot-ch)*100:0;$('pfCh').textContent=(ch>=0?'+':'-')+'$'+f(Math.abs(ch))+' ('+sgn(pc)+'%) today';$('pfCh').className='n '+(ch>=0?'up':'dn');
+  $('pfEq').textContent=usd(tot);$('pfU').textContent=(ch>=0?'+':'-')+'$'+f(Math.abs(ch));$('pfU').className=ch>=0?'up':'dn';$('pfW').textContent=usd(eth);$('pfW').previousElementSibling.textContent='ETH balance';$('pfAv').textContent=String(items.length);
+  const parts=items.map(i=>({l:i.s,v:i.v})).filter(x=>x.v>.005).sort((a,b)=>b.v-a.v);
+  $('pfBar').innerHTML=tot>0?parts.map((x,i)=>`<i style="width:${(x.v/tot*100).toFixed(2)}%;background:${COLS[i%COLS.length]}"></i>`).join(''):'';
+  $('pfAl').innerHTML=parts.length?parts.map((x,i)=>`<div><span class="sw" style="background:${COLS[i%COLS.length]}"></span>${esc(x.l)}<span class="v n">${usd(x.v)}</span><span class="n mu" style="width:56px;text-align:right">${f(x.v/tot*100,1)}%</span></div>`).join(''):'<p class="mu" style="margin:0">This wallet holds no tokens on Robinhood Chain yet.</p>';
+  $('pfH').innerHTML=items.length?'<table><thead><tr><th>Token</th><th>Balance</th><th>Price</th><th>Value</th><th>24h</th></tr></thead><tbody>'+items.map(i=>`<tr><td><span class="tcell">${icon(i.s)}<b>${esc(i.s)}</b></span></td><td class="n">${fa(i.b)}</td><td class="n">${i.p?usd(i.p,sigDec(i.p)):'--'}</td><td class="n">${usd(i.v)}</td><td class="n ${i.c>=0?'up':'dn'}">${sgn(i.c*100)}%</td></tr>`).join('')+'</tbody></table>':'<p class="emp" style="padding:24px 0">No token balances.</p>';
+  $('pfA').innerHTML=swaps.length?'<table><tbody>'+swaps.slice(0,10).map(x=>`<tr><td><span class="tcell">${icon(x.t)}${esc('Swapped '+fa(x.a)+' '+x.f+' for '+fa(x.b)+' '+x.t)}</span></td><td class="n mu">${hms(x.at)}</td></tr>`).join('')+'</tbody></table>':'<p class="emp" style="padding:24px 0">Swaps you make will show up here.</p>';
+  if(real){const sv=$('pfSvg'),W=sv.clientWidth,H=sv.clientHeight;if(W)sv.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#8C8C94" font-size="13">Value history is not available for live wallets yet</text>`;return}
+  pfChart(tot);
 }
 function pfChart(tot){const sv=$('pfSvg'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const n=pfDays+1,arr=series('pf'+pfDays,n,tot,.05,.002);
   const mn=Math.min(...arr)*.98,mx=Math.max(...arr)*1.01,y=v=>8+(mx-v)/(mx-mn)*(H-30),x=i=>i/(n-1)*(W-60);
@@ -1851,26 +1695,32 @@ function pfChart(tot){const sv=$('pfSvg'),W=sv.clientWidth,H=sv.clientHeight;if(
 $('pfR').onclick=e=>{const b=e.target.closest('button');if(!b)return;pfDays=+b.dataset.d;[...$('pfR').children].forEach(x=>x.setAttribute('aria-pressed',x===b));pfR()};
 const pfro=new ResizeObserver(()=>{if(!$('pfV').hidden)pfR()});pfro.observe($('pfFig'));
 
-const TRS=['ORBIT','HYPE','SOL','LUMEN','KNTQ','kHYPE'];
-const tPrice=s=>mkOf(s)&&!tkOf(s)?mkOf(s).p:usdP(tkOf(s));
+function buyTok(x){let t=TK.find(y=>x.addr&&y.addr&&y.addr.toLowerCase()===x.addr.toLowerCase())||tkOf(x.s);
+  if(!t){t={s:x.s,n:x.n,c:'#F93B18',tag:'',liq:x.liq,v:x.vol,addr:x.addr,p:x.p};TK.push(t);WB[t.s]=WB[t.s]||0;if(!LIVE.on)SP[t.s]=x.p/ethP()}
+  LIVE.cg=LIVE.cg||{};if(!LIVE.cg[t.s])LIVE.cg[t.s]={p:x.p,c:x.c};tB=t;if(tA===tB)tA=TK[0]===t?TK[1]:TK[0];swR()}
 function nwR(){
-  if(LIVE.on&&LIVE.trend){nwLive();return}
-  const L=TRS.map(s=>({s,c:CH24[s],m:Math.round(MENT[s]*(1+(Math.random()-.5)*.04)),n:tkOf(s)?tkOf(s).n:s+' perpetual'})).map(x=>({...x,sc:x.m/2150*60+Math.min(40,Math.abs(x.c)*100)})).sort((a,b)=>b.sc-a.sc);
-  $('trend').innerHTML=L.map((x,i)=>{const perp=MK.some(m=>m.s===x.s)||x.s==='kHYPE',swp=!!tkOf(x.s),col=x.c>=0?'#22C99A':'#F6465D';return`<article class="box tc"><span class="rank">#${i+1}</span>
+  const live=!!(LIVE.on&&LIVE.trend&&LIVE.trend.length),L=(live?LIVE.trend:[...(EM.list||[])].sort((a,b)=>Math.abs(b.c)-Math.abs(a.c))).slice(0,9);nwR.list=L;
+  $('trend').innerHTML=L.map((x,i)=>`<article class="box tc"><span class="rank">#${i+1}</span>
     <div class="top">${icon(x.s)}<span class="nm"><b>${esc(x.s)} ${i<2?'<span class="flm">Hot</span>':''}</b><small>${esc(x.n)}</small></span></div>
-    <div class="row"><span class="n" style="font-size:18px">${usd(tPrice(x.s),tPrice(x.s)<1?5:2)}</span><span class="n ${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></div>
-    ${spark(series(x.s,24,1,.06,x.c/24),col)}
-    <div class="row"><span class="mu">Mentions 24h</span><span class="n">${f(x.m,0)}</span></div>
-    <div class="hb2"><i style="width:${Math.min(100,x.sc).toFixed(0)}%"></i></div>
-    <div class="act"><a href="#swap" data-swap="${esc(x.s)}" ${swp?'':'aria-disabled="true"'}>Swap</a><a class="pr" href="#trade" data-perp="${esc(x.s==='kHYPE'?'HYPE':x.s)}" ${perp?'':'aria-disabled="true"'}>Trade perp</a></div></article>`}).join('');
-  const feed=[...news.map(e=>({t:e.t,h:e.h,src:e.src,s:mk.s,imp:e.imp,e})),{t:Date.now()-36e5*2,h:'ORBIT pool on Elysium crosses $300K liquidity after launch',src:'On-chain alert',s:'ORBIT',imp:null},{t:Date.now()-36e5*5,h:'Kinetiq reports record kHYPE mints this week',src:'Kinetiq',s:'kHYPE',imp:null},{t:Date.now()-36e5*7,h:'LUMEN deployer moves 12% of supply to a new wallet',src:'On-chain alert',s:'LUMEN',imp:null}].sort((a,b)=>b.t-a.t).slice(0,10);
-  $('nfeed').innerHTML=feed.map((x,i)=>`<li tabindex="0" data-fi="${i}">${icon(x.s)}<span><b>${esc(x.h)}</b><small>${hm(x.t)} · ${esc(x.src)} · ${esc(x.s)}</small></span><span class="im n ${x.imp==null?'mu':x.imp>=0?'up':'dn'}">${x.imp==null?'':sgn(x.imp)+'%'}</span></li>`).join('');
+    <div class="row"><span class="n" style="font-size:18px">${usd(x.p,sigDec(x.p))}</span><span class="n ${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></div>
+    ${live?'':spark(series(x.s,24,1,.06,x.c/24),x.c>=0?'#22C99A':'#F6465D')}
+    <div class="row"><span class="mu">24h volume</span><span class="n">${cmp(x.vol)}</span></div>
+    <div class="row"><span class="mu">Liquidity</span><span class="n">${cmp(x.liq)}</span></div>
+    <div class="act"><a href="#swap" data-tw="${i}">Swap</a><a class="pr" href="#trade" data-tc="${i}">Chart</a></div></article>`).join('')||'<p class="emp">Loading Robinhood Chain tokens…</p>';
+  document.querySelector('#nwV .chip2').lastChild.textContent=live?'Live · GeckoTerminal':'Updated live · demo data';
+  let feed;
+  if(LIVE.on){const seenT=new Set();feed=[...LIVE.news].map(n=>({t:Date.parse(n.time)||0,h:String(n.title||''),src:String(n.source||''),s:String(n.coin||''),url:n.url})).filter(x=>!seenT.has(x.h)&&seenT.add(x.h)).sort((a,b)=>b.t-a.t).slice(0,20)}
+  else feed=[...news.map(e=>({t:e.t,h:e.h,src:e.src,s:mk.s,imp:e.imp,e})),{t:Date.now()-36e5*2,h:'Sample: ORBIT pool crosses $300K liquidity after launch',src:'Demo alert',s:'ORBIT',imp:null},{t:Date.now()-36e5*5,h:'Sample: swap volume on Robinhood Chain hits a weekly high',src:'Demo data',s:'WETH',imp:null},{t:Date.now()-36e5*7,h:'Sample: LUMEN deployer moves 12% of supply to a new wallet',src:'Demo alert',s:'LUMEN',imp:null}].sort((a,b)=>b.t-a.t).slice(0,10);
   nwR.feed=feed;
-  const mv=[...TRS,'BTC','ETH'].map(s=>({s,c:CH24[s]})).sort((a,b)=>Math.abs(b.c)-Math.abs(a.c)).slice(0,6);
-  $('movers').innerHTML='<div class="al">'+mv.map(x=>`<div>${icon(x.s)}<b>${esc(x.s)}</b><span class="v n ${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></div>`).join('')+'</div>';
+  $('nfeed').innerHTML=feed.length?feed.map((x,i)=>`<li tabindex="0" data-fi="${i}">${icon(x.s)}<span><b>${esc(x.h)}</b><small>${x.t?hm(x.t):''} · ${esc(x.src)}${x.s?' · '+esc(x.s):''}</small></span><span class="im n ${x.imp==null?'mu':x.imp>=0?'up':'dn'}">${x.imp==null?'':sgn(x.imp)+'%'}</span></li>`).join(''):'<li class="mu" style="cursor:default">Add headlines to news.json to show them here and on the chart.</li>';
+  const mv=[...(EM.list||[])].sort((a,b)=>Math.abs(b.c)-Math.abs(a.c)).slice(0,6);
+  $('movers').innerHTML='<div class="al">'+mv.map(x=>`<div>${icon(x.s)}<b>${esc(x.s)}</b><span class="mu n" style="font-size:12px">${cmp(x.vol)}</span><span class="v n ${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></div>`).join('')+'</div>';
 }
-$('trend').addEventListener('click',e=>{const a=e.target.closest('[data-swap]'),b=e.target.closest('[data-perp]');if(a){tB=tkOf(a.dataset.swap);if(tA===tB)tA=TK[1];swR()}if(b){const m=mkOf(b.dataset.perp);if(m)switchMk(m)}});
-$('nfeed').addEventListener('click',e=>{const li=e.target.closest('[data-fi]');if(!li)return;const x=nwR.feed[+li.dataset.fi];if(!x)return;if(LIVE.on&&x.url&&!(x.s&&mkOf(x.s))){window.open(x.url,'_blank','noopener');return}if(LIVE.on&&x.s&&mkOf(x.s)){switchMk(mkOf(x.s));go('trade');return}if(x.e){go('trade');setTimeout(()=>{if(!showNw){showNw=true;$('tNw').setAttribute('aria-pressed',true)}if(sel!==x.e)pick(x.e)},350)}else if(tkOf(x.s)){tB=tkOf(x.s);if(tA===tB)tA=TK[1];go('swap')}});
+$('trend').addEventListener('click',e=>{const a=e.target.closest('[data-tw]'),b=e.target.closest('[data-tc]'),L=nwR.list||[];if(a&&L[+a.dataset.tw])buyTok(L[+a.dataset.tw]);if(b&&L[+b.dataset.tc])elySelect(L[+b.dataset.tc])});
+$('nfeed').addEventListener('click',e=>{const li=e.target.closest('[data-fi]');if(!li)return;const x=nwR.feed[+li.dataset.fi];if(!x)return;
+  if(x.e){go('trade');setTimeout(()=>{if(!showNw){showNw=true;$('tNw').setAttribute('aria-pressed',true)}if(sel!==x.e)pick(x.e)},350);return}
+  const t=(EM.list||[]).find(y=>y.s.toUpperCase()===String(x.s).toUpperCase());if(t){elySelect(t);go('trade');return}
+  if(x.url)window.open(x.url,'_blank','noopener')});
 $('nfeed').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.fi)e.target.click()});
 
 function pillInd(nav,el,instant){const ind=nav.querySelector('.ind');el=el||nav.querySelector('[aria-current]');if(!el||!el.offsetWidth){ind.classList.remove('on');return}if(instant||!ind.classList.contains('on')){ind.style.transition='none';ind.style.transform=`translateX(${el.offsetLeft}px)`;ind.style.width=el.offsetWidth+'px';void ind.offsetWidth;ind.style.transition='';ind.classList.add('on');return}ind.style.transform=`translateX(${el.offsetLeft}px)`;ind.style.width=el.offsetWidth+'px'}
@@ -1904,10 +1754,10 @@ let skyT;addEventListener('resize',()=>{clearTimeout(skyT);skyT=setTimeout(skyPa
   if(seen){el.remove();document.body.classList.remove('lock');return}
   paintStars($('ic'),Math.min(160,Math.round(innerWidth*innerHeight/7000)),false);
   const paint=(node,text,k,c)=>{node.innerHTML=esc(text.slice(0,k))+(c?'<span class="car"></span>':'')+'<span class="hid">'+esc(text.slice(k))+'</span>'};
-  paint($('iName'),'Pythia',0,false);paint($('iTag'),'PERP TRADING FOR ELYSIUM',0,false);
+  paint($('iName'),'Pythia',0,false);paint($('iTag'),'TRADING ON ROBINHOOD CHAIN',0,false);
   const type=(node,text,ms,start,cb)=>setTimeout(()=>{let k=0;paint(node,text,0,true);const t=setInterval(()=>{k++;paint(node,text,k,true);if(k>=text.length){clearInterval(t);cb&&cb()}},ms)},start);
-  if(RM2){$('iName').textContent='Pythia';$('iTag').textContent='PERP TRADING FOR ELYSIUM';setTimeout(done,900);return}
-  type($('iName'),'Pythia',95,1900,()=>{paint($('iName'),'Pythia',6,false);type($('iTag'),'PERP TRADING FOR ELYSIUM',38,120,()=>setTimeout(done,650))});
+  if(RM2){$('iName').textContent='Pythia';$('iTag').textContent='TRADING ON ROBINHOOD CHAIN';setTimeout(done,900);return}
+  type($('iName'),'Pythia',95,1900,()=>{paint($('iName'),'Pythia',6,false);type($('iTag'),'TRADING ON ROBINHOOD CHAIN',38,120,()=>setTimeout(done,650))});
 })();
 
 const VIEWS=['home','trade','swap','portfolio','news','terms','privacy'];
@@ -1921,14 +1771,14 @@ if(PATHMODE){const lh=location.hash.slice(1);if(VIEWS.includes(lh))history.repla
 function route(){const h=curView()==='home'?'':curView(),V={trade:'term',swap:'swapV',portfolio:'pfV',news:'nwV',terms:'tosV',privacy:'ppV'},inApp=h in V;
   $('home').hidden=inApp;$('app').hidden=!inApp;for(const k in V)$(V[k]).hidden=k!==h;const vEl=inApp?$(V[h]):$('home');vEl.classList.remove('ventr');void vEl.offsetWidth;vEl.classList.add('ventr');setTimeout(scState,0);
   [...$('appNav').querySelectorAll('[data-v]')].forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===h));requestAnimationFrame(()=>{pillInd($('appNav'));const c=$('appNav').querySelector('[aria-current]');if(c&&$('appNav').scrollWidth>$('appNav').clientWidth)c.scrollIntoView({inline:'center',block:'nearest'})});
-  $('cw').parentElement.querySelector('.net').innerHTML='<i></i>'+(h==='swap'?'Elysium':'HyperCore');
+  $('cw').parentElement.querySelector('.net').innerHTML='<i></i>Robinhood Chain';
   scrollTo(0,0);setTimeout(()=>{if(h==='swap')swR();if(h==='portfolio')pfR();if(h==='news')nwR();header();if(h==='trade')req();else if(!inApp)hreq()},360)}
 addEventListener('hashchange',route);
 let scTick=false;function scState(){scTick=false;const on=scrollY>8;$('home').querySelector('.hn').classList.toggle('scrolled',on);document.querySelector('.nav').classList.toggle('scrolled',on)}
 addEventListener('scroll',()=>{if(!scTick){scTick=true;requestAnimationFrame(scState)}},{passive:true});
 let heroVis=true;new IntersectionObserver(es=>{heroVis=es[0].isIntersecting}).observe($('hf'));
 
-gen();hB=bars;hN=news;buildGrp();mkBook();trades=[];lvSync();header();ticket();renderBook();renderTbl();pfR();nwR();route();homeTick();wUI();liveInit();
+gen();hB=bars;hN=news;buildGrp();mkBook();trades=[];lvSync();header();ticket();renderBook();renderTbl();EM.list=elyDemo();setMode('ely');pfR();nwR();route();homeTick();wUI();liveInit();
 let slow=0;setInterval(()=>{tick();homeTick();if(!$('swapV').hidden&&document.activeElement!==$('amtA'))swR();if(!$('pfV').hidden)pfR();if(!$('nwV').hidden&&++slow%5===0)nwR()},1000);
 }
 
