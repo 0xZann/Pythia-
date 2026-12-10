@@ -1566,6 +1566,12 @@ async function newsLoad(){let man=[],auto=[];
   if(CFG.newsApi){try{const a=await fetch(CFG.newsApi).then(r=>r.ok?r.json():[]);(Array.isArray(a)?a:[]).forEach(n=>(n.coins&&n.coins.length?n.coins:['']).forEach(c=>auto.push({time:n.time,coin:c,title:n.title,source:n.source,url:n.url,rh:!!n.rh})))}catch{}}
   const seen=new Set();LIVE.news=[...man,...auto].filter(n=>{const k=(n.coin||'')+'|'+n.title;if(seen.has(k))return false;seen.add(k);return true})}
 const RHN=/robinhood|tokeni[sz]|stock tokens?|tokenized (stocks?|equit)|real[- ]world assets?|\bRWAs?\b|arbitrum/i;
+// Publisher logo for a headline that is not about one token (favicon of the news site)
+const SRCDOM={'coindesk':'coindesk.com','cointelegraph':'cointelegraph.com','decrypt':'decrypt.co','the block':'theblock.co','blockworks':'blockworks.co','reuters':'reuters.com','bloomberg':'bloomberg.com','cnbc':'cnbc.com','yahoo finance':'finance.yahoo.com','forbes':'forbes.com','fortune':'fortune.com','the verge':'theverge.com','techcrunch':'techcrunch.com','axios':'axios.com','barron\'s':'barrons.com','marketwatch':'marketwatch.com','the motley fool':'fool.com','investopedia':'investopedia.com','dl news':'dlnews.com','unchained':'unchainedcrypto.com','the defiant':'thedefiant.io','bitcoin.com news':'news.bitcoin.com','crypto.news':'crypto.news','coingape':'coingape.com','benzinga':'benzinga.com'};
+function srcIcon(x){let d=SRCDOM[String(x.src||'').toLowerCase()];
+  if(!d){try{const h=new URL(x.url||'').hostname.replace(/^www\./,'');if(h&&!/news\.google\./.test(h))d=h}catch{}}
+  const img=d?`<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=64" alt="" loading="lazy" onerror="this.remove()">`:'';
+  return`<span class="tki" data-l="${esc(String(x.src||'N').slice(0,1))}">${img}</span>`}
 function nwMatch(n){const t=String(n.title||'');
   for(const x of (EM.list||[])){const sy=String(x.s).replace(/[^A-Za-z0-9]/g,'');
     if(sy.length>=3&&!/^(USD|THE|AND|FOR|NEW|ETH|BTC|WETH|USDC|USDG|USDT)$/.test(sy)&&new RegExp('\\b\\$?'+sy+'\\b').test(t))return x.s;
@@ -1727,7 +1733,7 @@ function nwR(){
   if(LIVE.on){const seenT=new Set();feed=[...LIVE.news].map(n=>{const m=nwMatch(n);return{t:Date.parse(n.time)||0,h:String(n.title||''),src:String(n.source||''),s:m==='RH'?'':m,url:n.url,ok:!!m}}).filter(x=>x.ok&&!seenT.has(x.h)&&seenT.add(x.h)).sort((a,b)=>b.t-a.t).slice(0,20)}
   else feed=[...news.map(e=>({t:e.t,h:e.h,src:e.src,s:mk.s,imp:e.imp,e})),{t:Date.now()-36e5*2,h:'Sample: ORBIT pool crosses $300K liquidity after launch',src:'Demo alert',s:'ORBIT',imp:null},{t:Date.now()-36e5*5,h:'Sample: swap volume on Robinhood Chain hits a weekly high',src:'Demo data',s:'WETH',imp:null},{t:Date.now()-36e5*7,h:'Sample: LUMEN deployer moves 12% of supply to a new wallet',src:'Demo alert',s:'LUMEN',imp:null}].sort((a,b)=>b.t-a.t).slice(0,10);
   nwR.feed=feed;
-  $('nfeed').innerHTML=feed.length?feed.map((x,i)=>`<li tabindex="0" data-fi="${i}">${icon(x.s)}<span><b>${esc(x.h)}</b><small>${x.t?hm(x.t):''} · ${esc(x.src)}${x.s?' · '+esc(x.s):''}</small></span><span class="im n ${x.imp==null?'mu':x.imp>=0?'up':'dn'}">${x.imp==null?'':sgn(x.imp)+'%'}</span></li>`).join(''):'<li class="mu" style="cursor:default">No Robinhood Chain news right now. Headlines about Robinhood, tokenized stocks and listed tokens show up here.</li>';
+  $('nfeed').innerHTML=feed.length?feed.map((x,i)=>`<li tabindex="0" data-fi="${i}">${x.s?icon(x.s):srcIcon(x)}<span><b>${esc(x.h)}</b><small>${x.t?hm(x.t):''} · ${esc(x.src)}${x.s?' · '+esc(x.s):''}</small></span><span class="im n ${x.imp==null?'mu':x.imp>=0?'up':'dn'}">${x.imp==null?'':sgn(x.imp)+'%'}</span></li>`).join(''):'<li class="mu" style="cursor:default">No Robinhood Chain news right now. Headlines about Robinhood, tokenized stocks and listed tokens show up here.</li>';
   const mv=[...(EM.list||[])].sort((a,b)=>Math.abs(b.c)-Math.abs(a.c)).slice(0,6);
   $('movers').innerHTML='<div class="al">'+mv.map(x=>`<div>${icon(x.s)}<b>${esc(x.s)}</b><span class="mu n" style="font-size:12px">${cmp(x.vol)}</span><span class="v n ${x.c>=0?'up':'dn'}">${sgn(x.c*100)}%</span></div>`).join('')+'</div>';
 }
