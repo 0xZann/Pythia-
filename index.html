@@ -1457,12 +1457,12 @@ const pad32=h=>String(h).toLowerCase().replace(/^0x/,'').padStart(64,'0');
 const toUnits=(x,d)=>{const s=Number(x).toFixed(Math.min(d,18));const[i,fr='']=s.split('.');return BigInt(i||0)*10n**BigInt(d)+BigInt((fr+'0'.repeat(d)).slice(0,d)||'0')};
 const fromUnits=(v,d)=>Number(BigInt(v))/10**d;
 const isNat=t=>!t.addr||t.addr===NATIVE;
-const SWC='pySwapTok:v1';
+const SWC='pySwapTok:v2';
 function swApply(L){const PCA=pyCA().toLowerCase(),pp=PCA&&L.find(x=>(x.addr||'').toLowerCase()===PCA)||{};LIVE.img.PYTHIA='pythia-token.png';const seen=new Set([NATIVE.toLowerCase(),PCA]),list=[{s:'ETH',n:'Ether (native gas)',c:'#627EEA',tag:'Gas',liq:0,v:0,addr:NATIVE,p:0},...(PCA?[{s:'PYTHIA',n:'Pythia (official)',c:'#F93B18',tag:'Official',liq:pp.liq||0,v:pp.vol||0,addr:pyCA(),p:pp.p||0}]:[])];L=L.filter(x=>!/pythia/i.test((x.s||'')+' '+(x.n||''))||(x.addr||'').toLowerCase()===PCA);
   L.forEach(x=>{if(!/^0x[0-9a-fA-F]{40}$/.test(x.addr))return;const k=x.addr.toLowerCase();if(seen.has(k))return;seen.add(k);let s=x.s;if(list.some(t=>t.s===s))s=s+' ·'+x.addr.slice(-4);if(x.img)LIVE.img[s]=x.img;list.push({s,n:x.n,c:'#F93B18',tag:(Date.now()-new Date(x.created||0))<7*864e5?'New':'',liq:x.liq,v:x.vol,addr:x.addr,p:x.p})});
   const keepA=tA&&tA.addr,keepB=tB&&tB.addr,old={...WB};TK.length=0;list.forEach(t=>TK.push(t));for(const k in WB)delete WB[k];TK.forEach(t=>WB[t.s]=old[t.s]||0);
   tA=TK.find(t=>t.addr===keepA)||TK[0];tB=TK.find(t=>t.addr===keepB&&t!==tA)||TK.find(t=>t.s==='PYTHIA'&&t!==tA)||TK[1]||TK[0]}
-async function swFetchList(){const net=await gtNet();const a=EM.p1&&EM.net===net?EM.p1:await gtj('/networks/'+net+'/pools?page=1&include=base_token,dex');const b=await gtj('/networks/'+net+'/pools?page=2&include=base_token,dex').catch(()=>({data:[]}));return gtMap(a).concat(gtMap(b))}
+async function swFetchList(){const net=await gtNet();const a=EM.p1&&EM.net===net?EM.p1:await gtj('/networks/'+net+'/pools?page=1&include=base_token,dex');const b=await gtj('/networks/'+net+'/pools?page=2&include=base_token,dex').catch(()=>({data:[]}));return uniqSym(gtMap(a).concat(gtMap(b)))}
 async function swLoad(){if(SWX.loaded)return;if(SWX.loading)return SWX.loading;SWX.loading=(async()=>{
   try{const c=JSON.parse(localStorage.getItem(SWC)||'null');if(c&&c.L&&c.L.length&&Date.now()-c.at<36e5){Object.assign(SWX.dec,c.dec||{});swApply(c.L);SWX.loaded=true;swBal();if(!$('swapV').hidden)swR();
     if(Date.now()-c.at>6e5)swFetchList().then(L=>{if(L.length){swApply(L);try{localStorage.setItem(SWC,JSON.stringify({at:Date.now(),L,dec:SWX.dec}))}catch{};swDec().then(swBal)}}).catch(()=>{});return}}catch{}
@@ -1573,8 +1573,7 @@ async function heroPoll(){const x=LIVE.on&&EM.list[0];if(!x)return;
     const L=((r.data&&r.data.attributes&&r.data.attributes.ohlcv_list)||[]).map(c=>({t:c[0]*1000,o:+c[1],h:+c[2],l:+c[3],c:+c[4],v:+c[5]})).sort((a,b)=>a.t-b.t);
     if(L.length){hB=L;hN=[];homeTick();hreq()}}catch(e){console.warn('[Pythia] hero candles',e)}}
 async function gtTrend(){if(!LIVE.on||!EM.net)return;
-  try{const r=await gtj('/networks/'+EM.net+'/trending_pools?include=base_token,dex');const L=gtMap(r),seen=new Set();
-    LIVE.trend=L.filter(x=>{const k=x.addr||x.s;if(seen.has(k))return false;seen.add(k);return true});LIVE.trend.forEach(x=>{if(x.img)LIVE.img[x.s]=x.img});
+  try{const r=await gtj('/networks/'+EM.net+'/trending_pools?include=base_token,dex');LIVE.trend=uniqSym(gtMap(r));LIVE.trend.forEach(x=>{if(x.img)LIVE.img[x.s]=x.img});
     if(!$('nwV').hidden)nwR()}catch(e){console.warn('[Pythia] trending pools',e)}}
 function pfEmpty(){const msg=wallet?'Loading your balances on Robinhood Chain…':'Connect a wallet to see your portfolio.';
   $('pfWho').textContent=msg;['pfTot','pfEq','pfU','pfW'].forEach(id=>{$(id).textContent='$0.00';$(id).className=id==='pfTot'?'big':''});$('pfAv').textContent='0';$('pfCh').textContent='';
@@ -1608,16 +1607,21 @@ async function gtNet(){if(EM.net)return EM.net;const want=CFG.geckoNetwork||'rob
   for(let pg=1;pg<=6;pg++){const r=await gtj('/networks?page='+pg);const hit=(r.data||[]).find(n=>/robinhood/i.test(n.attributes.name)||/robinhood/i.test(n.id));if(hit){EM.net=hit.id;return hit.id}if(!(r.data||[]).length)break}
   throw new Error('Robinhood Chain not found on GeckoTerminal')}
 const unEnt=t=>String(t).replace(/&(amp|lt|gt|quot|#39|apos);/g,(m,k)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'",apos:"'"}[k]));
+const STOCK=/robinhood|common stock|\betf\b|\btrust\b|\bcorp\b|\binc\b|\bclass [a-c]\b|\bplc\b|\bltd\b|\bholdings\b/i;
+const uniqSym=L=>{const best={};L.forEach(x=>{const k=String(x.s).toUpperCase();if(!best[k]||(x.liq||0)>(best[k].liq||0))best[k]=x});return L.filter(x=>best[String(x.s).toUpperCase()]===x)};
 function gtMap(r){const inc={};(r.included||[]).forEach(t=>inc[t.id]=t.attributes);
-  return(r.data||[]).map(p=>{const a=p.attributes,bid=p.relationships&&p.relationships.base_token&&p.relationships.base_token.data&&p.relationships.base_token.data.id,bt=inc[bid]||{},dex=p.relationships&&p.relationships.dex&&p.relationships.dex.data&&p.relationships.dex.data.id;
+  const L=(r.data||[]).map(p=>{const a=p.attributes,bid=p.relationships&&p.relationships.base_token&&p.relationships.base_token.data&&p.relationships.base_token.data.id,bt=inc[bid]||{},dex=p.relationships&&p.relationships.dex&&p.relationships.dex.data&&p.relationships.dex.data.id;
     const sym=unEnt(String(bt.symbol||String(a.name||'').split('/')[0]||'?').trim());
     return{pool:a.address,addr:bt.address||'',s:sym,n:unEnt(bt.name||a.name||''),img:bt.image_url&&!/missing/.test(bt.image_url)?bt.image_url:'',p:+a.base_token_price_usd||0,c:(+(a.price_change_percentage&&a.price_change_percentage.h24)||0)/100,
-      liq:+a.reserve_in_usd||0,vol:+(a.volume_usd&&a.volume_usd.h24)||0,fdv:+a.fdv_usd||+a.market_cap_usd||0,mc:+a.market_cap_usd||0,created:a.pool_created_at,dex:dex||'',pair:a.name}}).filter(x=>x.p>0)}
+      liq:+a.reserve_in_usd||0,vol:+(a.volume_usd&&a.volume_usd.h24)||0,fdv:+a.fdv_usd||+a.market_cap_usd||0,mc:+a.market_cap_usd||0,created:a.pool_created_at,dex:dex||'',pair:a.name}}).filter(x=>x.p>0);
+  // Tokens issued with a shared issuer logo (e.g. tokenized stocks) get Pythia's own letter icon instead
+  const by={};L.forEach(x=>{if(x.img)(by[x.img]=by[x.img]||new Set()).add(x.s)});
+  L.forEach(x=>{x.stock=STOCK.test(x.n||'');if(x.stock||(x.img&&by[x.img].size>1))x.img=''});return L}
 async function elyLoad(){
   if(!LIVE.on){if(!EM.list.length)EM.list=elyDemo();return}
   const net=await gtNet();const r=await gtj('/networks/'+net+'/'+(EM.kind==='new'?'new_pools':'pools')+'?page=1&include=base_token,dex');
-  const L=gtMap(r),seen=new Set();EM.list=L.filter(x=>{const k=x.addr||x.s;if(seen.has(k))return false;seen.add(k);return true});
-  EM.list.forEach(x=>{if(x.img)LIVE.img[x.s]=x.img});
+  EM.list=uniqSym(gtMap(r));
+  EM.list.forEach(x=>{if(x.img)LIVE.img[x.s]=x.img;else if(LIVE.img[x.s]&&x.stock)delete LIVE.img[x.s]});
 }
 function elyDemo(){const D=[['WETH','Wrapped Ether',3615.4,-.0087,18e6,4.1e6,0,120],['ORBIT','Orbit (sample)',.147,.385,310e3,540e3,1.4e6,3],['LUMEN','Lumen (sample)',.0195,-.121,95e3,210e3,.42e6,6],['NOVA','Nova (sample)',.00214,.92,48e3,190e3,.21e6,1],['ASTRA','Astra (sample)',.0611,-.034,220e3,88e3,2.1e6,14],['MINT','Mint (sample)',.88,.011,410e3,64e3,8.8e6,40]];
   return D.map(([s,n,p,c,liq,vol,fdv,ageD])=>({pool:'demo-'+s,addr:'',s,n,img:'',p,c,liq,vol,fdv,mc:fdv,created:new Date(Date.now()-ageD*864e5).toISOString(),dex:ageD<10?'uniswap-v4-robinhood':'aerodrome-robinhood',pair:s+' / '+(s==='WETH'?'USDC':'WETH')}))}
